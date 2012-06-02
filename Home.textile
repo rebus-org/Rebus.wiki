@@ -1,5 +1,5 @@
-<div style="float:right; margin: 1em 1em 1em 1em">!http://mookid.dk/oncode/wp-content/2011/10/logo400x150.png!</div>
+!http://mookid.dk/oncode/wp-content/2011/10/logo400x150.png!
 
-h1. Getting started
+h1. Introduction
 
-I'm sorry - you'll have to settle for looking at the Rebus logo for now, because I haven't written any docs in here yet.
+Welcome to the official Rebus documentation wiki!
