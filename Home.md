@@ -1,0 +1,6 @@
+![Bedford OB](http://mookid.dk/oncode/wp-content/2011/10/logo400x150.png)
+
+h1. Introduction
+
+Welcome to the official Rebus documentation wiki!
+
