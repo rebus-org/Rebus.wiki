@@ -4,5 +4,5 @@
 
 Welcome to the official Rebus documentation wiki!
 
-[Getting started]
+[Getting started][Getting-started]
 
