@@ -30,6 +30,26 @@ which will make Rebus send and receive messages using MSMQ, receiving messages f
 
 No matter how you specify the queue names, the queue will automatically be created if they do not already exist. They will automatically be made transactional, and the owner will be the current user, and local administrators will be granted full rights to the queues.
 
+### Encrypted MSMQ transport
+
+If you're worried that someone will eavesdrop and read messages that your applications are sending and receiving, you can enable the encrypted MSMQ transport. It can be done either the preferred way, i.e. by configuring the names and stuff in XML:
+
+    Configure.With(...)
+        .Transport(t => UseEncryptedMsmqAndGetConfigurationFromAppConfig())
+        // etc
+
+accompanied by something like this (initialization vector and key can be generated with the `RijndaelManaged` class):
+
+    <rebus inputQueue="this.is.my.input.queue" errorQueue="this.is.my.error.queue" workers="5">
+        <rijndael iv="OLYKdaDyETlu7NbDMC45dA==" key="oA/ZUnFsR9w1qEatOByBSXc4woCuTxmR99tAuQ56Qko="/>
+    </rebus>
+
+or, if you prefer, you can specify everything in code like this:
+
+    Configure.With(...)
+        .Transport(t => UseEncryptedMsmq(inputQueue, errorQueue, iv, key))
+        // etc
+
 ### Other transports
 
 Transports exist for Azure and Rabbit, but they're to be considered very immature - even compared to the rest of Rebus. If the Azure and Rabbit transports eat your sandwich and ruin your life, don't come crying to me and say I should have told you so.
