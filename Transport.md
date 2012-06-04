@@ -1,0 +1,35 @@
+Choosing a transport, i.e. which mechanism will actually transfer your messages, has a great impact on the characteristics you can expect from your service bus. In Rebus' current state, only the MSMQ transport is close to be considered a little bit mature ;)
+
+## Configuring it
+
+### MSMQ transport
+
+Using the [[Configuration API]], you may configure your Rebus to use MSMQ transport like so:
+
+    Configure.With(...)
+        .Transport(t => t.UseMsmqAndGetInputQueueNameFromAppConfig())
+        // etc
+
+which will make Rebus send and receive messages using MSMQ, getting the names of the input queue and the error queue from the Rebus configuration section of your app.config/web.config. The Rebus configuration section might look like this - first, the `<configSections>` element:
+
+    <configSections>
+        <section name="rebus" type="Rebus.Configuration.RebusConfigurationSection, Rebus" />
+    </configSections>
+
+and then the actual `<rebus>` element:
+
+    <rebus inputQueue="my-service.input" errorQueue="my-service.error" />
+
+This is the preferred way of configuring Rebus with MSMQ, because it gives you the most flexible way of specifying these very infrastructurey things. You can, however, if you want, specify the queue names directly in the code like this:
+
+    Configure.With(...)
+        .Transport(t => t.UseMsmq("my-service.input", "my-service.error"))
+        // etc
+
+which will make Rebus send and receive messages using MSMQ, receiving messages from the `my-service.input` queue, and using `my-service.error` as the error queue.
+
+No matter how you specify the queue names, the queue will automatically be created if they do not already exist. They will automatically be made transactional, and the owner will be the current user, and local administrators will be granted full rights to the queues.
+
+### Other transports
+
+Transports exist for Azure and Rabbit, but they're to be considered very immature - even compared to the rest of Rebus. If the Azure and Rabbit transports eat your sandwich and ruin your life, don't come crying to me and say I should have told you so.
