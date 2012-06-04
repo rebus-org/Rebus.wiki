@@ -1,3 +1,5 @@
+##Configuring it
+
 As mentioned in the description of the [[Configuration API]], logging must be configured as the first thing. This is to ensure that logging is properly set up for the other configurers in case they feel like logging.
 
 A couple of logging options are included in the box, including logging to the console and via `System.Diagnostics.Trace`. They can be configured like so:
@@ -32,3 +34,5 @@ Rebus can use [Log4net](http://logging.apache.org/log4net/) as well if you inclu
     Configure.With(...)
         .Logging(l => l.Log4Net())
         // etc
+
+## How does it work?
