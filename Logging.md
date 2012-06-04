@@ -55,3 +55,5 @@ This thing may look pretty weird at first, but it has several nice properties:
 * Allows for logger instances to be specific for each class - the `GetCurrentClassLogger()` method may inspect the stack frame and create a logger instance that contains the name of the class.
 * Allows for the logger instance to be static and shared among class instances, allow for the expensive stack frame inspection to happen only once.
 * Allows for all classes to easily log stuff the right way.
+
+This is also how all of Rebus' classes do their logging.
