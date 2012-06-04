@@ -15,6 +15,6 @@ The following aspects can be (and some of them must be) configured:
 * [[Transport]]
 * [[Serialization]]
 * [[Routing]]
-* [[Serialization]]
+* [[Handler pipeline]]
 * and more
 
