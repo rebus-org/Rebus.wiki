@@ -36,3 +36,16 @@ Rebus can use [Log4net](http://logging.apache.org/log4net/) as well if you inclu
         // etc
 
 ## How does it work?
+
+Because logging is such a vital part of most applications, and logging should be available to all classes if they want it, it's implemented in a special way with Rebus. The way it's implemented allows for all classes, no matter how deep they're located architecturally, to get a hold of a `Rebus.ILog` instance by doing this funny thing:
+
+    class MyClass
+    {
+        static ILog log;
+
+        static MyClass()
+        {
+            RebusLoggerFactory.Changed += f => log = f.GetCurrentClassLogger();
+        }
+    }
+
