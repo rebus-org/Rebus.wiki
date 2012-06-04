@@ -1,3 +1,5 @@
+Logging in Rebus can be key to understand what is going on and to diagnose problems. Therefore, it is probably a good idea to have some kind of strategy around this, ensuring that logs are properly monitored.
+
 ##Configuring it
 
 As mentioned in the description of the [[Configuration API]], logging must be configured as the first thing. This is to ensure that logging is properly set up for the other configurers in case they feel like logging.
@@ -57,3 +59,18 @@ This thing may look pretty weird at first, but it has several nice properties:
 * Allows for all classes to easily log stuff the right way.
 
 This is also how all of Rebus' classes do their logging.
+
+## Rebus' logging strategy
+
+### Debug
+Rebus logs a lot of things, mostly Debug information that is most likely uninteresting in the general case. It can be nice to be able to turn on Debug logging when running on a developer machine though.
+
+### Info
+Rebus Info logging is more interesting, because it will tell you information on when the bus starts up and shuts down etc. Therefore, e.g. to know that the system shuts down properly, it can be nice to leave Info logging on in your environments.
+
+### Warn and above
+Warn and Error level logging should always be turned on, because this will always be interesting!
+
+One thing should be noted: When your code throws during the handling of messages, it is NOT treated as an error until the message is moved to the service's error queue. I.e., during retries, multiple warnings may be logged, intil the final retry that results in an Error log, whereafter the message is moved out of the way.
+
+Therefore, if you haven't set up monitoring of your error queues, it is probably a good idea to configure your favorite logging library to send a mail to an administrator when there's Error level logs.
