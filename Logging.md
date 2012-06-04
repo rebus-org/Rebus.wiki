@@ -25,3 +25,10 @@ whereas logging can be disabled alltogether with
         // etc
 
 As default, logging will be colored console logging.
+
+Rebus can use [Log4net](http://logging.apache.org/log4net/) as well if you include the `Rebus.Log4Net` package. Then, you can go ahead and do your usual Log4Net configuration, and then you can Rebus-enable it by doing it like this:
+
+
+    Configure.With(...)
+        .Logging(l => l.Log4Net())
+        // etc
