@@ -8,15 +8,13 @@ and then you
 
     bus.Start();
 
-Of course the constructor above is not satisfied with `...`, it does require some real stuff to be passed to it:
+Of course the constructor above is not satisfied with `...`, it does require some real stuff to be passed to it, which is listed and described below:
 
-* `IActivateHandlers`
-* `ISendMessages`
-* `IReceiveMessages`
-* `IStoreSubscriptions`
-* `IStoreSagaData`
-* `IDetermineDestination`
-* `ISerializeMessages`
-* `IInspectHandlerPipeline`
-
-the purpose of which will be described here.
+* `[[IActivateHandlers]]`
+* `[[ISendMessages]]`
+* `[[IReceiveMessages]]`
+* `[[IStoreSubscriptions]]`
+* `[[IStoreSagaData]]`
+* `[[IDetermineDestination]]`
+* `[[ISerializeMessages]]`
+* `[[IInspectHandlerPipeline]]`
