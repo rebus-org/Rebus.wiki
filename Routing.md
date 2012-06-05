@@ -49,3 +49,17 @@ Rebus comes with two flavors of routing configuration, and they're very much ali
 
 Rebus style endpoint mappings should be included in the `<rebus>` configuration element in your app.config/web.config:
 
+    <configSections>
+        <section name="rebus" type="Rebus.Configuration.RebusConfigurationSection, Rebus" />
+    </configSections>
+
+will be in the top, and
+
+    <rebus inputQueue="my-service.input" errorQueue="my-service.error" workers="5">
+        <endpoints>
+            <add messages="MyApp.MyMessages.AnotherMessageType, Rebus.Tests" endpoint="another_message_endpoint"/>
+            <add messages="MyApp.MyMessages" endpoint="some_message_endpoint"/>
+        </endpoints>
+    </rebus>
+
+further down. In this case, we have mapped `AnotherMessageType` to `another_message_endpoint`, whereas the rest of the entire `MyApp.MyMessages` assembly is mapped to `some_message_endpoint`.
