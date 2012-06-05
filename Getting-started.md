@@ -41,6 +41,12 @@ and the handler looks like this:
         }
     }
 
-and then make your app send the current time to itself by doing something like this:
+and then make your app send the current time to itself by doing something like this (before the `Console.ReadLine()`, obviously ;)):
 
+    var timer = new System.Timers.Timer();
+    timer.Elapsed += delegate { container.Resolve<IBus>().SendLocal(DateTime.Now); };
+    timer.Interval = 1000;
+    timer.Start();
+
+which will make the app send the current time to itself every second.
     
