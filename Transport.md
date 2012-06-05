@@ -28,7 +28,7 @@ This is the preferred way of configuring Rebus with MSMQ, because it gives you t
 
 which will make Rebus send and receive messages using MSMQ, receiving messages from the `my-service.input` queue, and using `my-service.error` as the error queue.
 
-No matter how you specify the queue names, the queue will automatically be created if they do not already exist. They will automatically be made transactional, and the owner will be the current user, and local administrators will be granted full rights to the queues.
+No matter how you specify the queue names, the queues will automatically be created if they do not already exist. They will automatically be made transactional, and the owner will be the current user, and local administrators will be granted full rights to the queues.
 
 ### Encrypted MSMQ transport
 
@@ -40,15 +40,17 @@ If you're worried that someone will eavesdrop and read messages that your applic
 
 accompanied by something like this (initialization vector and key can be generated with the `RijndaelManaged` class):
 
-    <rebus inputQueue="this.is.my.input.queue" errorQueue="this.is.my.error.queue" workers="5">
+    <rebus inputQueue="my-service.input" errorQueue="my-service.error">
         <rijndael iv="OLYKdaDyETlu7NbDMC45dA==" key="oA/ZUnFsR9w1qEatOByBSXc4woCuTxmR99tAuQ56Qko="/>
     </rebus>
 
 or, if you prefer, you can specify everything in code like this:
 
     Configure.With(...)
-        .Transport(t => UseEncryptedMsmq(inputQueue, errorQueue, iv, key))
+        .Transport(t => UseEncryptedMsmq("my-service.input", "my-service.error", iv, key))
         // etc
+
+The encryption relies on the same initialization vector and key being configured in all Rebus apps that should be able to communicate.
 
 ### Other transports
 
