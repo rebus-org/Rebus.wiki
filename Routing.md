@@ -47,6 +47,12 @@ Rebus comes with two flavors of routing configuration, and they're very much ali
 
 ### Doing it, Rebus style
 
+First, you should configure Rebus to look up mapping the app.config/web.config:
+
+    Configure.With(...)
+        .DetermineDestination(d => d.FromRebusConfigurationSection())
+        //etc
+
 Rebus style endpoint mappings should be included in the `<rebus>` configuration element in your app.config/web.config:
 
     <configSections>
@@ -63,3 +69,13 @@ will be in the top, and
     </rebus>
 
 further down. In this case, we have mapped `AnotherMessageType` to `another_message_endpoint`, whereas the rest of the entire `MyApp.MyMessages` assembly is mapped to `some_message_endpoint`.
+
+### Doing it, NServiceBus style
+
+If you want to try out Rebus in a project where you've been using NServiceBus, you can configure Rebus to use your existing NServiceBus endpoint mappings - just do it like this:
+
+    Configure.With(...)
+        .DetermineDestination(d => d.FromNServiceBusConfiguration())
+        //etc
+
+and leave the NServiceBus XML in place. If you want to lose the `NServiceBus.Core` assembly reference, you can change the NServiceBus configuration section (`NServiceBus.Config.UnicastBusConfig, NServiceBus.Core`) into a simple `System.Configuration.NameValueSectionHandler`.
