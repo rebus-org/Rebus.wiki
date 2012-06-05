@@ -7,7 +7,7 @@ Create a C# project - any kind of project really, and then find someplace where 
 
     Configure.With(new WindsorContainerAdapter(container))
         .Transport(t => t.UseMsmqAndGetInputQueueNameFromAppConfig())
-        .DetermineDestination(d => d.FromRebusConfigurationSection())
+        .DetermineEndpoints(d => d.FromRebusConfigurationSection())
         .CreateBus().Start();
 
 and then, before you run it, add the following XML abracadabra to your app.config/web.config:
