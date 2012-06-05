@@ -1,6 +1,6 @@
 This is a very basic example on how to get started.
 
-Create a C# project - any kind of project really, and then find someplace where you can write the following magic spells:
+Create a C# project - any kind of project really, and then find someplace where you can write the following magic spells (in this case, we're pretending to be in a console application):
 
     // we have the container in a variable, but you would probably stash it in a static field somewhere
     var container = new WindsorContainer();
@@ -9,6 +9,11 @@ Create a C# project - any kind of project really, and then find someplace where 
         .Transport(t => t.UseMsmqAndGetInputQueueNameFromAppConfig())
         .DetermineEndpoints(d => d.FromRebusConfigurationSection())
         .CreateBus().Start();
+
+    Console.WriteLine("Press enter to quit");
+    Console.ReadLine();
+
+    container.Dispose(); //< always dispose bus when your app quits - here done via the container
 
 and then, before you run it, add the following XML abracadabra to your app.config/web.config:
 
