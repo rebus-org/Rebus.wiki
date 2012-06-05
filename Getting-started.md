@@ -49,4 +49,6 @@ and then make your app send the current time to itself by doing something like t
     timer.Start();
 
 which will make the app send the current time to itself every second.
+
+The code shown here can be found in a fully functional and runnable version here: https://github.com/mookid8000/Rebus/tree/master/samples/Rebus.Samples/TimePrinter
     
