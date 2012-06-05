@@ -1,6 +1,6 @@
 This is a very basic example on how to get started.
 
-Create a C# project - any kind of project really, and then find someplace where you can write the following magic spells (in this case, we're pretending to be in a console application):
+Create a C# project - any kind of project really - and use NuGet to pull down `Rebus.Castle.Windsor` (and in turn the `Rebus` package), and then find someplace where you can write the following magic spells (in this case, we're pretending to be in a console application):
 
     // we have the container in a variable, but you would probably stash it in a static field somewhere
     var container = new WindsorContainer();
