@@ -32,3 +32,9 @@ For example, when recording a purchase transaction, inside the `PurchaseTransact
 which via Udi Dahan's immensely awesome [domain events implementation](http://www.udidahan.com/2009/06/14/domain-events-salvation/) will translate into a `bus.Publish(new Finance.Messages.PurchaseTransactionRecorded( /* fill in relevant fields here */))`, allowing interested parties to (asynchronously) subscribe.
 
 E.g. there might be a `LetterService` listening to this event, which ensures that a receipt is generated and emailed to the customer when this happens, etc etc.
+
+## Cool!
+
+Yes, this is very cool. It allows your server to concentrate on doing the least amount of work necessary in order to process its requests, and then different bounded contexts can eavesdrop and start working on stuff as a consequence of this.
+
+If you do this right and rely mostly on publish/subscribe to spawn off work, you'll most likely get to a place where your system is much more [open for extension, closed for modification](http://en.wikipedia.org/wiki/Open/closed_principle) than it otherwise would have.
