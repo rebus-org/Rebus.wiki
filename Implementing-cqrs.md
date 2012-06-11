@@ -6,7 +6,7 @@ I'd just like to share a personal opinion though, because often people turn to s
 
 CQRS does not imply messaging. You _can_ implement CQRS and have everything work in the same unit of work, i.e. the generation of events, denormalization, etc. There, I said it.
 
-This has the benefit that the eventually consistent nature of your read model can be overcome of the underlying data store allows it. The downside is that it hampers your application's scalability, which might or might not be the reason you chose CQRS for your application.
+This has the benefit that the eventually consistent nature of your read model can be overcome if the underlying data store allows it. The downside is that it hampers your application's scalability, which might or might not be the reason you chose CQRS for your application.
 
 ## Another thing
 
