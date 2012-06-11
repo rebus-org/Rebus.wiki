@@ -37,4 +37,4 @@ E.g. there might be a `LetterService` listening to this event, which ensures tha
 
 Yes, this is very cool. It allows your server to concentrate on doing the least amount of work necessary in order to process its requests, and then different bounded contexts can eavesdrop and start working on stuff as a consequence of this.
 
-If you do this right and rely mostly on publish/subscribe to spawn off work, you'll most likely get to a place where your system is much more [open for extension, closed for modification](http://en.wikipedia.org/wiki/Open/closed_principle) than it otherwise would have.
+If you do this right and rely mostly on publish/subscribe to spawn off work, you'll most likely get to a place where your system is much more [open for extension, closed for modification](http://en.wikipedia.org/wiki/Open/closed_principle) than it otherwise would have. And that is one of the most attractive places to be in software engineering, I promise ;)
