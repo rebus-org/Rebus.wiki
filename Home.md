@@ -29,3 +29,5 @@ Here, I will briefly cover different scenarios where Rebus can really help.
 * [[Web service integration]]
 * [[Handing off work]]
 * and more
+
+and then, a special message if you're [[implementing CQRS]]...
