@@ -1,0 +1,34 @@
+Typically, e.g. in web applications and application servers etc., you'll some time reach the limit as to how much it makes sense to process in a single request from a client.
+
+In my experience, over time, requirements will accumulate on the form "when X happens, then Y should also happen", which - if you brute force implement these things, just makes the time it takes for your server to process a single request increase steadily over time.
+
+## Why is this a problem?
+
+As I see it, there's three problems with this:
+
+* it makes your application suck, because it just takes longer and longer to process requests, the users will percieve the application to be slow and irresponsive
+* you might get to a point where a server crash in the middle of a request will leave some side effects, even though any db transactions etc. weren't committed, e.g. if you're calling out to web services or generating files as part of handling the request
+* there's an aesthetic problem as well: you'll most likely end up mixing all different kinds of bounded contexts together that would otherwise work independently if you were being true to the domain
+
+## How can Rebus help with this?
+
+Simple: Each time you process a request, you concentrate on serving that request. And then, all requirements on the form "when X happens, then Y should also happen" are implemented with publish/subscribe.
+
+For example, when recording a purchase transaction, inside the `PurchaseTransaction` you might see code like this:
+
+    public class PurchaseTransaction : FinancialTransaction
+    {
+        // (...)
+
+        public void Record()
+        {
+            // carry out some internal domain logic type of stuff here,
+            // and then:
+
+            DomainEvents.Raise(new DomainEvents.PurchaseTransactionRecorded(this));
+        }
+    }
+
+which via Udi Dahan's immensely awesome [domain events implementation](http://www.udidahan.com/2009/06/14/domain-events-salvation/) will translate into a `bus.Publish(new Finance.Messages.PurchaseTransactionRecorded( /* fill in relevant fields here */))`, allowing interested parties to (asynchronously) subscribe.
+
+E.g. there might be a `LetterService` listening to this event, which ensures that a receipt is generated and emailed to the customer when this happens, etc etc.
