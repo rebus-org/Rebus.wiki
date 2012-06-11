@@ -21,3 +21,11 @@ The following aspects can be (and some of them must be) configured:
 * [[Routing]]
 * [[Handler pipeline]]
 * and more
+
+# Scenarios
+
+Here, I will briefly cover different scenarios where Rebus can really help.
+
+* [[Web service integration]]
+* [[Handing off work]]
+* and more
