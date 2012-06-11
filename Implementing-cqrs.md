@@ -1,0 +1,21 @@
+I don't have any experience implementing CQRS myself, but that doesn't mean that I haven't thought about it ;)
+
+I'd just like to share a personal opinion though, because often people turn to service busses when they want to implement CQRS because there's probably messaging involved.
+
+## First
+
+CQRS does not imply messaging. You _can_ implement CQRS and have everything work in the same unit of work, i.e. the generation of events, denormalization, etc. There, I said it.
+
+This has the benefit that the eventually consistent nature of your read model can be overcome of the underlying data store allows it. The downside is that it hampers your application's scalability, which might or might not be the reason you chose CQRS for your application.
+
+## Another thing
+
+If you do want to use messaging, I suggest you take a much more lean approach and build directly off of a simple queue API yourself. There's three reasons why I'm saying this:
+
+* you won't need Rebus' advanced ESB stuff, like routing, pub/sub messaging, polymorphic dispatch etc etc
+* you'll benefit from the much simpler and leaner solution that you'll get, because you don't have to pull the weight of a framework
+* you'll most likely appreciate having built your lightsaber yourself - because it's simpler, because it will do only what you told it to do, and because you'll understand much better how it behaves, and because you can tweak it to your will
+
+## More reading
+
+I suggest you read everything that Greg Young and Rinad Abdullin say, and study everything that they do. They're cool, and what they do is genuinely interesting.
