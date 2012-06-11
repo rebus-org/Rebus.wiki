@@ -2,7 +2,7 @@ One scenario where Rebus (and NServiceBus, MassTransit, etc for that matter) rea
 
 ## Why is that?
 
-Because, usually web services work by letting you communicate directly with them, possibly using some form of HTTP transport (hence the "web" in web services), using either some kind of SOAP protocol (in this case HTTP is only used as a transport), or by using REST, which leverages HTTP's capabilities.
+Because usually web services work by _letting you communicate directly with them_, possibly using some form of HTTP transport (hence the "web" in web services), using either SOAP or REST as a protocol. I.e. there's no kind of middleware involved, you're directly requesting stuff from some external party.
 
 The crux is that communicating directly with an external party _imposes their availability and reliability problems on you_! So, if there's a hiccup somewhere, either on the internet or on their end, then you have a problem as well...
 
