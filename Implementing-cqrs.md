@@ -12,7 +12,7 @@ This has the benefit that the eventually consistent nature of your read model ca
 
 If you do want to use messaging, I suggest you take a much more lean approach and build directly off of a simple queue API yourself. There's three reasons why I'm saying this:
 
-* you won't need Rebus' advanced ESB stuff, like routing, pub/sub messaging, polymorphic dispatch etc etc
+* you won't need Rebus' advanced ESB stuff, like routing, pub/sub messaging, polymorphic dispatch, retries etc. etc.
 * you'll benefit from the much simpler and leaner solution that you'll get, because you don't have to pull the weight of a framework
 * you'll most likely appreciate having built your lightsaber yourself - because it's simpler, because it will do only what you told it to do, and because you'll understand much better how it behaves, and because you can tweak it to your will
 
