@@ -12,6 +12,22 @@ A saga is an instance of a state machine whose transitions are triggered by mess
 * a model of the transitions and actions that constitute the saga (in Rebus that's a special message handler that's derived off of `Saga<TSagaData>`)
 * a mapping of message fields to saga data fields, that allows for existing saga instances to be found for each message that is handled (or if no instance is found, maybe it's allowed for a message to initiate a new saga?)
 
+## How would you implement the financial tranding company's workflow from above with a saga?
+
+First, I'd make sure that my service was subscribed to events from the CRM system where new customers are registered:
+
+    bus.Subscribe<Crm.Messages.Events.CustomerCreated>();
+
+which would be accompanied by an endpoint mapping that ties all of CRM's messages to CRM:
+
+    <add messages="Crm.Messages" endpoint="crm.input"/>
+
+Then, I'd make a simple model that would comprise the state of the saga:
+
+    public class CollectLegalInformationSagaData : ISagaData
+    {
+    }
+
 ## "Saga"?
 
 The term is stolen from a paper on long-lived transactions in a database context, and it is not entirely accurate according to the original definition because the Rebus/NServiceBus implementations don't require you to implement any kind of rollback/compensating actions. It's probably just called "Saga" because it sounds cool, way better than "Workflow", "Process Manager", etc.
