@@ -2,7 +2,19 @@
 
 # Introduction
 
-Welcome to the official Rebus documentation wiki! In here, you will find a few snippets and some words about Rebus. It is assumed that the reader is fairly well-accustomed to .NET development, and knows how to e.g. pull down NuGet packages, put in appropriate `using` statements, etc.
+Welcome to the official Rebus documentation wiki! In here, you will find a few snippets and some words about Rebus. 
+
+## What is Rebus?
+
+Rebus is a service bus implementation, similar in nature to NServiceBus, MassTransit, and Rhino ESB. In fact, it was built from the outset to align with NServiceBus in almost every aspect, in order to allow you (and me) to start out with Rebus and feel safe, because it would always be feasible to migrate to NServiceBus if Rebus for some reason fell short.
+
+### Service bus? Really?
+
+Yes, but it may or may not adhere to your definition of a service bus. You see, the "enterprise service bus" term is severely overloaded, so people mean many different things when they say it. When I say "enterprise service bus", I'm talking about a _thing that in a transparent and distributed way enables communication between bounded contexts_.
+
+## Preconditions
+
+It is assumed that the reader is fairly well-accustomed to .NET development, and knows how to e.g. pull down NuGet packages, put in appropriate `using` statements, etc.
 
 # General help
 
