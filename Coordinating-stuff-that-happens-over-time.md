@@ -43,7 +43,7 @@ Then, I'd make a simple model that would comprise the state of the saga:
         public bool GotLegalInfoFromSecondSystem { get; set; }
     }
 
-As you can see, our state consists on three pieces of information:
+As you can see, our state consists on three pieces of information (in addition to the mandatory `Id` and `Revision` properties):
 
 * the CRM ID of the new customer
 * whether we got legal information from the first system
