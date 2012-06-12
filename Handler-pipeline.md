@@ -24,7 +24,7 @@ Now, what if you NEED to update customer information before doing anything else?
         .SpecifyOrderOfHandlers(o => o.First<UpdateCustomerInformation>())
         //etc
 
-which will fit a special implementation of `IInspectHandlerPipeline` that orders the handlers before they message gets dispatched. If you need to, you can specify the order of multiple handlers, which - if they occure in the handler pipeline - will be guaranteed to be first and respecting the specified order:
+which will fit a special implementation of `IInspectHandlerPipeline` that orders the handlers before they message gets dispatched. If you need to, you can specify the order of multiple handlers, which - if they occur in the handler pipeline - will be guaranteed to be first and respecting the specified order:
 
 
     Configure.With(...)
