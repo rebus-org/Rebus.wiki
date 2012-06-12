@@ -74,6 +74,45 @@ As you can see, `CustomerCreated` is allowed to initiate a new saga if an existi
 
 And then, when legal information has been acquired in the two external systems, we want to find our saga again, allowing it continue where it left off.
 
+That was the declarative part of setting up the saga - only thing left, is to write some code that will actually end up being executed - you see, `(...)` above can't do the job, we need real code. So the saga should be equipped with the following handler methods:
+
+    public void Handle(CustomerCreated customerCreated)
+    {
+         // if saga is not new, we swallow the event
+         if (!IsNew) return;
+
+         // store the CRM customer ID in the saga
+         Data.CrmCustomerId = customerCreated.CustomerId;
+
+         // command that legal information be acquired for the customer
+         bus.Send(new AcquireLegalInformationFromFirstSystem { CrmCustomerId = Data.CrmCustomerId });
+         bus.Send(new AcquireLegalInformationFromSecondSystem { CrmCustomerId = Data.CrmCustomerId });
+    }
+
+    public void Handle(LegalInfoAcquiredInFirstSystem first)
+    {
+        Data.GotLegalInfoFromFirstSystem = true;
+
+        PossiblyPerformCompleteAction();
+    }
+
+    public void Handle(LegalInfoAcquiredInSecondSystem first)
+    {
+        Data.GotLegalInfoFromSecondSystem = true;
+
+        PossiblyPerformCompleteAction();
+    }
+
+    void PossiblyPerformCompleteAction()
+    {
+        if (Data.GotLegalInfoFromFirstSystem && Data.GotLegalInfoFromSecondSystem)
+        {
+            bus.Publish(new CustomerIsLegallyOk { CrmCustomerId = Data.CrmCustomerId });
+
+            MarkAsComplete();
+        }
+    }
+
 ## "Saga"?
 
 The term is stolen from a paper on long-lived transactions in a database context, and it is not entirely accurate according to the original definition because the Rebus/NServiceBus implementations don't require you to implement any kind of rollback/compensating actions. It's probably just called "Saga" because it sounds cool, way better than "Workflow", "Process Manager", etc.
