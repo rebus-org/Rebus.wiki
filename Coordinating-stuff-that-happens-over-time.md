@@ -1,4 +1,6 @@
-Sometimes, when building systems, stuff happens over time that's _implicit_ and hard to understand, unless someone's being nice and draws it for you on a piece of paper using some sort of state machine notation.
+Sometimes, when building systems, stuff happens over time that's _implicit and hard to understand_, unless someone's being nice and draws it for you on a piece of paper using some sort of state machine notation.
+
+One example can be some kind of financial trading company. When a new customer is registered, we need to collect some legal information regarding that customer, and we need to do that in several systems. You can probably imagine how this could be drawn as a state machine or a sequence diagram on a piece of paper, but when the time comes to implement these things, at least in my experience, then this stuff will be fragmented across the entire system...
 
 Why is it that we're often content with having these state machines as _implicit stuff in our code_, when object-oriented programming is all about coding stuff that's present in the real world? Wouldn't it be nice of someone came up with a model for stuff that evolves over time, that would make modeling these things easy?
 
