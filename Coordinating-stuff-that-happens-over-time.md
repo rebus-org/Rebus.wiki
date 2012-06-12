@@ -22,9 +22,16 @@ which would be accompanied by an endpoint mapping that ties all of CRM's message
 
     <add messages="Crm.Messages" endpoint="crm.input"/>
 
+assuming that the CRM system publishes this bad boy when a new customer is created:
+
+    public class CustomerCreated
+    {
+        public string CustomerId { get; set; }
+    }
+
 Then, I'd make a simple model that would comprise the state of the saga:
 
-    public class CollectLegalInformationSagaData : ISagaData
+    public class CollectLegalInfoSagaData : ISagaData
     {
         // these two are required by Rebus
         public Guid Id { get; set; }
@@ -42,9 +49,30 @@ As you can see, our state consists on three pieces of information:
 * whether we got legal information from the first system
 * whether we got legal information from the second system
 
-Now, the transitions and mapping would be implemented like this:
+Now, the mapping of messages to sagas would be implemented like this:
 
+    public class CollectLegalInfoSaga : Saga<CollectLegalInfoSagaData>,
+        : IAmInitiatedBy<CustomerCreated>,
+          IHandleMessages<LegalInfoAcquiredInFirstSystem>,
+          IHandleMessages<LegalInfoAcquiredInSecondSystem>
+    {
+        public virtual override ConfigureHowToFindSaga()
+        {
+            // ensure idempotency by setting up correlation for this one in addition to
+            // allowing CustomerCreated to initiate a new saga instance
+            Incoming<CustomerCreated>(m => m.CustomerId).CorrelatesWith(s => s.CrmCustomerId);
 
+            // ensure proper correlation for the other messages
+            Incoming<LegalInfoAcquiredInFirstSystem>(m => m.CorrId).CorrelatesWith(s => s.CrmCustomerId);
+            Incoming<LegalInfoAcquiredInSecondSystem>(m => m.CorrId).CorrelatesWith(s => s.CrmCustomerId);
+        }
+
+        (...)
+    }
+
+As you can see, `CustomerCreated` is allowed to initiate a new saga if an existing instance cannot be found, although we also set up a correlation between `CustomerId` of the event and `CrmCustomerId`, which ensures that we don't get multiple saga instances if, for some reason, a `CustomerCreated` event was received twice for the same customer.
+
+And then, when legal information has been acquired in the two external systems, we want to find our saga again, allowing it continue where it left off.
 
 ## "Saga"?
 
