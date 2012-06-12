@@ -85,9 +85,19 @@ That was the declarative part of setting up the saga - only thing left, is to wr
          Data.CrmCustomerId = customerCreated.CustomerId;
 
          // command that legal information be acquired for the customer
-         bus.Send(new AcquireLegalInformationFromFirstSystem { CrmCustomerId = Data.CrmCustomerId });
-         bus.Send(new AcquireLegalInformationFromSecondSystem { CrmCustomerId = Data.CrmCustomerId });
+         bus.Send(new AcquireLegalInformationFromFirstSystem { 
+             CrmCustomerId = Data.CrmCustomerId,
+             CorrId = Data.CrmCustomerId
+         });
+         bus.Send(new AcquireLegalInformationFromSecondSystem {
+             CrmCustomerId = Data.CrmCustomerId,
+             CorrId = Data.CrmCustomerId
+         });
     }
+
+This handler method ensures, by checking `IsNew`, that we're guaranteed to have only one single instance of the saga for each customer ID running. Then, it saves the ID of the newly created customer and goes on to send requests to the two legal systems, providing the ID of the customer to check, and - because the request/reply pattern works best with a correlation ID - it supplies the customer ID to be used as a correlation ID.
+
+And then, the saga should be able to handle the two responses:
 
     public void Handle(LegalInfoAcquiredInFirstSystem first)
     {
@@ -103,6 +113,8 @@ That was the declarative part of setting up the saga - only thing left, is to wr
         PossiblyPerformCompleteAction();
     }
 
+and, since we don't know the order in which the responses will arrive, this code must perform a complete saga completion check:
+
     void PossiblyPerformCompleteAction()
     {
         if (Data.GotLegalInfoFromFirstSystem && Data.GotLegalInfoFromSecondSystem)
@@ -112,6 +124,8 @@ That was the declarative part of setting up the saga - only thing left, is to wr
             MarkAsComplete();
         }
     }
+
+Note how `MarkAsComplete()` is called when the saga is complete - this will allow the underlying saga persister to delete the saga, if it so desires.
 
 ## "Saga"?
 
