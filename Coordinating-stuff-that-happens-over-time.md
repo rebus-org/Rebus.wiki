@@ -37,7 +37,7 @@ Then, I'd make a simple model that would comprise the state of the saga:
         public Guid Id { get; set; }
         public int Revision { get; set; }
 
-        // add your own fields and object down here:
+        // add your own fields and objects down here:
         public string CrmCustomerId { get; set; }
         public bool GotLegalInfoFromFirstSystem { get; set; }
         public bool GotLegalInfoFromSecondSystem { get; set; }
