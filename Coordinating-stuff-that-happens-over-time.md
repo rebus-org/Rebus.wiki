@@ -78,7 +78,7 @@ That was the declarative part of setting up the saga - only thing left, is to wr
 
     public void Handle(CustomerCreated customerCreated)
     {
-         // if saga is not new, we swallow the event
+         // if saga is not new, we swallow the event - this is how you make the saga idempotent
          if (!IsNew) return;
 
          // store the CRM customer ID in the saga
