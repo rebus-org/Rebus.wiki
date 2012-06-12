@@ -95,7 +95,7 @@ That was the declarative part of setting up the saga - only thing left, is to wr
          });
     }
 
-This handler method ensures, by checking `IsNew`, that we're guaranteed to have only one single instance of the saga for each customer ID running. Then, it saves the ID of the newly created customer and goes on to send requests to the two legal systems, providing the ID of the customer to check, and - because the request/reply pattern works best with a correlation ID - it supplies the customer ID to be used as a correlation ID.
+This handler method ensures, by checking `IsNew`, that we're guaranteed to have only one single instance of the saga for each customer ID running. Then, it saves the ID of the newly created customer and goes on to send requests to the two legal systems, providing the ID of the customer to check, and then, because our use of the request/reply pattern obligate a correlation ID, it supplies the customer ID to be used to correlate replies with the saga.
 
 And then, the saga should be able to handle the two responses:
 
