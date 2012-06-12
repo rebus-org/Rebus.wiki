@@ -16,9 +16,9 @@ Yes, but it may or may not adhere to your definition of a service bus. You see, 
 
 * common message exchange patterns like point to point, request/reply, publish/subscribe made easy
 * advanced coordination of messages, i.e. process managers (or "sagas" in NServiceBus terminology)
-* polymorphic message dispatch
+* timeout manager that allows message delivery to be deferred to the future
+* polymorphic message dispatch that allows for deriving semantics off of existing messages
 * handler pipeline re-ordering
-* message encryption
 * MSMQ queue inspector
 * and more
 
