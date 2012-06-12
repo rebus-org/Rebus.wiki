@@ -26,7 +26,25 @@ Then, I'd make a simple model that would comprise the state of the saga:
 
     public class CollectLegalInformationSagaData : ISagaData
     {
+        // these two are required by Rebus
+        public Guid Id { get; set; }
+        public int Revision { get; set; }
+
+        // add your own fields and object down here:
+        public string CrmCustomerId { get; set; }
+        public bool GotLegalInfoFromFirstSystem { get; set; }
+        public bool GotLegalInfoFromSecondSystem { get; set; }
     }
+
+As you can see, our state consists on three pieces of information:
+
+* the CRM ID of the new customer
+* whether we got legal information from the first system
+* whether we got legal information from the second system
+
+Now, the transitions and mapping would be implemented like this:
+
+
 
 ## "Saga"?
 
