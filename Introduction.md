@@ -10,7 +10,7 @@ When I say "enterprise service bus", I'm talking about a _thing that in a transp
 
 Rebus achieves this with clever usage of messaging and old and proven patterns for exchanging them.
 
-Rebus will do this in .NET, and primarily by using MSMQ as a platform to transport messages. Work is ongoing however, to get Rebus working in the same reliable manner with additional transport implementations.
+Rebus will do this in .NET, and primarily by using MSMQ as a platform to transport messages. Work is ongoing however, to get Rebus working in the same reliable manner with additional transport implementations, which will allow you to use e.g. RabbitMQ for message queueing, and HTTP/HTTPS to move messages between physical locations or in and out of DMZ.
 
 ### Technically, what is it?
 
