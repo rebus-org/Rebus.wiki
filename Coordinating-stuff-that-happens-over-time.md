@@ -129,6 +129,6 @@ Note how `MarkAsComplete()` is called when the saga is complete - this will allo
 
 ## "Saga"?
 
-The term is stolen from a paper on long-lived transactions in a database context, and it is not entirely accurate according to the original definition because the Rebus/NServiceBus implementations don't require you to implement any kind of rollback/compensating actions. 
+The term is stolen from a paper on long-lived transactions in a database context, and it is not entirely accurate according to the original definition because the Rebus/NServiceBus implementations don't require you to implement any kind of rollback/compensating actions in the case where there's deviance from the sunshine scenario. 
 
 It's probably just called "Saga" because it sounds cool, way better than "Workflow", "Process Manager", etc. It does, however, correspond pretty accurately to the [process manager as defined by Gregory Hohpe](http://eaipatterns.com/ProcessManager.html).
