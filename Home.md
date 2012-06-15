@@ -11,7 +11,9 @@ Rebus depends on .NET 4 and can be found by searching for NuGet packages _includ
 
 ### Walkthrough
 You might want to take a look at this very simple sample:
+
 * [[Getting started]]
+
 Also, you might want to check out the "Scenarios" section further down for some information on how different problems can be solved very elegantly with Rebus.
 
 # Configuration
