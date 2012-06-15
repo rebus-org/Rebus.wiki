@@ -1,41 +1,8 @@
 ![Bedford OB](http://mookid.dk/oncode/wp-content/2011/10/logo400x150.png)
 
-# Introduction
+# Welcome!
 
-Welcome to the official Rebus documentation wiki! In here, you will find a few snippets and some words about Rebus. 
-
-### What is Rebus?
-
-Rebus is a service bus implementation, similar in nature to NServiceBus, MassTransit, and Rhino ESB. In fact, it was built from the outset to align with NServiceBus in almost every aspect, in order to allow you (and me) to start out with Rebus and feel safe, because it would always be possible to migrate to NServiceBus if Rebus for some reason fell short (which I don't think it will).
-
-### Service bus? Really?
-
-Yes, but it may or may not adhere to your definition of a service bus. You see, the "enterprise service bus" term is severely overloaded, so people mean many different things when they say it. 
-
-When I say "enterprise service bus", I'm talking about a _thing that in a transparent and distributed way enables communication between bounded contexts_. That is, Rebus is present in your bounded contexts, but your code doesn't need to know of the bus or care whether any other bounded contexts are interacting.
-
-Rebus will do this in .NET, and primarily by using MSMQ as a platform to transport messages. Work is ongoing however, to get Rebus working in the same reliable manner with additional transport implementations.
-
-### Technically, what is it?
-
-Rebus is a library that has the `RebusBus` class as its main component. You create an instance of it, and then you start it. When your application shuts down, you remember to dispose it. Therefore, you must take care of hosting the bus yourself, e.g. in your web application process, in your Windows service process, in your console application, etc.
-
-### Feature list
-
-Just bragging. Check out the "Scenarios" section for some words on how real world problems can be solved with some of these building blocks.
-
-* common message exchange patterns like point to point, request/reply, publish/subscribe made easy
-* advanced coordination of messages, i.e. process managers (or "sagas" in NServiceBus terminology)
-* timeout manager that allows message delivery to be deferred to the future
-* subscriptions, sagas and timeouts can be stored in either Microsoft SQL Server, MongoDB, or RavenDB
-* polymorphic message dispatch that allows for deriving semantics off of existing messages
-* handler pipeline re-ordering
-* MSMQ queue inspector
-* and more
-
-### Preconditions
-
-It is assumed that the reader is fairly well-accustomed to .NET development, and knows how to e.g. pull down NuGet packages, put in appropriate `using` statements, etc.
+Welcome to the official Rebus documentation wiki! In here, you will find a few snippets and some words about Rebus. If haven't already done it, you might want to read the [[introduction]].
 
 # General help
 
