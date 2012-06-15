@@ -1,6 +1,6 @@
 ![Bedford OB](http://mookid.dk/oncode/wp-content/2011/10/logo400x150.png)
 
-# Welcome!
+# Welcome dear friend!
 
 Welcome to the official Rebus documentation wiki! In here, you will find a few snippets and some words about Rebus. If haven't already done it, you might want to read the [[introduction]].
 
