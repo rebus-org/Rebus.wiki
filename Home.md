@@ -6,7 +6,7 @@ Welcome to the official Rebus documentation wiki! In here, you will find a few s
 
 ### What is Rebus?
 
-Rebus is a service bus implementation, similar in nature to NServiceBus, MassTransit, and Rhino ESB. In fact, it was built from the outset to align with NServiceBus in almost every aspect, in order to allow you (and me) to start out with Rebus and feel safe, because it would always be feasible to migrate to NServiceBus if Rebus for some reason fell short.
+Rebus is a service bus implementation, similar in nature to NServiceBus, MassTransit, and Rhino ESB. In fact, it was built from the outset to align with NServiceBus in almost every aspect, in order to allow you (and me) to start out with Rebus and feel safe, because it would always be possible to migrate to NServiceBus if Rebus for some reason fell short (which I don't think it will).
 
 ### Service bus? Really?
 
