@@ -4,10 +4,12 @@
 
 Welcome to the official Rebus documentation wiki! In here, you will find a few snippets and some words about Rebus. If haven't already done it, you might want to read the [[introduction]].
 
-# General help
+# Getting started
 
+### Get the library
 Rebus depends on .NET 4 and can be found by searching for NuGet packages _including pre-release packages_ with the text "rebus". If you're a PSH kind of guy, you could e.g. `install-package rebus.castle.windsor -pre -project NameOfYourProject`.
 
+### Getting started
 You might want to take a look at this very simple sample:
 * [[Getting started]]
 
