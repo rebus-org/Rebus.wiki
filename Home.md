@@ -10,7 +10,15 @@ Rebus is a service bus implementation, similar in nature to NServiceBus, MassTra
 
 ### Service bus? Really?
 
-Yes, but it may or may not adhere to your definition of a service bus. You see, the "enterprise service bus" term is severely overloaded, so people mean many different things when they say it. When I say "enterprise service bus", I'm talking about a _thing that in a transparent and distributed way enables communication between bounded contexts_.
+Yes, but it may or may not adhere to your definition of a service bus. You see, the "enterprise service bus" term is severely overloaded, so people mean many different things when they say it. 
+
+When I say "enterprise service bus", I'm talking about a _thing that in a transparent and distributed way enables communication between bounded contexts_. That is, Rebus is present in your bounded contexts, but your code doesn't need to know of the bus or care whether any other bounded contexts are interacting.
+
+Rebus will do this in .NET, and primarily by using MSMQ as a platform to transport messages. Work is ongoing however, to get Rebus working in the same reliable manner with additional transport implementations.
+
+### Technically, what is it?
+
+Rebus is a library that has the `RebusBus` class as its main component. You create an instance of it, and then you start it. When your application shuts down, you remember to dispose it. Therefore, you must take care of hosting the bus yourself, e.g. in your web application process, in your Windows service process, in your console application, etc.
 
 ### Feature list
 
