@@ -16,6 +16,8 @@ Rebus will do this in .NET, and primarily by using MSMQ as a platform to transpo
 
 Rebus is a library that has the `RebusBus` class as its main component. You create an instance of it, and then you start it. When your application shuts down, you remember to dispose it. Therefore, you must take care of hosting the bus yourself, e.g. in your web application process, in your Windows service process, in your console application, etc.
 
+There's a [[configuration API]] available, that helps you instantiate `RebusBus` in a human-readable and slightly more declarative way than doing the instantiation manually.
+
 ### Feature list
 
 Just bragging. Check out the "Scenarios" section for some words on how real world problems can be solved with some of these building blocks.
