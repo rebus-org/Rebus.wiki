@@ -29,6 +29,14 @@ Just bragging. Check out the "Scenarios" section for some words on how real worl
 * MSMQ queue inspector
 * and more
 
+### Non-feature list
+
+These are features that have been consciously left out, and will most likely never be part of Rebus (because you're better off building these things yourself).
+
+* configuration management - i.e. varying configurations across environments - is not part of Rebus, because Rebus doesn't want to mess with how you're doing this
+* visual service editor - i.e. a GUI where you can paint your architecture with doodles - will not be part of Rebus, because Rebus is very code-centric - if you want a visual overview, I suggest you write a simple app yourself that scans your app.config/web.config files for endpoint mappings and generates a graphical service dependency graph
+* and more ;)
+
 ### Preconditions
 
 It is assumed that the reader is fairly well-accustomed to .NET development, and knows how to e.g. pull down NuGet packages, put in appropriate `using` statements, etc.
