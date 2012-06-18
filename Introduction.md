@@ -24,7 +24,7 @@ Just bragging. Check out the "Scenarios" section for some words on how real worl
 * advanced coordination of messages, i.e. process managers (or "sagas" in NServiceBus terminology)
 * timeout manager that allows message delivery to be deferred to the future
 * subscriptions, sagas and timeouts can be stored in either Microsoft SQL Server, MongoDB, or RavenDB
-* polymorphic message dispatch that allows for deriving semantics off of existing messages
+* polymorphic message dispatch that allows messages to compose by implementing multiple interfaces
 * handler pipeline re-ordering
 * MSMQ queue inspector
 * and more
