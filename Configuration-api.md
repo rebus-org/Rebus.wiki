@@ -14,37 +14,7 @@ There's one special case to this: The first call to `Configure.With(...)` will r
 
 This question can't be answered in one single sentence, because it depends on what you're planning on using Rebus for. Often, when dealing with libraries and frameworks that can be configured, you're better off staying away from configuring stuff explicitly if it is the default anyway, so here's the minimum configuration needed to get up and running with the bus in different modes...
 
-### One-way client mode
-
-This mode isn't completely implemented yet - await issue [#102](https://github.com/mookid8000/Rebus/issues/102). In this mode, the bus doesn't have its own input queue - therefore, it is capable only of sending messages. 
-
-This mode can be useful e.g. in systems where the web tier needs to send commands to application servers, but there's no need for the web tier to receive replies of any kind.
-
-It follows from this that the bus cannot subscribe to anything either.
-
-TODO: configuration sample
-
-### Server
-
-This is the simplest full-duplex mode of the bus. In this mode, the bus needs an input queue and therefore also an error queue. 
-
-The input queue address will be supplied as the `rebus-return-address` header in all sent messages, including the internally used subscription messages (which gets sent when you `bus.Subscribe`).
-
-TODO: configuration sample
-
-### Publisher
-
-The publisher mode covers the fact that the bus can handle the internally used subscription messages, and thus it can `bus.Publish` events as well.
-
-A publisher should have some kind of persistent subscription storage (unless you're really really aware of what you're doing), otherwise subscribers might get dropped in the event of a publisher restart.
-
-TODO: configuration sample
-
-### Orchestrator
-
-The orchestrator is a bus that can contain sagas. Sagas should most likely also be stored somewhere persistent, but it's entirely legal to choose the in-memory saga persister if your sagas are very short-lived and don't need to survive restarts.
-
-TODO: configuration sample
+Check out the [[different bus modes]] for information on which configurations make sense.
 
 ## Implementing your own container adapter
 
