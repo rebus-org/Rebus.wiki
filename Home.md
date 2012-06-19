@@ -30,6 +30,8 @@ The following aspects can be (and some of them must be) configured:
 * [[Handler pipeline]]
 * and more
 
+When you're considering which aspects to configure, please take a moment to study the [[different bus modes]] - that should enable you to judge which aspects are required to configure, and which aspects can safely be left out.
+
 # Scenarios
 
 Here, I will briefly cover different scenarios where Rebus can really help.
