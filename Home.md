@@ -2,7 +2,7 @@
 
 # Welcome dear friend!
 
-Welcome to the official Rebus documentation wiki! In here, you will find a few snippets and some words about Rebus. If haven't already done it, you might want to read the [[introduction]].
+Welcome to the official Rebus documentation wiki! In here, you will find a few snippets and some words about Rebus. If you haven't already done it, you might want to read the [[introduction]].
 
 # Getting started
 
