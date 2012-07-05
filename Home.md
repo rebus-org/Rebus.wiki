@@ -10,7 +10,7 @@ Welcome to the official Rebus documentation wiki! In here, you will find a few s
 Rebus depends on .NET 4 only. Everything that is feasible to implement with the BCL only is included in Rebus' core DLL: `Rebus.dll` - that means MSMQ, SQL Server persistence, and more is in the DLL. Integration with other stuff can be achieved with various integration DLLs. Rebus will probably only work in Windows environments.
 
 ### Get the library
-Rebus is currently available only through NuGet and can be found by searching for NuGet packages _including pre-release packages_ with the text "rebus". If you're a PSH kind of guy, you could e.g. `install-package rebus.castle.windsor -pre -project NameOfYourProject`.
+Rebus binaries are currently available only through NuGet and can be found by searching for NuGet packages _including pre-release packages_ with the text "rebus". If you're a PSH kind of guy, you could e.g. `install-package rebus.castle.windsor -pre -project NameOfYourProject`.
 
 ### Walkthrough
 You might want to take a look at this very simple sample:
