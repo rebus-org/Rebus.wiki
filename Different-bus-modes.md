@@ -26,8 +26,8 @@ A publisher should have some kind of persistent subscription storage (unless you
 
 TODO: configuration sample
 
-## Orchestrator
+## Process Manager
 
-The orchestrator is a bus that can contain sagas. Sagas should most likely also be stored somewhere persistent, but it's entirely legal to choose the in-memory saga persister if your sagas are very short-lived and don't need to survive restarts.
+The process manager is a bus that can contain sagas. Sagas should most likely also be stored somewhere persistent, but it's entirely legal to choose the in-memory saga persister if your sagas are very short-lived and don't need to survive restarts.
 
-TODO: configuration sample
+TODO: configuration sample - and maybe think of a better name? I really wanted to call it "Raconteur", but maybe that's a little too pretentious...?
