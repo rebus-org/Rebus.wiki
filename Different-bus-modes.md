@@ -2,21 +2,37 @@ Since Rebus can be configured in many ways, there's probably a few modes of oper
 
 ## One-way client mode
 
-This mode isn't completely implemented yet - await issue [#102](https://github.com/mookid8000/Rebus/issues/102). In this mode, the bus doesn't have its own input queue - therefore, it is capable only of sending messages. 
+With MSMQ, you can run Rebus in the so-called one-way client mode. In this mode, the bus doesn't have its own input queue - therefore, it is capable only of sending messages. 
 
 This mode can be useful e.g. in systems where the web tier needs to send commands to application servers, but there's no need for the web tier to receive replies of any kind.
 
-It follows from this that the bus cannot subscribe to anything either.
+It follows from this that the bus cannot subscribe to anything either. It is allowed, however, to add a `rebus-return-address` header to a message and point to someone else, which will cause the recipient to reply to that someone.
 
-TODO: configuration sample
+An example configuration might look like this:
+
+    Configure.With(adapter)
+        .Transport(t => t.UseMsmqInOneWayClientMode())
+        (...)
 
 ## Server
 
 This is the simplest full-duplex mode of the bus. In this mode, the bus needs an input queue and therefore also an error queue. 
 
-The input queue address will be supplied as the `rebus-return-address` header in all sent messages, including the internally used subscription messages (which gets sent when you `bus.Subscribe`).
+The server's input queue address will be supplied as the `rebus-return-address` header in all sent messages, including the internally used subscription messages (which get sent when you `bus.Subscribe`).
 
-TODO: configuration sample
+For example:
+
+    Configure.With(adapter)
+        .Transport(t => t.UseMsmqAndGetInputQueueNameFromAppConfig())
+        (...)
+
+In this case, we tell the configuration API to pick up the input queue name from the application's app.config. Therefore, you must also supply at least the following tiny bit of XML in your app.config:
+
+    <configSections>
+        <section name="rebus" type="Rebus.Configuration.RebusConfigurationSection, Rebus" />
+    </configSections>
+
+    <rebus inputQueue="inputQueueName" errorQueue="errorQueueName" />
 
 ## Publisher
 
