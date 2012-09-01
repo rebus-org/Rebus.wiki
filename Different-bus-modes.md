@@ -40,7 +40,19 @@ The publisher mode covers the fact that the bus can handle the internally used s
 
 A publisher should have some kind of persistent subscription storage (unless you're really really aware of what you're doing), otherwise subscribers might get dropped in the event of a publisher restart.
 
-TODO: configuration sample
+If you want to persist your subscriptions in a Microsoft SQL Server, you might want to configure the bus like this:
+
+    Configure.With(adapter)
+        .Transport(t => t....)
+        .Subscriptions(s => s.StoreInSqlServer(connectionString, subscriptionsTableName))
+        (...)
+
+where `subscriptionsTableName` points to a table in the database specified by the supplied ´connectionString` whose schema is this: 
+
+    message_type nvarchar(200) not null
+    endpoint nvarchar(200) not null
+
+and both columns make up the compound primary key.
 
 ## Process Manager
 
