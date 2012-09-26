@@ -22,6 +22,4 @@ Check out the [[different bus modes]] for information on which configurations ma
 
 ## Implementing your own container adapter
 
-If you're interested in implementing your own adapter, please derive it off of `AbstractContainerAdapter` (which narrows the interface down a bit), and take a look at one of the existing adapter implementations. Your adapter implementation should be able to pass a suite of tests currently residing in the `Contracts` namespace of `Rebus.Tests`.
-
-It should be noted that achieving the right behavior may or may not be trivial, because of subtle differences in how various containers treat e.g. registering the same type as an implementation of multiple services combined with a singleton lifestyle. There's more subleties as well. Please make sure your adapter passes the tests from the test suite...
+If you're interested in implementing your own adapter, please take a look at one of the existing adapter implementations. Your adapter implementation should be able to pass a suite of tests currently residing in the `Contracts` namespace of `Rebus.Tests`. It's very simple, however, because Rebus itself does not rely on auto-wiring or lifestyle.
