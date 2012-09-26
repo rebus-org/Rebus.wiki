@@ -12,6 +12,8 @@ In the example above, `SomeAspect` and `ChooseSomeSetting()` are just shown in o
 
 There's one special case to this: The first call to `Configure.With(...)` will return a special configurer, that allows for logging to be configured. This is only possible on the first call, because logging should be properly set up before all the other configurers are run, thus allowing configurers to log things properly.
 
+Moreover, several configurers can only be called once because otherwise it would lead to an ambiguous configuration. E.g. configuring serialization twice will yield a `ConfigurationException`. You can, however, configure `Decorators` and `Events` mutliple times if you like.
+
 ## What's the minimum needed configuration?
 
 This question can't be answered in one single sentence, because it depends on what you're planning on using Rebus for. Often, when dealing with libraries and frameworks that can be configured, you're better off staying away from configuring stuff explicitly if it is the default anyway, so here's the minimum configuration needed to get up and running with the bus in different modes...
