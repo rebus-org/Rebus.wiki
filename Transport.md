@@ -52,6 +52,10 @@ or, if you prefer, you can specify everything in code like this:
 
 The encryption relies on the same key being configured in all Rebus apps that should be able to communicate.
 
+### RabbitMQ transport
+
+
+
 ### Other transports
 
-Transports exist for Azure and RabbitMQ, but they're to be considered very immature - even compared to the rest of Rebus. If the Azure and Rabbit transports eat your sandwich and ruin your life, don't come crying to me and say I should have told you so.
+A transports implementation exists for Azure as well, but it's to be considered _very immature_ - even compared to the RabbitMQ transport. If the Azure transport eats your sandwich, steals your wife, and just generally ruins your life, don't come to me, all angry and tearful, blaming me. I warned you.
