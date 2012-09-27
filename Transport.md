@@ -32,26 +32,26 @@ No matter how you specify the queue names, the queues will automatically be crea
 
 ### Encrypted MSMQ transport
 
-If you're worried that someone will eavesdrop and read messages that your applications are sending and receiving, you can enable the encrypted MSMQ transport. It can be done either the preferred way, i.e. by configuring the names and stuff in XML:
+If you're worried that someone might eavesdrop and read the messages that your applications are sending and receiving, you can enable the encrypted MSMQ transport. It can be done either the preferred way, i.e. by configuring the names and stuff in XML:
 
     Configure.With(...)
         .Transport(t => UseEncryptedMsmqAndGetConfigurationFromAppConfig())
         // etc
 
-accompanied by something like this (initialization vector and key can be generated with the `RijndaelManaged` class):
+accompanied by something like this (the key can be generated with the `RijndaelManaged` class, or you can leave the generation to Rebus by trying to start the bus without it):
 
     <rebus inputQueue="my-service.input" errorQueue="my-service.error">
-        <rijndael iv="OLYKdaDyETlu7NbDMC45dA==" key="oA/ZUnFsR9w1qEatOByBSXc4woCuTxmR99tAuQ56Qko="/>
+        <rijndael key="oA/ZUnFsR9w1qEatOByBSXc4woCuTxmR99tAuQ56Qko="/>
     </rebus>
 
 or, if you prefer, you can specify everything in code like this:
 
     Configure.With(...)
-        .Transport(t => UseEncryptedMsmq("my-service.input", "my-service.error", iv, key))
+        .Transport(t => UseEncryptedMsmq("my-service.input", "my-service.error", key))
         // etc
 
-The encryption relies on the same initialization vector and key being configured in all Rebus apps that should be able to communicate.
+The encryption relies on the same key being configured in all Rebus apps that should be able to communicate.
 
 ### Other transports
 
-Transports exist for Azure and Rabbit, but they're to be considered very immature - even compared to the rest of Rebus. If the Azure and Rabbit transports eat your sandwich and ruin your life, don't come crying to me and say I should have told you so.
+Transports exist for Azure and RabbitMQ, but they're to be considered very immature - even compared to the rest of Rebus. If the Azure and Rabbit transports eat your sandwich and ruin your life, don't come crying to me and say I should have told you so.
