@@ -69,7 +69,7 @@ Rebus logs a lot of things, mostly Debug information that is most likely uninter
 Rebus Info logging is more interesting, because it will tell you information on when the bus starts up and shuts down etc. Therefore, e.g. to know that the system shuts down properly, it can be nice to leave Info logging on in your environments.
 
 ### Warn and above
-Warn and Error level logging should always be turned on, because this will always be interesting!
+_Warn and Error level logging should always be turned on_, because these log levels are reserved for the interesting messages!
 
 One thing should be noted: When your code throws during the handling of messages, it is NOT treated as an error until the message is moved to the service's error queue. I.e., during retries, multiple warnings may be logged, intil the final retry that results in an Error log, whereafter the message is moved out of the way.
 
