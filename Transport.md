@@ -54,7 +54,13 @@ The encryption relies on the same key being configured in all Rebus apps that sh
 
 ### RabbitMQ transport
 
+A transport implementation for RabbitMQ is being developed and tested at the moment, so if you include the `Rebus.RabbitMQ` package, you can go
 
+    Configure.With(...)
+        .Transport(t => t.UseRabbitMqAndGetInputQueueNameFromAppConfig())
+        // etc
+
+as well. As RabbitMQ is a totally different beast compared to MSMQ, there's some other really interesting options available for the RabbitMQ transport as well. Please check out the [[RabbitMQ transport]] for more information.
 
 ### Other transports
 
