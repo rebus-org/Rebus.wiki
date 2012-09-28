@@ -1,10 +1,10 @@
 "Routing", eh? Routing with the NServiceBus/MassTransit/Rhino ESB/Rebus class of service bus implementations is pretty simple: Either you do it manually, e.g. like so
 
-    bus.Send("some.destination.queue.name", someMessage);
+    advancedBus.Routing.Send("some.destination.queue.name", someMessage);
 
 and
 
-    bus.Subscribe<TSomeEvent>("some.destination.queue.name");
+    advancedBus.Routing.Subscribe<TSomeEvent>("some.destination.queue.name");
 
 which is NOT the preferred way of routing things. This is mainly due to two facts:
 
