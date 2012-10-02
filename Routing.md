@@ -8,8 +8,8 @@ and
 
 which is NOT the preferred way of routing things. This is mainly due to two facts:
 
-1 Hardcoding message destinations makes your system unflexible.
-1 Your application should not care about these things anyway - routing should be implemented by the bus.
+1. Hardcoding message destinations makes your system unflexible.
+1. Your application should not care about these things anyway - routing should be implemented by the bus.
 
 ## How do you use the bus to route things?
 
