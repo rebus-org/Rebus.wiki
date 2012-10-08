@@ -1,4 +1,4 @@
-When Rebus received the message, it keeps the message's ID in a dictionary along with a few pieces of information on when the message was received, etc.
+When Rebus receives a message, it keeps the message's ID in an in-memory dictionary along with a few pieces of information on when the message was received, etc.
 
 _It also keeps track of how many times it has seen the message before!_
 
