@@ -1,19 +1,18 @@
 This is a very basic example on how to get started.
 
-Create a C# project - any kind of project really - and use NuGet to pull down `Rebus.Castle.Windsor` (and in turn the `Rebus` package), and then find someplace where you can write the following magic spells (in this case, we're pretending to be in a console application):
+Create a C# project - any kind of project really - and use NuGet to pull down the `Rebus` package, and then find someplace where you can write the following magic spells (in this case, we're pretending to be in a console application):
 
     // we have the container in a variable, but you would probably stash it in a static field somewhere
-    var container = new WindsorContainer();
+    using(var adapter = new BuiltinContainerAdapter())
+    {
+        Configure.With()
+            .Transport(t => t.UseMsmqAndGetInputQueueNameFromAppConfig())
+            .DetermineEndpoints(d => d.FromRebusConfigurationSection())
+            .CreateBus().Start();
 
-    Configure.With(new WindsorContainerAdapter(container))
-        .Transport(t => t.UseMsmqAndGetInputQueueNameFromAppConfig())
-        .DetermineEndpoints(d => d.FromRebusConfigurationSection())
-        .CreateBus().Start();
-
-    Console.WriteLine("Press enter to quit");
-    Console.ReadLine();
-
-    container.Dispose(); //< always dispose bus when your app quits - here done via the container
+        Console.WriteLine("Press enter to quit");
+        Console.ReadLine();
+    } //< always dispose bus when your app quits - here done via the container adapter
 
 and then, before you run it, add the following XML abracadabra to your app.config/web.config:
 
@@ -27,9 +26,9 @@ and then, before you run it, add the following XML abracadabra to your app.confi
         </endpoints>
     </rebus>
 
-Then, see if you can run the program without getting slapped in the face with exceptions and whatnot. If so, try adding a handler to your container:
+Then, see if you can run the program without getting slapped in the face with exceptions and whatnot. If so, try adding a handler to the simple builtin container adapter:
 
-    container.Register(Component.For<IHandleMessages<DateTime>>().ImplementedBy<PrintDateTime>());
+    adapter.Register(typeof(PrintDateTime));
 
 and the handler looks like this:
 
@@ -44,11 +43,11 @@ and the handler looks like this:
 and then make your app send the current time to itself by doing something like this (before the `Console.ReadLine()`, obviously ;)):
 
     var timer = new System.Timers.Timer();
-    timer.Elapsed += delegate { container.Resolve<IBus>().SendLocal(DateTime.Now); };
+    timer.Elapsed += delegate { adapter.Bus.SendLocal(DateTime.Now); };
     timer.Interval = 1000;
     timer.Start();
 
 which will make the app send the current time to itself every second.
 
-The code shown here can be found in a fully functional and runnable version here: https://github.com/mookid8000/Rebus/tree/master/samples/Rebus.Samples/TimePrinter
+The code shown here can be found in a fully functional and runnable version (using the Windsor container adapter) here: https://github.com/mookid8000/Rebus/tree/master/samples/Rebus.Samples/TimePrinter 
     
