@@ -36,9 +36,9 @@ When you're considering which aspects to configure, please take a moment to stud
 
 Here, I will briefly cover different scenarios where Rebus can really help.
 
-* [[Web service integration]]
-* [[Handing off work]]
-* [[Coordinating stuff that happens over time]]
+* [[Web service integration]] - making synchronous calls to external systems robust by building an asynchronous request/reply messaging facade
+* [[Handing off work]] - processing stuff asynchronously in the background
+* [[Coordinating stuff that happens over time]] - using sagas to coordinate communication with multiple services
 * and more
 
 and then, a special message if you're [[implementing CQRS]]...
