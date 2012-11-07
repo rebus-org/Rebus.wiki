@@ -5,7 +5,7 @@ Create a C# project - any kind of project really - and use NuGet to pull down th
     // we have the container in a variable, but you would probably stash it in a static field somewhere
     using(var adapter = new BuiltinContainerAdapter())
     {
-        Configure.With()
+        Configure.With(adapter)
             .Transport(t => t.UseMsmqAndGetInputQueueNameFromAppConfig())
             .DetermineEndpoints(d => d.FromRebusConfigurationSection())
             .CreateBus().Start();
