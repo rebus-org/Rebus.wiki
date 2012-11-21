@@ -26,7 +26,7 @@ Please note that, for `inputQueue` and `errorQueue` attributes to have effect, y
         .Transport(t => t.UseMsmqAndGetInputQueueNameFromAppConfig())
         .(...)
 
-and for the <endpoints> element to have effect, you need to configure Rebus to route messages based on the Rebus configuration section, like so:
+and for the `<endpoints>` element to have effect, you need to configure Rebus to route messages based on the Rebus configuration section, like so:
 
     Configure.With(....)
         .DetermineEndpoint(t => t.FromRebusConfigurationSection())
