@@ -14,3 +14,6 @@ Either you turn to Rebus' log - a full exception will be logged at the WARN leve
 
 Moreover, to make it even easier, the full exceptions will also be included in a header inside the message, allowing Rebus Snoop to show you what went wrong.
 
+## A word of warning
+
+If you configure Rebus to retry messages many times, the in-memory list of exception details could grow quite large, effectively generating the symptoms of a memory leak. Therefore, Rebus will keep at most 10 pieces of full exception details around, trimming the list of the oldest whenever a new one arrives.
