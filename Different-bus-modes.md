@@ -44,7 +44,8 @@ If you want to persist your subscriptions in a Microsoft SQL Server, you might w
 
     Configure.With(adapter)
         .Transport(t => t....)
-        .Subscriptions(s => s.StoreInSqlServer(connectionString, subscriptionsTableName))
+        .Subscriptions(s => s.StoreInSqlServer(connectionString, subscriptionsTableName)
+                             .EnsureTableIsCreated())
         (...)
 
 where `subscriptionsTableName` points to a table in the database specified by the supplied ´connectionString` whose schema is this: 
@@ -52,10 +53,31 @@ where `subscriptionsTableName` points to a table in the database specified by th
     message_type nvarchar(200) not null
     endpoint nvarchar(200) not null
 
-and both columns make up the compound primary key.
+and both columns make up the compound primary key. In the example above, `EnsureTableIsCreated` is called, invoking the automatic schema generation if the table is not present.
 
 ## Process Manager
 
 The process manager is a bus that can contain sagas. Sagas should most likely also be stored somewhere persistent, but it's entirely legal to choose the in-memory saga persister if your sagas are very short-lived and don't need to survive restarts.
 
-TODO: configuration sample - and maybe think of a better name? I really wanted to call it "Raconteur", but maybe that's a little too pretentious...?
+If you want to configure Rebus to store saga data in Microsoft SQL Server, you can do it like this:
+
+    Configure.With(adapter)
+        .Transport(t => t...)
+        .Sagas(s => s.StoreInSqlServer(connectionString, sagaIndexTableName, sagaDataTableName)
+                     .EnsureTablesAreCreated())
+        (...)
+
+where `sagaIndexTableName` is a table in the database specified by `connectionString` whose schema is like this:
+
+    saga_type nvarchar(40) not null
+    key nvarchar(200) not null
+    value nvarchar(200) not null
+    saga_id uniqueidentifier not null
+
+and `sagaDataTableName` is a table whose schema is like this:
+
+    id uniqueidentifier not null
+    revision int not null
+    data nvarchar(max) not null
+
+As you might have figured out already, Rebus requires two tables to be present in order to store sagas because it manually keeps an index of correlation properties persistent on the side.
