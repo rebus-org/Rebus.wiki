@@ -8,9 +8,9 @@ where `myContainerAdapter` is an instance of something that implements `IContain
 
 If you don't need an IoC container for your application, you can use `BuiltinContainerAdapter` and then retrieve the resulting `IBus` instance from it after completing the configuration.
 
-In the example above, `SomeAspect` and `ChooseSomeSetting()` are just shown in order to exemplify the general pattern where a method is called to choose which aspected should be configured, and in the `Action<TConfigurer>` you can then call stuff in order to have the container adapter register things in the underlying IoC container.
+In the example above, `SomeAspect` and `ChooseSomeSetting()` are just shown in order to exemplify the general pattern where a method is called to choose which aspected should be configured, and in the `Action<TConfigurer>` you can then call stuff in order to configure some aspect of Rebus.
 
-There's one special case to this: The first call to `Configure.With(...)` will return a special configurer, that allows for logging to be configured. This is only possible on the first call, because logging should be properly set up before all the other configurers are run, thus allowing configurers to log things properly.
+There's one special case to this: The first call to `Configure.With(...)` will return a special configurer, that allows for logging to be configured. This is only possible on the first call, because logging should be properly set up before all the other configurers are run, thus allowing configurers to log things properly if they want.
 
 Moreover, several configurers can only be called once because otherwise it would lead to an ambiguous configuration. E.g. configuring serialization twice will yield a `ConfigurationException`. You can, however, configure `Decorators` and `Events` mutliple times if you like.
 
