@@ -81,3 +81,5 @@ and `sagaDataTableName` is a table whose schema is like this:
     data nvarchar(max) not null
 
 As you might have figured out already, Rebus requires two tables to be present in order to store sagas because it manually keeps an index of correlation properties persistent on the side.
+
+In the example above `EnsureTablesAreCreated` is called, which will invoke the automatic schema generation if none of the specified table names are present in the database. 
