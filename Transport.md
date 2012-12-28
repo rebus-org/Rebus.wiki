@@ -66,4 +66,4 @@ The encryption relies on the same key being configured in all Rebus apps that sh
 
 ### Other transports
 
-A transports implementation exists for Azure as well, but it's to be considered _very immature_ - even compared to the RabbitMQ transport. If the Azure transport eats your sandwich, steals your wife, and just generally ruins your life, don't come to me, all angry and tearful, blaming me. I warned you.
+A transports implementation exists for Azure Queues and Azure Service bus as well, but they're to be considered _very immature_! If the Azure transports divorce you from your wife, eat your sandwich, piss in your coffee, and just generally ruin your life, don't come to me, all angry and tearful, blaming me. I warned you!
