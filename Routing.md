@@ -47,7 +47,7 @@ Rebus comes with two flavors of routing configuration, and they're very much ali
 
 ### Doing it, Rebus style
 
-First, you should configure Rebus to look up mapping the app.config/web.config:
+First, you should configure Rebus to look up endpoint mappings in app.config/web.config:
 
     Configure.With(...)
         .DetermineDestination(d => d.FromRebusConfigurationSection())
