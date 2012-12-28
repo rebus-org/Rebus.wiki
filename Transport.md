@@ -1,4 +1,4 @@
-Choosing a transport, i.e. which mechanism will actually transfer your messages, has a great impact on the characteristics you can expect from your service bus. In Rebus' current state, only the MSMQ transport is close to be considered a little bit mature ;)
+Choosing a transport, i.e. which mechanism will actually transfer your messages, has a great impact on the characteristics you can expect from your service bus. In Rebus' current state, the MSMQ and the RabbitMQ transport can be considered fairly mature, as there are people using these two for critical stuff out there.
 
 ## Configuring it
 
@@ -30,12 +30,23 @@ which will make Rebus send and receive messages using MSMQ, receiving messages f
 
 No matter how you specify the queue names, the queues will automatically be created if they do not already exist. They will automatically be made transactional, and the owner will be the current user, and local administrators will be granted full rights to the queues.
 
-### Encrypted MSMQ transport
+### RabbitMQ transport
 
-If you're worried that someone might eavesdrop and read the messages that your applications are sending and receiving, you can enable the encrypted MSMQ transport. It can be done either the preferred way, i.e. by configuring the names and stuff in XML:
+A transport implementation for RabbitMQ is being developed and tested at the moment, so if you include the `Rebus.RabbitMQ` package, you can go
 
     Configure.With(...)
-        .Transport(t => UseEncryptedMsmqAndGetConfigurationFromAppConfig())
+        .Transport(t => t.UseRabbitMqAndGetInputQueueNameFromAppConfig())
+        // etc
+
+as well. As RabbitMQ is a totally different beast compared to MSMQ, there's some other really interesting options available for the RabbitMQ transport as well. Please check out the [[RabbitMQ transport]] for more information.
+
+### Encrypted transport
+
+If you're worried that someone might eavesdrop and read the messages that your applications are sending and receiving, you can enable encryption as a decorator on whichever transport you've chosen. It can be done the preferred way by configuring the shared secret in XML:
+
+    Configure.With(...)
+        .Transport(t => (...))
+        .Decorators(t => t.EncryptMessageBodies())
         // etc
 
 accompanied by something like this (the key can be generated with the `RijndaelManaged` class, or you can leave the generation to Rebus by trying to start the bus without it):
@@ -47,20 +58,11 @@ accompanied by something like this (the key can be generated with the `RijndaelM
 or, if you prefer, you can specify everything in code like this:
 
     Configure.With(...)
-        .Transport(t => UseEncryptedMsmq("my-service.input", "my-service.error", key))
+        .Transport(t => (...))
+        .Decorators(t => t.EncryptMessageBodies(keyBase64))
         // etc
 
 The encryption relies on the same key being configured in all Rebus apps that should be able to communicate.
-
-### RabbitMQ transport
-
-A transport implementation for RabbitMQ is being developed and tested at the moment, so if you include the `Rebus.RabbitMQ` package, you can go
-
-    Configure.With(...)
-        .Transport(t => t.UseRabbitMqAndGetInputQueueNameFromAppConfig())
-        // etc
-
-as well. As RabbitMQ is a totally different beast compared to MSMQ, there's some other really interesting options available for the RabbitMQ transport as well. Please check out the [[RabbitMQ transport]] for more information.
 
 ### Other transports
 
