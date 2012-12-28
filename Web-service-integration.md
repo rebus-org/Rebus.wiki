@@ -8,7 +8,7 @@ The crux is that communicating directly with an external party _imposes their av
 
 ## How can Rebus solve that?
 
-By following a rule, where all communication with external parties is done through a Rebus service using request/response messaging, you can benefit from [[automatic retries and error handling]]. This means that if there's a hiccup somewhere, then the automatic retries will most likely ensure that the request succeeds - and if it doesn't (if the external party is just plain down), then the request will be moved to the service's error queue, allowing you to retry the message some time in the future.
+By following a rule, where all communication with external parties is done through a Rebus service using request/response messaging, you can benefit from [[automatic retries and error handling]]. This means that if there's a hiccup somewhere, then the automatic retries will most likely ensure that the request succeeds - and if it doesn't (if the external party is just plain broken), then the request will be moved to the service's error queue, allowing you to retry the message some time in the future.
 
 ## One thing to be aware of
 
