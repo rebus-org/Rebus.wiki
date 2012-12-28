@@ -8,4 +8,6 @@ An example on adding semantics is when the `rebus-time-to-be-received` (see http
 
 ## A little note on separate send and receive transports
 
-Please note that even though message transportation is divided into separate `ISendMessages` and `[[IReceiveMessages]]` interfaces, some functionality requires that they both refer to the same transport - e.g. the `ISendMessages` implementation will be used to moved messages to the error queue, but those messages will be received via `IReceiveMessages`.
+Please note that even though message transportation is divided into separate `ISendMessages` and `[[IReceiveMessages]]` interfaces, some functionality requires that they both refer to the same transport - e.g. the `ISendMessages` implementation will be used to moved a failing message to the error queue, but that message was received via `IReceiveMessages`.
+
+Generally speaking, you have to be really aware of what you're doing if you configure the bus to use different transport mechanisms for sending and receiving messages.
