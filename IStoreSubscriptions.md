@@ -8,6 +8,10 @@ which will make Rebus send a subscription request to the owner of the given even
 
 When the publisher then publishes a `SomethingInterestingHappened`, the subscription storage will be used to look up a list of endpoints to whom the published message will be sent.
 
+## Current implementations
+
+Out of the box, Rebus can store subscriptions in SQL Server, and in an XML file (which is not recommended for most scenarios). And then there's packages that allow you to store subscriptions in RavenDB and MongoDB.
+
 ## A note on RabbitMQ and routing
 
 Since Rebus' RabbitMQ transport implementation implements `IMulticastTransport`, and it can be configured to take responsibility of routing published messages to subscribers, it's not necessary to configure a subscriptions storage if you choose to do so.
