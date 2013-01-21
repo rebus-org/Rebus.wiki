@@ -44,3 +44,12 @@ Here, I will briefly cover different scenarios where Rebus can really help.
 * and more
 
 and then, a special message if you're [[implementing CQRS]]...
+
+# More stuff
+
+Rebus comes with a few things in addition to the messagaging library. They are listed here, along with words on how mature/immature they are, etc.
+
+* [[Timeout Manager]]
+* [[Snoop]]
+* [[HTTP Gateway]]
+* (...)
