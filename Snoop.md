@@ -1,4 +1,4 @@
-Snoop is a badly named simple MSMQ queue inspector. It's very simple, and probably a little buggy. 
+Snoop is a badly named simple MSMQ queue inspector. It's a little buggy, and it's very simple. 
 
 It does however do something that can't easily be done otherwise:
 
@@ -11,3 +11,5 @@ It does however do something that can't easily be done otherwise:
 You can download a ZIP file with Snoop here: http://mookid.dk/oncode/wp-content/2013/01/Rebus.Snoop_.zip
 
 ![Creepy Eye](http://mookid.dk/oncode/wp-content/2013/01/1358787736_eye.png)
+
+![Snoop screenshot](http://mookid.dk/oncode/wp-content/2013/01/snoop-window.png)
