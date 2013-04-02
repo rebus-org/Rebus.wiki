@@ -53,3 +53,7 @@ Rebus comes with a few things in addition to the messagaging library. They are l
 * [[Snoop]]
 * [[HTTP Gateway]]
 * (...)
+
+# Changelog
+
+Rebus now has a changelog in the repo: [CHANGELOG.md](https://github.com/mookid8000/Rebus/blob/master/CHANGELOG.md)
