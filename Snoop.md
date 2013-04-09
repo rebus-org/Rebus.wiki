@@ -3,7 +3,7 @@ Snoop is a badly named simple MSMQ queue inspector. It's pretty buggy and ugly, 
 
 1. provides a way to inspect your MSMQ queues
 1. can decode Rebus messages
-1. can delete messages
+1. can copy/move/delete messages
 1. can show exception details of failed messages
 1. can move failed messages back to the source queue (i.e. "retry messages")
 
