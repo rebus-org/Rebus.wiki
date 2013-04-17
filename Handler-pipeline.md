@@ -33,3 +33,5 @@ which will fit a special implementation of `IInspectHandlerPipeline` that orders
         //etc
 
 Please note that you cannot specify each handler more than once, and you cannot call `SpecifyOrderOfHandlers` more than once. If you need more complex logic, you can make your own implementation of `IInspectHandlerPipeline`, which may even add and remove handlers at will.
+
+If you're interested in reading more about this, check out the secion on [[Message dispatch]].
