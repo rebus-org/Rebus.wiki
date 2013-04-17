@@ -41,7 +41,7 @@ Now, finally, we're ready to actually call some handlers! We have a sequence of 
 Therefore, we dispatch like this (not actual C# code ;)):
 
 * For each handler `h`
-** For each logical message `m`
-*** If `m` can be dispatched to `h`: Do it
+    * For each logical message `m`
+        * If `m` can be dispatched to `h`: Do it
 
 AND - this is important - the message queue transaction AND the Rebus unit of work (if you're using that) span this entire process. This means that a single transport message can and should be handled as a single unit of work, either committing or rolling back the whole thing atomically.
