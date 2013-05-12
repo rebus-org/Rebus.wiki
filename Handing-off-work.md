@@ -34,6 +34,22 @@ which via Udi Dahan's immensely awesome [domain events implementation](http://ww
 
 E.g. there might be a `LetterService` listening to this event, which ensures that a receipt is generated and emailed to the customer when this happens, etc etc.
 
+In order to get the code running, we need a bit of configuration. Add the rebus section to your app/web.config file:
+
+    <rebus>
+        <endpoints>
+            <add messages="SomeAssembly" endpoint="my-app.input" />
+        </endpoints>
+    </rebus>
+
+To avoid the process publishing the message also consumes it, you need to configure Rebus to use one-way mode:
+
+    Configure.With(adapter)
+        .Logging(l => l.None())
+        .Transport(t => t.UseRabbitMqInOneWayMode("connectionString"))
+        
+If you use MSMQ, there's a similar transport called UseMsmqInOneWayMode.
+
 ## Cool!
 
 Yes, this is very cool. It allows your server to concentrate on doing the least amount of work necessary in order to process its requests, and then different bounded contexts can eavesdrop and start working on stuff as a consequence of this.
