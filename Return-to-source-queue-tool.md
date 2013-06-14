@@ -23,6 +23,29 @@ Then it has two modes of operation:
 
 Moreover, it can perform a _dry run_, i.e. it can simulate a run.
 
-## ReturnToSourceQueue.RabbitMq
+## Aww comeon gimme an example
+
+### Interactive mode (you'll be prompted)
+
+	C:\Projects\Rebus\src\Rebus.ReturnToSourceQueue.Msmq\bin\Debug>returnToSourceQueue.msmq.exe
+	Perform a (d)ry dun or actually (m) move messages? (d/m) > d
+	Please type the name of an error queue > finance.backend.error
+	Move (a)ll messages back to their source queues or (p)rompt for each message (a/p) > p
+	Would you like to move 3d0adb87-f9e1-4172-8429-ad0ce3954006\31465673 to finance.backend.input@MHG-PC? (y/n) (y/n) > y
+	Moved 3d0adb87-f9e1-4172-8429-ad0ce3954006\31465673 to finance.backend.input@MHG-PC
+	Would you like to move 3d0adb87-f9e1-4172-8429-ad0ce3954006\31465675 to finance.backend.input@MHG-PC? (y/n) (y/n) > y
+	Moved 3d0adb87-f9e1-4172-8429-ad0ce3954006\31465675 to finance.backend.input@MHG-PC
+	Would you like to move 3d0adb87-f9e1-4172-8429-ad0ce3954006\31465677 to finance.backend.input@MHG-PC? (y/n) (y/n) >
+
+### Scripted mode
+
+C:\Projects\Rebus\src\Rebus.ReturnToSourceQueue.Msmq\bin\Debug>returnToSourceQueue.msmq.exe finance.backend.error --auto-move --dry
+	Moved 3d0adb87-f9e1-4172-8429-ad0ce3954006\31465673 to finance.backend.input@MHG-PC
+	Moved 3d0adb87-f9e1-4172-8429-ad0ce3954006\31465675 to finance.backend.input@MHG-PC
+	Moved 3d0adb87-f9e1-4172-8429-ad0ce3954006\31465677 to finance.backend.input@MHG-PC
+	Moved 3d0adb87-f9e1-4172-8429-ad0ce3954006\31465680 to finance.backend.input@MHG-PC
+	Aborting queue transaction
+
+## What about RabbitMq?
 
 Sorry, but the tool has not yet been made in a Rabbit flavor.
