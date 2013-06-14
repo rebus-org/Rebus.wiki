@@ -39,13 +39,12 @@ Moreover, it can perform a _dry run_, i.e. it can simulate a run.
 
 ### Scripted mode
 
-C:\Projects\Rebus\src\Rebus.ReturnToSourceQueue.Msmq\bin\Debug>returnToSourceQueue.msmq.exe finance.backend.error --auto-move --dry
+	C:\Projects\Rebus\src\Rebus.ReturnToSourceQueue.Msmq\bin\Debug>returnToSourceQueue.msmq.exe finance.backend.error --auto-move --dry
 	Moved 3d0adb87-f9e1-4172-8429-ad0ce3954006\31465673 to finance.backend.input@MHG-PC
 	Moved 3d0adb87-f9e1-4172-8429-ad0ce3954006\31465675 to finance.backend.input@MHG-PC
 	Moved 3d0adb87-f9e1-4172-8429-ad0ce3954006\31465677 to finance.backend.input@MHG-PC
 	Moved 3d0adb87-f9e1-4172-8429-ad0ce3954006\31465680 to finance.backend.input@MHG-PC
 	Aborting queue transaction
-
 ## What about RabbitMq?
 
 Sorry, but the tool has not yet been made in a Rabbit flavor.
