@@ -51,6 +51,7 @@ Rebus comes with a few things in addition to the messagaging library. They are l
 
 * [[Timeout Manager]]
 * [[Snoop]]
+* [[Return to source queue tool]]
 * [[HTTP Gateway]]
 * (...)
 
