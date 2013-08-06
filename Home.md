@@ -35,8 +35,9 @@ The following aspects can be (and some of them must be) configured:
 When you're considering which aspects to configure, please take a moment to study the [[different bus modes]] - that should enable you to judge which aspects are required to configure, and which aspects can safely be left out.
 
 Here's a couple of things that you might want to read:
-* [The different bus modes][different bus modes]
-* [[Correlation IDs]] 
+* [[Different bus modes]]
+* [[Return addresses]]
+* [[Correlation IDs]]
 
 # Scenarios
 
