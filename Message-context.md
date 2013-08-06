@@ -23,7 +23,7 @@ The `Abort()` method is useful when you have some kind of message handler, e.g. 
 
     public class AuthenticationThingie : IHandleMessages<object> { ... }
 
-that you've configured to always be first in the [[message handler pipeline]] by going
+that you've configured to always be first in the [[handler pipeline]] by going
 
     Configure.With(...)
         .SpecifyOrderOfHandlers(s => s.First<AuthenticationThingie>())
