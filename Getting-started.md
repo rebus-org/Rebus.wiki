@@ -7,7 +7,7 @@ Create a C# project - any kind of project really - and use NuGet to pull down th
     {
         Configure.With(adapter)
             .Transport(t => t.UseMsmqAndGetInputQueueNameFromAppConfig())
-            .DetermineEndpoints(d => d.FromRebusConfigurationSection())
+            .MessageOwnership(d => d.FromRebusConfigurationSection())
             .CreateBus().Start();
 
         Console.WriteLine("Press enter to quit");
