@@ -1,0 +1,1 @@
+In a similar way to how [[Correlation IDs]] work, a user context may also flow through message handlers - i.e. _if_ the special `Headers.UserName` header has been added to a handled message, the header will automatically be transferred to all outgoing messages when they're sent.
