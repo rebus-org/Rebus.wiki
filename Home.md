@@ -40,6 +40,7 @@ Here's a couple of things that you might want to read:
 * [[Correlation IDs]]
 * [[Message context]]
 * [[User context]]
+* [[Wire level messages]]
 
 # Scenarios
 
