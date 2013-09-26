@@ -9,6 +9,6 @@ Snoop is a badly named simple MSMQ queue inspector, does some stuff that can't e
 1. can purge and delete queues
 1. can show the contents of the transactional dead-letter queue
 
-You can download a ZIP file with Snoop here: http://mookid.dk/oncode/wp-content/2013/05/Rebus.Snoop_.zip
+You can download a ZIP file with Snoop here: http://mookid.dk/oncode/wp-content/2013/09/Rebus.Snoop_.zip
 
 ![Snoop screenshot](http://mookid.dk/oncode/wp-content/2013/01/snoop-window.png)
