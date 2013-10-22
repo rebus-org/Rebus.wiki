@@ -15,6 +15,6 @@ Of course the constructor above is not satisfied with `...`, it does require som
 * `[[IReceiveMessages]]`
 * `[[IStoreSubscriptions]]`
 * `[[IStoreSagaData]]`
-* `[[IDetermineDestination]]`
+* `[[IDetermineMessageOwnership]]`
 * `[[ISerializeMessages]]`
 * `[[IInspectHandlerPipeline]]`
