@@ -42,6 +42,7 @@ Here's a couple of things that you might want to read:
 * [[User context]]
 * [[Wire level messages]]
 * [[Transactions]]
+* [[How does Rebus compare to other .NET service buses?]]
 
 # Scenarios
 
