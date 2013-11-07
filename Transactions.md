@@ -2,9 +2,11 @@
 
 Out of the box, Rebus will NOT use DTC. This is a deliberate design choice, because my opinion is that data consistency and resiliency against failures are are much better handled by being conscious about how those things work and what the consequences are.
 
-Another thing is that distributed transactions sacrifice a substantial amount of performance in order to
+Another thing is that distributed transactions are usually quite expensive, performance-wise, because of the communication overhead involved. Also, since DTC (as everyone else) is subject to [the CAP theorem](http://en.wikipedia.org/wiki/CAP_theorem), it will have to give up availability (the 'A' in CAP) when a network partition occurs.
 
 ## So, how does it work then?
+
+To put it shortly: _By committing transactions in the right order_.
 
 
 
