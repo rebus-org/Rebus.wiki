@@ -8,6 +8,45 @@ Another thing is that distributed transactions are usually quite expensive, perf
 
 To put it shortly: _By committing transactions in the right order_.
 
+## Scenarios
+
+### I am not in a transaction - I want to send a message
+
+Nothing to worry about here - just `bus.Send` the message, and all is good.
+
+### I am not in a transaction - I want to either publish a message or send several messages
+
+Since publishing a message with Rebus consists of sending the message directly to possibly many subscribers, these two operations are equivalent (unless you're using the RabbitMQ transport in its multicast incarnation - then a `bus.Publish` translates into one single publish in RabbitMQ).
+
+So, if it's important to you that either ALL or NONE of the recipients/subscribers get the message, you must perform the operation in a transaction. You can do that by letting Rebus enlist in an ordinary ambient transaction like so:
+
+    using(var tx = new TransactionScope())
+    {
+        // perform several calls to the queueing system in here
+        bus.Send(something);
+        bus.Send(somethingElse);
+        bus.Publish(whatever);
+
+        tx.Complete();
+    }
+
+This will work, because Rebus' transports are nice enough to enlist a lightweight queue transaction in the ambient transaction, thus allowing all queue interactions to be performed withing that transaction, and thus committed/rolled back atomically.
+
+### I am in a Rebus message handler
+
+In this special case, Rebus will create a queue transaction _which will surround the entire processing of the message_. This means that Rebus will
+
+* receive the incoming message
+* send/publish all outgoing messages
+
+as a part of the same queue transaction.
+
+This also means that if your work fails, the queue transaction is rolled back, and nothing is lost.
+
+_THE ONLY THING TO LOOK OUT FOR:_ is if your work SUCCEEDS, but _committing the queue transaction fails_, then the incoming message will be received again. But this time, you will already have performed your work - but none of your outgoing messages will have been sent. 
+
+In this case - and you may already have figured this out - you must _keep adhering to the rules of how to implement idempotency_, which state that you must perform the same externally visible actions, _even when your internal state reveals that you have already processed the incoming message_.
+
 
 
 ## I want to use DTC!
