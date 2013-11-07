@@ -41,6 +41,7 @@ Here's a couple of things that you might want to read:
 * [[Message context]]
 * [[User context]]
 * [[Wire level messages]]
+* [[Transactions]]
 
 # Scenarios
 
