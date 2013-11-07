@@ -47,7 +47,9 @@ _THE ONLY THING TO LOOK OUT FOR:_ is if your work SUCCEEDS, but _committing the 
 
 In this case - and you may already have figured this out - you must _keep adhering to the rules of how to implement idempotency_, which state that you must perform the same externally visible actions, _even when your internal state reveals that you have already processed the incoming message_.
 
+This way, a strict "at least once-delivery guarantee" is kept all the way through, and can be guaranteed at all times, no matter how you might decide to let your chaos monkey kill machines and/or processes.
 
+With MSMQ this is highly unlikely, though, because the queueing system is residing on each machine, and thus there's no remote communication involved. It's a thing to look out for with RabbitMQ though.
 
 ## I want to use DTC!
 
