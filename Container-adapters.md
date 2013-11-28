@@ -42,3 +42,46 @@ When you're working with sagas and you have multiple worker threads, _it is impo
 This is because of the `Data` property on the handler - this is where the current saga instance will be put, and if your handler instance is a singleton it will be shared between threads, most likely leading to the hardest-to-track-down bugs you'll ever not track down.
 
 You know what? Just forget about the "when this and when that" I said above - _just make sure, always, that your handlers are registered with a transient lifestyle!_ - in general, transient lifestyle is a better default for IoC container components, and that is a fact.
+
+## The built-in container adapter
+
+Since you may not need a full-blown IoC container, and since you may be wishing for a more lightweight way of handling messages, Rebus has a built-in container adapter.
+
+It's not an IoC container, so it's a little different - one aspect that's different, is that it implements `IDisposable` - this means that the adapter can be disposed, which you should do when your application shuts down.
+
+You can dispose the `IBus` too - basically, just make sure you either dispose the `IBus` or the `BuiltInContainerAdapter`.
+
+Here's an example on how it can be used:
+
+    using(var adapter = new BuiltInContainerAdapter())
+    {
+        Configure.With(adapter)
+            .Transport(t => t.UseMsmq("inputQueue", "error"))
+            .CreateBus()
+            .Start();
+
+        // here's the bus
+        var bus = adapter.Bus;
+
+        // publish greetings forever
+        while(true)
+        {
+            bus.Publish(Console.ReadLine());
+        }
+    }
+
+If you want to handle messages with `BuiltInContainerAdapter`, you have a couple of options - first, you can register a type _with a default constructor_ as a handler:
+
+    adapter.Register(typeof(SomeHandler));
+
+or you can help the adapter by offering to instantiate the handler yourself (e.g. to inject something):
+
+    adapter.Register(() => new SomeHandler(someDependency));
+
+In both cases, the `Register` method (which is generic) will reflect on the handler type and figure out which messages it can handler.
+
+Lastly, there's the inline handler:
+
+    adapter.Handle<SomeMessage>(msg => Console.WriteLine("Got message: {0}", msg.Text));
+
+which is mostly neat in demos and automated tests.
