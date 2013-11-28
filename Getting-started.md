@@ -49,5 +49,5 @@ and then make your app send the current time to itself by doing something like t
 
 which will make the app send the current time to itself every second.
 
-The code shown here can be found in a fully functional and runnable version (using the Windsor container adapter) here: https://github.com/mookid8000/Rebus/tree/master/samples/Rebus.Samples/TimePrinter 
+The code shown here can be found in a fully functional and runnable version (using the Windsor container adapter) here: https://github.com/rebus-org/RebusSamples/tree/master/TimePrinter
     
