@@ -29,7 +29,7 @@ Please note that, for `inputQueue` and `errorQueue` attributes to have effect, y
 and for the `<endpoints>` element to have effect, you need to configure Rebus to route messages based on the Rebus configuration section, like so:
 
     Configure.With(....)
-        .DetermineEndpoint(t => t.FromRebusConfigurationSection())
+        .MessageOwnership(t => t.FromRebusConfigurationSection())
         .(...)
 
 ### Configure encryption key
