@@ -35,10 +35,23 @@ No matter how you specify the queue names, the queues will automatically be crea
 A transport implementation for RabbitMQ is being developed and tested at the moment, so if you include the `Rebus.RabbitMQ` package, you can go
 
     Configure.With(...)
-        .Transport(t => t.UseRabbitMqAndGetInputQueueNameFromAppConfig())
+        .Transport(t => t.UseRabbitMqAndGetInputQueueNameFromAppConfig("amqp://localhost))
         // etc
 
 as well. As RabbitMQ is a totally different beast compared to MSMQ, there's some other really interesting options available for the RabbitMQ transport as well. Please check out the [[RabbitMQ transport]] for more information.
+
+### Azure Service Bus transport
+
+A transport implementation has been made that uses Azure Service Bus to move messages around. It will automatically create a topic called `Rebus` and create subscriptions within that topic - one for each logical input queue.
+
+You can configure Rebus to use it by going
+
+    Configure.With(...)
+        .Transport(t => t.UseAzureServiceBus(connectionString, "my_input_queue", "error")
+        .(...)
+        // etc
+
+including several other `UseAzureServiceBus...` variants. If you're curious, read [[more about the Azure Service Bus transport]].
 
 ### Encrypted transport
 
@@ -66,4 +79,4 @@ The encryption relies on the same key being configured in all Rebus apps that sh
 
 ### Other transports
 
-A transports implementation exists for Azure Queues and Azure Service bus as well, but they're to be considered _very immature_! If the Azure transports divorce you from your wife, eat your sandwich, piss in your coffee, and just generally ruin your life, don't come to me, all angry and tearful, blaming me. I warned you!
+A transports implementation exists for Azure Queues as well, but it's to be considered _very immature_! If the Azure Queues transport divorces you from your wife, eats your sandwich, pisses in your coffee, and just generally ruins your life, don't say I didn't warn you!
