@@ -28,7 +28,7 @@ The method can be found under the key specified by the const string `AzureServic
         // ...
     }
 
-
+can implement its `Handle` method by periodically scheduling a peek lock renewal like this:
 
     public void Handler(GoSlow message)
     {
@@ -47,3 +47,23 @@ The method can be found under the key specified by the const string `AzureServic
             HandleMessageForAsLongAsItTakes(message);
         }
     }
+
+allowing it to handle the message forever, if that is what it takes.
+
+Of course, care should be taken to avoid clogging your handlers with long-running operations - and you might also want to isolate the renewal action invocation in some kind of wrapper that allows your handler code to stay clean - e.g. something like this:
+
+    public void Handler(GoSlow message)
+    {
+        using(_longRunningOperation.Begin())
+        {
+            HandleMessageForAsLongAsItTakes(message);
+        }
+    }
+
+where the `System.Timers.Timer` and `IMessageContext` action is hidden behind an interface that looks like this:
+
+    public interface ILongRunningOperation
+    {
+        IDisposable Begin();
+    }
+
