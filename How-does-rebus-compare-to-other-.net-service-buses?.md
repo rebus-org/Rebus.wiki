@@ -8,7 +8,7 @@ One core difference between Rebus and NServiceBus, is that Rebus _does not defau
 
 ### MassTransit
 
-The most prominent _free_ .NET service bus implementation out there, and one that I had such a hard time configuring and running in 2010 that I have up and created Rebus.
+The most prominent _free_ .NET service bus implementation out there, and one that I had such a hard time configuring and running in 2010 that I gave up and created Rebus.
 
 I don't know that much about MassTransit, except it seems that RabbitMQ has become the de facto default transport for it. If anyone knows more about this, please enlighten me :)
 
