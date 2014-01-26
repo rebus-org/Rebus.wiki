@@ -40,7 +40,8 @@ Here's a couple of things that you might want to read:
 * [[Correlation IDs]]
 * [[Message context]]
 * [[User context]]
-* [[Wire level messages]]
+* [[Wire level format of messages]]
+* [[Message compression and encryption]]
 * [[Transactions]]
 * [[How does Rebus compare to other .NET service buses?]]
 
