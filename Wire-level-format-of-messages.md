@@ -27,4 +27,4 @@ Rebus' default serializer, the built-in JSON serializer, is nice enough to do th
 
 ### Example
 
-[Rebus message example](https://dl.dropboxusercontent.com/u/8614955/Rebus%20wiki/simple%20Rebus%20transport%20message.png)
+https://dl.dropboxusercontent.com/u/8614955/Rebus%20wiki/simple%20Rebus%20transport%20message.png
