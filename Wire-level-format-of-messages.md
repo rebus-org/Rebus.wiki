@@ -27,4 +27,6 @@ Rebus' default serializer, the built-in JSON serializer, is nice enough to do th
 
 ### Example
 
+This message is a simple class called `Work` containing a single integer value `MessageId` - it's been sent from a one-way client (i.e. there's no `rebus-return-address` header for replies), and the message body is UTF7-encoded JSON.
+
 ![](https://dl.dropboxusercontent.com/u/8614955/Rebus%20wiki/simple%20Rebus%20transport%20message.png)
