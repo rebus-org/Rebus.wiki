@@ -24,3 +24,7 @@ Since most (if not all) transports support the basic transfer of raw bytes, this
 If the serializer is nice, it will add `rebus-content-type` and `rebus-encoding` headers to the transport message, allowing you to write specialized tools that can inspect message contents no matter how they are serialized.
 
 Rebus' default serializer, the built-in JSON serializer, is nice enough to do that. Other serializers might not do that.
+
+### Example
+
+[Rebus message example](https://dl.dropboxusercontent.com/u/8614955/Rebus%20wiki/simple%20Rebus%20transport%20message.png)
