@@ -37,7 +37,7 @@ in order to compress messages whose raw `byte[]` payload exceeds 512 bytes in le
 
     Configure.With(...)
         .(...)
-        .Decorators(d => d.CompressMessageBodies(8192))
+        .Decorators(d => d.CompressMessageBodies())
         .(...)
 
 in order to use the default threshold of 2048 bytes.
