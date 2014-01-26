@@ -30,7 +30,7 @@ So, if it's important to you that either ALL or NONE of the recipients/subscribe
         tx.Complete();
     }
 
-This will work, because Rebus' transports are nice enough to enlist a lightweight queue transaction in the ambient transaction, thus allowing all queue interactions to be performed withing that transaction, and thus committed/rolled back atomically.
+This will work, because Rebus' transports are nice enough to enlist a lightweight queue transaction in the ambient transaction, thus allowing all queue interactions to be performed within that transaction, and thus committed/rolled back atomically.
 
 ### I am in a Rebus message handler
 
