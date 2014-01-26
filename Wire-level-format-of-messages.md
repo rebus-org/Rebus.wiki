@@ -20,3 +20,7 @@ You can of course attach your own custom headers to messages (by using the `bus.
 ### Message body
 
 Since most (if not all) transports support the basic transfer of raw bytes, this is what Rebus message bodies are transferred as. It is up to your chosen message serializer to convert a [`TransportMessageToSend`](https://github.com/rebus-org/Rebus/blob/master/src/Rebus/TransportMessageToSend.cs) instance into a `byte[]`, and then at the receiving end to convert the received `byte[]` into a [`ReceivedTransportMessage`](https://github.com/rebus-org/Rebus/blob/master/src/Rebus/ReceivedTransportMessage.cs).
+
+If the serializer is nice, it will add `rebus-content-type` and `rebus-encoding` headers to the transport message, allowing you to write specialized tools that can inspect message contents no matter how they are serialized.
+
+Rebus' default serializer, the built-in JSON serializer, is nice enough to do that. Other serializers might not do that.
