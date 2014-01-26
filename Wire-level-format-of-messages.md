@@ -17,3 +17,6 @@ All the special Rebus headers are described in more detail [in the code](https:/
 
 You can of course attach your own custom headers to messages (by using the `bus.AttachHeader(...)` method), thus allowing you to pass your own metadata along with messages. Many of the special Rebus headers can be set as well (e.g. `rebus-return-address`, in order to have the reply sent to another endpoint than the requestor), but you should be careful to test that you get the expected behavior.
 
+### Message body
+
+Since most (if not all) transports support the basic transfer of raw bytes, this is what Rebus message bodies are transferred as. It is up to your chosen message serializer to convert a [`TransportMessageToSend`](https://github.com/rebus-org/Rebus/blob/master/src/Rebus/TransportMessageToSend.cs) instance into a `byte[]`, and then at the receiving end to convert the received `byte[]` into a [`ReceivedTransportMessage`](https://github.com/rebus-org/Rebus/blob/master/src/Rebus/ReceivedTransportMessage.cs).
