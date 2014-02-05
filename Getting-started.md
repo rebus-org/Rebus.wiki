@@ -1,5 +1,7 @@
 This is a very basic example on how to get started.
 
+Make sure you have MSMQ installed on your machine (Program & Features)
+
 Create a C# project - any kind of project really - and use NuGet to pull down the `Rebus` package, and then find someplace where you can write the following magic spells (in this case, we're pretending to be in a console application):
 
     // we have the container in a variable, but you would probably stash it in a static field somewhere
@@ -14,7 +16,7 @@ Create a C# project - any kind of project really - and use NuGet to pull down th
         Console.ReadLine();
     } //< always dispose bus when your app quits - here done via the container adapter
 
-and then, before you run it, add the following XML abracadabra to your app.config/web.config:
+Now add the using statements for `Rebus` and `Rebus.Transports.Msmq` and then, before you run it, add the following XML abracadabra to your app.config/web.config:
 
     <configSections>
         <section name="rebus" type="Rebus.Configuration.RebusConfigurationSection, Rebus" />
@@ -26,7 +28,7 @@ and then, before you run it, add the following XML abracadabra to your app.confi
         </endpoints>
     </rebus>
 
-Then, see if you can run the program without getting slapped in the face with exceptions and whatnot. If so, try adding a handler to the simple builtin container adapter:
+Then, see if you can run the program without getting slapped in the face with exceptions and whatnot. If so, try adding a handler to the simple built in container adapter:
 
     adapter.Register(typeof(PrintDateTime));
 
