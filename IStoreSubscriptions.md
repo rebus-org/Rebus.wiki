@@ -10,7 +10,7 @@ When the publisher then publishes a `SomethingInterestingHappened`, the subscrip
 
 ## Current implementations
 
-Out of the box, Rebus can store subscriptions in SQL Server, and in an XML file (which is not recommended for most scenarios). And then there's packages that allow you to store subscriptions in RavenDB and MongoDB.
+Out of the box, Rebus can store subscriptions in SQL Server, and in an XML file (which is not recommended for most scenarios). And then there's packages that allow you to store subscriptions in RavenDB, MongoDB, and Postgres.
 
 ## A note on RabbitMQ and routing
 
