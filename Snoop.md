@@ -12,3 +12,6 @@ Snoop is a badly named simple MSMQ queue inspector, does some stuff that can't e
 You can download a ZIP file with Snoop here: http://mookid.dk/oncode/wp-content/2013/09/Rebus.Snoop_.zip
 
 ![Snoop screenshot](http://mookid.dk/oncode/wp-content/2013/01/snoop-window.png)
+
+# Chocolatey
+If you're hip with the hipsters and using [Chocolatey](https://chocolatey.org/), you can install Snoop via the following command: `cinst Rebus.Snoop`.
