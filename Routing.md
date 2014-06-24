@@ -23,7 +23,7 @@ and
 
 ## So how does the bus route things?
 
-Rebus relies on the very simple `[[IDetermineDestination]]` interface in order to route messages - the interface provides a simple mapping from a message type to an endpoint name.
+Rebus relies on the very simple `[[IDetermineMessageOwnership]]` interface in order to route messages - the interface provides a simple mapping from a message type to an endpoint name.
 
 Rebus will look up a destination using this mechanism when you `bus.Send` messages, and when you `bus.Subscribe` to messages.
 
