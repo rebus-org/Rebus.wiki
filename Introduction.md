@@ -42,3 +42,32 @@ These are features that have been consciously left out, and will most likely nev
 ### Preconditions
 
 It is assumed that the reader is fairly well-accustomed to .NET development, and knows how to e.g. pull down NuGet packages, put in appropriate `using` statements, etc.
+
+### So what does it look like?
+
+Ignoring configuration code, your Rebus code (in a publisher endpoing) might look like this:
+
+    bus.Publish(new ImportantThingHappened
+    {
+        Id = 139,
+        Importance = Importance.High
+    });
+
+if you want to make information about important things happening available to the world, and like this (in a subscriber endpoint):
+
+    public class ImportantThingHappenedHandler : IHandleMessages<ImportantThingHappened>
+    {
+        public void Handle(ImportantThingHappened message)
+        {
+            var id = message.Id;
+            var importance = message.Importance;
+
+            // do stuff in here
+        }
+    }
+
+in order to be able to handle `ImportantThingHappened` events, and than at startup in order to begin subscribing to this particular message type:
+
+    bus.Subscribe<ImportantThingHappened>();
+
+This is of course a silly example, so please check out the [Scenarios](https://github.com/rebus-org/Rebus/wiki#scenarios) section of the wiki front page for some real-world usage scenarios.
