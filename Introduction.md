@@ -25,8 +25,9 @@ Just bragging. Check out the "Scenarios" section for some words on how real worl
 * common message exchange patterns like point to point, request/reply, publish/subscribe made easy
 * advanced coordination of messages, i.e. process managers (or "sagas" in NServiceBus terminology)
 * timeout manager that allows message delivery to be deferred to the future
-* subscriptions, sagas and timeouts can be stored in either Microsoft SQL Server, MongoDB, or RavenDB
-* polymorphic message dispatch that allows messages to compose by implementing multiple interfaces
+* messages can be transferred using MSMQ, RabbitMQ, Azure Service Bus, SQL Server, and even by using a shared directory in the file system
+* subscriptions, sagas and timeouts can be stored in either Microsoft SQL Server, MongoDB, RavenDB, or PostgreSQL
+* polymorphic message dispatch that allows messages to compose by implementing multiple interfaces and enables handler reuse
 * handler pipeline re-ordering
 * MSMQ queue inspector
 * and more
@@ -44,6 +45,8 @@ These are features that have been consciously left out, and will most likely nev
 It is assumed that the reader is fairly well-accustomed to .NET development, and knows how to e.g. pull down NuGet packages, put in appropriate `using` statements, etc.
 
 ### So what does it look like?
+
+Don't pay attentions to all the fluffy descriptions of what constitutes an "enterprise service bus" - in this case, _it's just a messaging library_ that makes it easy to send messages from one process to another, usually by sending the message _without explicitly telling where to deliver it_ - that part is configured elsewhere.
 
 Ignoring configuration code, your Rebus code (in a publisher endpoing) might look like this:
 
