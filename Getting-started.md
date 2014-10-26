@@ -16,7 +16,7 @@ Create a C# project - any kind of project really - and use NuGet to pull down th
         Console.ReadLine();
     } //< always dispose bus when your app quits - here done via the container adapter
 
-Now add the using statements for `Rebus` and `Rebus.Transports.Msmq` and then, before you run it, add the following XML abracadabra to your app.config/web.config:
+Now add the using statements for `Rebus.Configuration` and `Rebus.Transports.Msmq` and then, before you run it, add the following XML abracadabra to your app.config/web.config:
 
     <configSections>
         <section name="rebus" type="Rebus.Configuration.RebusConfigurationSection, Rebus" />
