@@ -43,6 +43,7 @@ Here's a couple of things that you might want to read:
 * [[Wire level format of messages]]
 * [[Message compression and encryption]]
 * [[Transactions]]
+* [[Message auditing]]
 * [[How does Rebus compare to other .NET service buses?]]
 
 # Scenarios
