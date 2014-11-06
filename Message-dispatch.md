@@ -2,13 +2,13 @@ Since message dispatch is such an important part of Rebus, I think it's fair to 
 
 ### What is it?
 
-Message dispatch is what happens when a Rebus endpoint receives a message - and by _message_, I mean a _transport message_. A transport message is a serialized thing that has headers and a body, and the body will contain 1 or more _logical messages_. When you're using the default Rebus operations as exposed directly on `IBus`, you will always be shipping one single logical message at a time.
+Message dispatch is what happens when a Rebus endpoint receives a message - and _message_ in this case is a _transport message_. A transport message is a serialized thing that has headers and a body, and the body will contain 1 or more _logical messages_. When you're using the default Rebus operations as exposed directly on `IBus`, you will always be shipping one single logical message at a time.
 
 ### "Logical messages"?
 
 Since Rebus supports batching on the client side, a sender/publisher can optionally send/publish multiple messages at once by using the batch API: `bus.Advanced.Batch.Send(IEnumerable ofMessages)` and `bus.Advanced.Batch.Publish(IEnumerable ofMessages)`.
 
-When batching messages, the entire batch will be packed into one single transport message which will be handled "at once" by the receiver.
+When batching messages, the entire batch will be packed into one single transport message which will be handled as a single unit by the receiver.
 
 ### Handling a transport message
 
