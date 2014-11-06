@@ -15,11 +15,12 @@ to the configured audit queue. Moreover, the audited endpoint's input queue is s
 You can do it in two ways - either use the code-way and do something like this in the Rebus configuration API:
 
     Configure.With(adapter)
+        .Transport(t => t.UseMsmq("server.input", "error@cpvm010"))
         .(...)
         .Behavior(b => b.EnableMessageAudit("audit@cpvm010"))
         .(...)
 
-in order to send audited messages to the `audit` queue on the machine `anotherMachine` (assuming MSMQ here). You may also use the XML-way, which you will probably prefer if your other settings are in XML as well - an typical example can be seen below:
+in order to send audited messages to the `audit` queue on the machine `cpvm010` (assuming MSMQ here). You may also use the XML-way, which you will probably prefer if your other settings are in XML as well - an typical example can be seen below:
 
     <?xml version="1.0" encoding="utf-8" ?>
     <configuration>
