@@ -7,7 +7,7 @@ Welcome to the official Rebus documentation wiki! In here, you will find a few s
 # Getting started
 
 ### Requirements
-Rebus depends on .NET 4 only. Everything that is feasible to implement with the BCL only is included in Rebus' core DLL: `Rebus.dll` - that means MSMQ, SQL Server persistence, and more is in the DLL. Integration with other stuff can be achieved with various integration DLLs. Rebus will probably only work in Windows environments.
+Rebus depends on .NET 4.5 only. Everything that is feasible to implement with the BCL only is included in Rebus' core DLL: `Rebus.dll` - that means MSMQ, SQL Server persistence, and more is in the DLL. Integration with other stuff can be achieved with various integration DLLs. Rebus will probably only work in Windows environments.
 
 ### Get the library
 Rebus binaries are currently available only as NuGet packages on [NuGet.org](http://nuget.org/packages?q=rebus) and can be found by searching for NuGet packages with the text "rebus". If you're a PSH kind of guy, you could e.g. `install-package rebus -projectName NameOfYourProject`.
