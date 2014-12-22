@@ -1,10 +1,8 @@
-The Azure Service Bus transport will automatically ensure that a topic exists called `Rebus`. All Rebus activity will happen inside this single topic, so you're free to use the same Azure Service Bus namespace for other, non-Rebus related things.
+The Azure Service Bus transport uses [Azure Service Bus queues]() to do its thing. It'll do its best to emulate the behavior that you get with the other Rebus transports, but since Azure Service Bus queues do not support real transactions, you might experience a slight change in behavior.
 
-The transport will create a subscription for each "input queue", which will function as a logical queue.
+The biggest difference in behavior from the other Rebus transports, is that - if you're in a transaction (i.e. you're in a Rebus message handler, or you've created a `TransactionScope`) - all outgoing messages are stored in memory and will not actually be sent until the transaction is committed. This is done to avoid having outgoing message "escape" the transaction in the event of a rollback. 
 
-Each subscription will filter messages by the logical input queue name (which is the same as the name of the subscription, and which is passed as a custom property on the `BrokeredMessage`), allowing it to receive only messages meant for that particular client.
-
-The reason only one single topic is used, is because Azure Service Bus only supports transactional bus operations that span one single topic - and by restricting all action to the `Rebus` topic, Rebus can guarantee that messages are received and sent atomically, satisfying the same transactional guarantees as the MSMQ and RabbitMQ transports.
+This is probably not a problem for most scenarios, it's just something to keep in mind when you're working with it.
 
 ## Long-running message handlers
 
