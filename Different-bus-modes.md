@@ -34,6 +34,8 @@ In this case, we tell the configuration API to pick up the input queue name from
 
     <rebus inputQueue="inputQueueName" errorQueue="errorQueueName" />
 
+There's nothing in Rebus that depends on XML though, so you're free to use one of the additional transport configuration overloads if you'd like to specify the queue names in code.
+
 ## Publisher
 
 The publisher mode covers the fact that the bus can handle the internally used subscription messages, and thus it can `bus.Publish` events as well.
@@ -80,6 +82,6 @@ and `sagaDataTableName` is a table whose schema is like this:
     revision int not null
     data nvarchar(max) not null
 
-As you might have figured out already, Rebus requires two tables to be present in order to store sagas because it manually keeps an index of correlation properties persistent on the side.
+As you might have figured out already, Rebus requires two tables to be present in order to store sagas because it keeps an index of correlation properties persistent on the side.
 
 In the example above `EnsureTablesAreCreated` is called, which will invoke the automatic schema generation if none of the specified table names are present in the database. 
