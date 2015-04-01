@@ -13,13 +13,6 @@ If, however, you perform any kind of send operation (i.e. send, publish, and rep
 
 One thing that has proven to be useful is to _use the correlation ID of an incoming message as a context variable in your logging framework_ - e.g. with Log4Net, you'd set `ThreadContext.Properties["CorrelationId"] = correlationIdOfMessageBeingHandled` in the `BeforeTransportMessage` Rebus hook, allowing the logger to include the ID in each emitted log line by having `%property{CorrelationId}` in its layout.
 
-In fact, this mechanism has proven to be so useful that Rebus' Log4Net integration allows you to go
-
-    Configure.With(...)
-        .Logging(l => l.Log4Net())
-        .TransferCorrelationIdToLog4NetThreadContext("MyCorrelationId")
-        .(...)
-
-in order to have the `MyCorrelationId` property set on Log4Net's thread context.
+In fact, this mechanism has proven to be so useful that Rebus' Log4Net, NLog, and Serilog integrations automatically use the appropriate logger context mechanisms to do just that.
 
 This way, when you're querying across all of your log files to track why something happened, you can easily backtrack events and figure out where and why something happened.
