@@ -10,7 +10,9 @@ Since Azure Service Bus' transactional receive works by taking a "peek lock" on 
 
 Rebus sets the peek lock timeout to 5 minutes, which is currently the maximum supported timeout supported by Azure Service Bus.
 
-If you need longer time to finish your work, you can renew the peek lock by invoking a special renewal method (an `Action`) that is passed into the `Items` collection on the message context.
+If you need longer time to finish your work, you can either a) renew the peek lock manually by invoking a special renewal method (an `Action`) that is passed into the `Items` collection on the message context, or b) have Rebus automatically renew the peek lock for as long as the message processing takes.
+
+### Manually renewing the peek lock
 
 The method can be found under the key specified by the const string `AzureServiceBusMessageQueue.AzureServiceBusRenewLeaseAction`, so a typical long-running handler whose definition looks like this:
 
@@ -65,3 +67,13 @@ where the `System.Timers.Timer` and `IMessageContext` action is hidden behind an
         IDisposable Begin();
     }
 
+### Have Rebus automatically renew the peek lock
+
+When you configure the Azure Service Bus transport, just call the `AutomaticallyRenewPeekLockEvery` method with a `TimeSpan` as its argument, e.g. like this:
+
+    Configure.With(...)
+        .Transport(t => t.UseAzureServiceBus(connectionString, "input", "error")
+                         .AutomaticallyRenewPeekLockEvery(TimeSpan.FromMinutes(4.5))
+        .(...)
+
+in order to have the peek lock renewed at 4.5 minute intervals.
