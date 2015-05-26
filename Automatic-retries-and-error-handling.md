@@ -2,11 +2,16 @@ When Rebus receives a message, it keeps the message's ID in an in-memory diction
 
 _It also keeps track of how many times it has seen the message before!_
 
-Also, Rebus will always receive the message inside of a `TransactionScope` (an "ambient transaction"), which ensures that the message will return to the queue if something fails when handling it.
-
 This way, Rebus can see if message delivery has failed a certain number of times (default: 5), and if the same message is received one more time, it will be considered "poisonous", and it will be forwarded to Rebus' error queue.
 
 This way, the message is persisted to be retried at a later time.
+
+Also, Rebus _can_ receive the message and handle it inside of a `TransactionScope` (an "ambient transaction"), provided that you
+
+    Configure.With(...)
+        .Behavior(b => b.HandleMessagesInsideTransactionScope())
+
+some time during the configuration spell.
 
 ## How to diagnose what went wrong?
 
