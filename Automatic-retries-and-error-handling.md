@@ -9,7 +9,8 @@ This way, the message is persisted to be retried at a later time.
 Also, Rebus _can_ receive the message and handle it inside of a `TransactionScope` (an "ambient transaction"), provided that you
 
     Configure.With(...)
-        .Behavior(b => b.HandleMessagesInsideTransactionScope())
+        .Options(b => b.HandleMessagesInsideTransactionScope())
+        .(...)
 
 some time during the configuration spell.
 
@@ -23,29 +24,22 @@ Moreover, to make it even easier, the full exceptions will also be included in a
 
 With Rebus, it is assumed that you want to retry delivery when it fails - and by default, it will be delivered 5 times before the message is moved to the error queue.
 
-You can configure the default though - just set the `maxRetries` attribute on the `rebus` element in your app.config, e.g. like this configuration sample where the number of delivery attempts is increased to 10:
+You can configure the number of retries though - just do something like this:
 
-    <?xml version="1.0" encoding="utf-8" ?>
-    <configuration>
-      <configSections>
-        <section name="rebus" type="Rebus.Configuration.RebusConfigurationSection, Rebus" />
-      </configSections>
+    Configure.With(...)
+        .Options(b => b.SetMaxRetriesFor<Exception>(10))
+        .(...)
 
-      <rebus inputQueue="some.input.queue" 
-             errorQueue="error" 
-             workers="1" 
-             maxRetries="10"/>
-    </configuration>    
-
-Furthermore, you can customize the number of retries for specific exception types - e.g. like so:
+to increase retries to 10. As you can probably guess, you can customize the number of retries for specific exception types - e.g. like so:
 
     Configure.With(...)
         .(...)
-        .Behavior(b => 
-            {
-                b.SetMaxRetriesFor<Raven.Abstractions.Exceptions.ConcurrencyException>(10);
-                b.SetMaxRetriesFor<System.ApplicationException>(0);
-            })
+        .Options(b => 
+        {
+            b.SetMaxRetriesFor<Raven.Abstractions.Exceptions.ConcurrencyException>(10);
+            b.SetMaxRetriesFor<System.ApplicationException>(0);
+        })
+        .(...)
 
 to increase the chance of overcoming transient exceptions that are prone to happen often and decrease the chance of clogging the input queue with a message that leads to something that can most likely not be overcome.
 
