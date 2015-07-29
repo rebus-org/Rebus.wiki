@@ -1,4 +1,4 @@
-![Bedford OB](http://mookid.dk/oncode/wp-content/2011/10/logo400x150.png)
+![Bedford OB](http://mookid.dk/oncode/wp-content/2015/07/small-bus-logo-1.png)
 
 # Welcome dear friend!
 
