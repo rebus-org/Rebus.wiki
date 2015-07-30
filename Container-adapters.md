@@ -1,12 +1,12 @@
 Unless you're working with Rebus in one-way client mode (as described on [[Different bus modes]]), Rebus will be receiving messages and will at some point need to obtain a message handler instance to handle a message.
 
-Rebus will do that by asking the [[IActivateHandlers]] abstraction for handlers for the incoming message, and this is usually where you would use an implementation of [[IActivateHandlers]] that wraps an IoC container, a so-called "container adapter", to create the handler instances by delegating the instantiation to the IoC container.
+Rebus will do that by asking the [[IHandlerActivator]] abstraction for handlers for the incoming message, and this is usually where you would use an implementation of that wraps an IoC container, a so-called "container adapter", to create the handler instances by delegating the instantiation to the IoC container.
 
 This way, handlers can have dependencies injected, instance lifetimes managed, etc.
 
 In order to configure Rebus to use a container adapter, include the NuGet package of the container of your choice (e.g. [Rebus.Castle.Windsor](http://www.nuget.org/packages/Rebus.Castle.Windsor/)) and go
 
-    Configure.With(new WindsorContainerAdapter(container))
+    Configure.With(new CastleWindsorContainerAdapter(container))
         .(...)
 
 This will do the following two things:
@@ -49,39 +49,42 @@ Since you may not need a full-blown IoC container, and since you may be wishing 
 
 It's not an IoC container, so it's a little different - one aspect that's different, is that it implements `IDisposable` - this means that the adapter can be disposed, which you should do when your application shuts down.
 
-You can dispose the `IBus` too - basically, just make sure you either dispose the `IBus` or the `BuiltInContainerAdapter`.
+You can dispose the `IBus` too - basically, just make sure you either dispose the `IBus` or the `BuiltinHandlerActivator`.
 
 Here's an example on how it can be used:
 
-    using(var adapter = new BuiltInContainerAdapter())
+    using(var activator = new BuiltinHandlerActivator())
     {
-        Configure.With(adapter)
-            .Transport(t => t.UseMsmq("inputQueue", "error"))
-            .CreateBus()
+        Configure.With(activator)
+            .Transport(t => t.UseMsmq("inputQueue"))
             .Start();
 
         // here's the bus
-        var bus = adapter.Bus;
+        var bus = activator.Bus;
 
         // publish greetings forever
         while(true)
         {
-            bus.Publish(Console.ReadLine());
+            bus.Publish(Console.ReadLine()).Wait();
         }
     }
 
-If you want to handle messages with `BuiltInContainerAdapter`, you have a couple of options - first, you can register a type _with a default constructor_ as a handler:
+If you want to handle messages with `BuiltinHandlerActivator`, you have a couple of options - first, you can register a handler factory:
 
-    adapter.Register(typeof(SomeHandler));
+    adapter.Register(() => new SomeHandler(pass, dependencies, into, ctor));
 
-or you can help the adapter by offering to instantiate the handler yourself (e.g. to inject something):
-
-    adapter.Register(() => new SomeHandler(someDependency));
-
-In both cases, the `Register` method (which is generic) will reflect on the handler type and figure out which messages it can handler.
+The `Register` method will reflect on the inferred handler type and figure out which messages it can handler.
 
 Lastly, there's the inline handler:
 
-    adapter.Handle<SomeMessage>(msg => Console.WriteLine("Got message: {0}", msg.Text));
+    adapter.Handle<SomeMessage>(async msg => Console.WriteLine("Got message: {0}", msg.Text));
 
-which is mostly neat in demos and automated tests.
+which can be neat to use in simple scenarios. If you need the bus and/or the message context with the inline handler, there' two overloads for that:
+
+    adapter.Handle<SomeRequest>(async (bus, msg) => await bus.Reply(new SomeReply()));
+
+    adapter.Handle<SomeRequest>(async (bus, context, msg) => {
+        var headers = context.TransportMessage.Headers;
+        var returnAddress = headers[Headers.ReturnAddress];
+        await bus.Reply(new SomeReply(string.Format("hello {0}", returnAddress)));
+    });
