@@ -20,7 +20,8 @@ First, I'd make sure that my service was subscribed to events from the CRM syste
 
 which would be accompanied by an endpoint mapping that ties all of CRM's messages to CRM:
 
-    .Routing(r => r.TypeBased().MapAssemblyOf<Crm.Messages.Events.CustomerCreated>("crm.input"))
+    .Routing(r => r.TypeBased()
+        .MapAssemblyOf<Crm.Messages.Events.CustomerCreated>("crm.input"))
 
 assuming that the CRM system publishes this bad boy when a new customer is created:
 
