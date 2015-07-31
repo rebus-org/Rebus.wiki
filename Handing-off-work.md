@@ -30,7 +30,7 @@ For example, when recording a purchase transaction, inside the `PurchaseTransact
         }
     }
 
-which via Udi Dahan's immensely awesome [domain events implementation](http://www.udidahan.com/2009/06/14/domain-events-salvation/) will translate into a `bus.Publish(new Finance.Messages.PurchaseTransactionRecorded( /* fill in relevant fields here */))`, allowing interested parties to (asynchronously) subscribe.
+which via Udi Dahan's immensely awesome [domain events implementation](http://www.udidahan.com/2009/06/14/domain-events-salvation/) will translate into a `await bus.Publish(new Finance.Messages.PurchaseTransactionRecorded( /* fill in relevant fields here */))`, allowing interested parties to (asynchronously) subscribe.
 
 E.g. there might be a `LetterService` listening to this event, which ensures that a receipt is generated and emailed to the customer when this happens, etc etc.
 
