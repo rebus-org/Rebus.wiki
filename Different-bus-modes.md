@@ -1,87 +1,43 @@
 Since Rebus can be configured in many ways, there's probably a few modes of operation that you should take into consideration when you determine your bus requirements.
 
-## One-way client mode
+## Two general bus modes
 
-With MSMQ, you can run Rebus in the so-called one-way client mode. In this mode, the bus doesn't have its own input queue - therefore, it is capable only of sending messages. 
+There's two general bus modes:
 
-This mode can be useful e.g. in systems where the web tier needs to send commands to application servers, but there's no need for the web tier to receive replies of any kind.
+* Normal
+* One-way client
 
-It follows from this that the bus cannot subscribe to anything either. It is allowed, however, to add a `rebus-return-address` header to a message and point to someone else, which will cause the recipient to reply to that someone.
+where Normal is a bus that is capable of receiving messages, and a one-way client is only capable of sending messages.
 
-An example configuration might look like this:
+### How to configure bus mode
 
-    Configure.With(adapter)
-        .Transport(t => t.UseMsmqInOneWayClientMode())
-        (...)
+Since the available bus mode ties into the transport, it must be supported by the chosen transport in order to work. This is because a one-way client does not have an input queue, which means that the transport implementation must support that scenario somehow.
 
-## Server
+If a transport supports one-way client mode, it should support configuration extensions on the form `(..)AsOneWayClient(...)` in addition to the default `Use(...)` style configuration extensions.
 
-This is the simplest full-duplex mode of the bus. In this mode, the bus needs an input queue and therefore also an error queue. 
+For example, with the MSMQ transport, you configure it normally like this:
 
-The server's input queue address will be supplied as the `rebus-return-address` header in all sent messages, including the internally used subscription messages (which get sent when you `bus.Subscribe`).
+    Configure.With(activator)
+        .Transport(t => t.UseMsmq("my_input_queue"))
+        .(...)
 
-For example:
+which means that MSMQ one-way client mode can be configured like this:
 
-    Configure.With(adapter)
-        .Transport(t => t.UseMsmqAndGetInputQueueNameFromAppConfig())
-        (...)
+    Configure.With(activator)
+        .Transport(t => t.UseMsmqAsOneWayClient())
+        .(...)
 
-In this case, we tell the configuration API to pick up the input queue name from the application's app.config. Therefore, you must also supply at least the following tiny bit of XML in your app.config:
+### Configuration options and one-way clients
 
-    <configSections>
-        <section name="rebus" type="Rebus.Configuration.RebusConfigurationSection, Rebus" />
-    </configSections>
+Since one-way clients are not capable of receiving messages, it does not make sense to configure saga persistence for these types of buses.
 
-    <rebus inputQueue="inputQueueName" errorQueue="errorQueueName" />
+Timeouts (i.e. the ability to `bus.Defer` messages to the future) should either be supported natively by the transport (e.g. as it is with SQL Server, Azure Service Bus, Azure Storage Queues, ...) or be configured to be sent to an external timeout manager like so:
 
-There's nothing in Rebus that depends on XML though, so you're free to use one of the additional transport configuration overloads if you'd like to specify the queue names in code.
+    Configure.With(activator)
+        .Transport(t => t.UseMsmqAsOneWayClient())
+        .Options(o => o.UseExternalTimeoutManager("timeouts"))
+        .(...)
 
-## Publisher
+Subscription storage can be configured for a one-way client if it should be capable of publishing messages. It will not be able to receive subscribe/unsubscribe requests though, so this only makes sense if the subscription storage is centralized (i.e. subscribers, or a dedicated endpoint, can register/unregister subscribers directly in the subscription storage).
 
-The publisher mode covers the fact that the bus can handle the internally used subscription messages, and thus it can `bus.Publish` events as well.
 
-A publisher should have some kind of persistent subscription storage (unless you're really really aware of what you're doing), otherwise subscribers might get dropped in the event of a publisher restart.
-
-If you want to persist your subscriptions in a Microsoft SQL Server, you might want to configure the bus like this:
-
-    Configure.With(adapter)
-        .Transport(t => t....)
-        .Subscriptions(s => s.StoreInSqlServer(connectionString, subscriptionsTableName)
-                             .EnsureTableIsCreated())
-        (...)
-
-where `subscriptionsTableName` points to a table in the database specified by the supplied ´connectionString` whose schema is this: 
-
-    message_type nvarchar(200) not null
-    endpoint nvarchar(200) not null
-
-and both columns make up the compound primary key. In the example above, `EnsureTableIsCreated` is called, invoking the automatic schema generation if the table is not present.
-
-## Process Manager
-
-The process manager is a bus that can contain sagas. Sagas should most likely also be stored somewhere persistent, but it's entirely legal to choose the in-memory saga persister if your sagas are very short-lived and don't need to survive restarts.
-
-If you want to configure Rebus to store saga data in Microsoft SQL Server, you can do it like this:
-
-    Configure.With(adapter)
-        .Transport(t => t...)
-        .Sagas(s => s.StoreInSqlServer(connectionString, sagaIndexTableName, sagaDataTableName)
-                     .EnsureTablesAreCreated())
-        (...)
-
-where `sagaIndexTableName` is a table in the database specified by `connectionString` whose schema is like this:
-
-    saga_type nvarchar(40) not null
-    key nvarchar(200) not null
-    value nvarchar(200) not null
-    saga_id uniqueidentifier not null
-
-and `sagaDataTableName` is a table whose schema is like this:
-
-    id uniqueidentifier not null
-    revision int not null
-    data nvarchar(max) not null
-
-As you might have figured out already, Rebus requires two tables to be present in order to store sagas because it keeps an index of correlation properties persistent on the side.
-
-In the example above `EnsureTablesAreCreated` is called, which will invoke the automatic schema generation if none of the specified table names are present in the database. 
