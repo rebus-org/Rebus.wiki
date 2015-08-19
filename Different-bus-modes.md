@@ -13,7 +13,7 @@ where Normal is a bus that is capable of receiving messages, and a one-way clien
 
 Since the available bus mode ties into the transport, it must be supported by the chosen transport in order to work. This is because a one-way client does not have an input queue, which means that the transport implementation must support that scenario somehow.
 
-If a transport supports one-way client mode, it should support configuration extensions on the form `UseTRANSPORTAsOneWayClient(...)` in addition to the default `UseTRANSPORT` style configuration extensions.
+If a transport supports one-way client mode, it should support configuration extensions on the form `UseTRANSPORTAsOneWayClient(...)` in addition to the default `UseTRANSPORT(...)` style configuration extensions.
 
 For example, with the MSMQ transport, you configure it normally like this:
 
