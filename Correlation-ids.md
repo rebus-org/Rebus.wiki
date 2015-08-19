@@ -1,13 +1,13 @@
 In order to provide a mechanism that you can use to track cause and effect in your event-driven systems, Rebus supports automatic flow of correlation IDs.
 
-This means that Rebus will automatically come up with a new GUID correlation ID whenever you send or publish a message and
+This means that Rebus will automatically provide a correlation ID on all outgoing messages, based on this logic:
 
-* a correlation ID has not been provided by you explicitly
-* a correlation ID could not be found in the current [[message context]]
+* if the message has a correlation ID already (e.g. provided explicitly when sending the message): leave it alone
+* if we're in a message handler: use the correlation ID of the message currently being handled
+* else: use the message ID of the message being sent
 
-which will be put in the `rebus-correlation-id` header of the outgoing transport message.
+which will be put in the `rbs2-corr-id` header of the outgoing transport message.
 
-If, however, you perform any kind of send operation (i.e. send, publish, and reply) from within a message handler, and the current message context has a correlation ID in its headers, then _the correlation ID will automagically be transferred to the outgoing message_.
 
 ## So how do I put this to use?
 
