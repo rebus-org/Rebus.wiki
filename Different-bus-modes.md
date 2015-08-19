@@ -9,7 +9,7 @@ There's two general bus modes:
 
 where Normal is a bus that is capable of receiving messages, and a one-way client is only capable of sending messages.
 
-### How to configure bus mode
+## How to configure bus mode
 
 Since the available bus mode ties into the transport, it must be supported by the chosen transport in order to work. This is because a one-way client does not have an input queue, which means that the transport implementation must support that scenario somehow.
 
@@ -27,7 +27,9 @@ which means that MSMQ one-way client mode can be configured like this:
         .Transport(t => t.UseMsmqAsOneWayClient())
         .(...)
 
-### Configuration options and one-way clients
+## Configuration options and one-way clients
+
+Because of the nature of a one-way client, not all configuration options make sense or are applicable in that mode. This picture is complicated further by the fact that the transports might/might not support timeouts and pub/sub messaging :smiley: like [persistence ignorance](http://stackoverflow.com/questions/1974735/what-exactly-is-persistence-ignorance), [[transport ignorance]] is about making the code ignorant of whichever mechanism is used under the covers, but it does not always free the developers from having at least a little bit of knowledge about what they're doing.
 
 Since one-way clients are not capable of receiving messages, it does not make sense to configure saga persistence for these types of buses.
 
@@ -39,5 +41,4 @@ Timeouts (i.e. the ability to `bus.Defer` messages to the future) should either 
         .(...)
 
 Subscription storage can be configured for a one-way client if it should be capable of publishing messages. It will not be able to receive subscribe/unsubscribe requests though, so this only makes sense if the subscription storage is centralized (i.e. subscribers, or a dedicated endpoint, can register/unregister subscribers directly in the subscription storage).
-
 
