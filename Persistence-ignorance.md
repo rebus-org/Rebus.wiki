@@ -18,7 +18,7 @@ Rebus aims to be persistence ignorant in every way, thus providing storage abstr
 
 allowing you to take advantage of these mechanisms and not care if they're saved in MongoDB or SQL Server.
 
-Moreover, Rebus aims to be "transport ignorant", meaning that - once it has been properly configured and set up - _the code can stay oblivious to whether SQL Server, MSMQ, RabbitMQ, Azure Service Bus, etc..., is moving messages around_.
+This also includes the ability to be "transport ignorant", meaning that - once it has been properly configured and set up - _the code can stay oblivious to whether SQL Server, MSMQ, RabbitMQ, Azure Service Bus, etc..., is moving messages around_.
 
 ### "Ignorant"
 
