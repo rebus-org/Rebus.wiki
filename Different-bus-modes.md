@@ -29,7 +29,7 @@ which means that MSMQ one-way client mode can be configured like this:
 
 ## Configuration options and one-way clients
 
-Because of the nature of a one-way client, not all configuration options make sense or are applicable in that mode. This picture is complicated further by the fact that the transports might/might not support timeouts and pub/sub messaging :smiley: like [persistence ignorance](http://stackoverflow.com/questions/1974735/what-exactly-is-persistence-ignorance), [[transport ignorance]] is about making the code ignorant of whichever mechanism is used under the covers, but it does not always free the developers from having at least a little bit of knowledge about what they're doing.
+Because of the nature of a one-way client, not all configuration options make sense or are applicable in that mode. This picture is complicated further by the fact that the transports might/might not support timeouts and pub/sub messaging :smiley: like [persistence ignorance](http://stackoverflow.com/questions/1974735/what-exactly-is-persistence-ignorance), [[transport ignorance|Persistence ignorance]] is about making the code ignorant of whichever mechanism is used under the covers, but it does not always free the developers from having at least a little bit of knowledge about what they're doing.
 
 Since one-way clients are not capable of receiving messages, it does not make sense to configure saga persistence for these types of buses.
 
