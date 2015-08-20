@@ -21,15 +21,19 @@ and since Rebus does [[polymorphic message dispatch]], you now have three handle
 Now, what if you NEED to update customer information before doing anything else? I.e. execute the `UpdateCustomerInformation` handler before the others? With Rebus, it's easy - just set an order of the handlers like this:
 
     Configure.With(...)
-        .SpecifyOrderOfHandlers(o => o.First<UpdateCustomerInformation>())
+        .Options(o => {
+            o.SpecifyOrderOfHandlers(o => o.First<UpdateCustomerInformation>());
+        })
         //etc
 
 which will fit a special implementation of `IInspectHandlerPipeline` that orders the handlers before the message gets dispatched. If you need to, you can specify the order of multiple handlers, which - if they occur in the handler pipeline - will be guaranteed to be first and respecting the specified order:
 
     Configure.With(...)
-        .SpecifyOrderOfHandlers(o => o.First<ThisHandler>()
-                                      .Then<AnotherHandler>()
-                                      .Then<YetAnotherHandler>())
+        .Option(o => {
+            .SpecifyOrderOfHandlers(o => o.First<ThisHandler>()
+                                          .Then<AnotherHandler>()
+                                          .Then<YetAnotherHandler>())
+        })
         //etc
 
 Please note that you cannot specify each handler more than once, and you cannot call `SpecifyOrderOfHandlers` more than once. If you need more complex logic, you can make your own implementation of `IInspectHandlerPipeline`, which may even add and remove handlers at will.
