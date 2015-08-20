@@ -1,6 +1,6 @@
 When Rebus handles an incoming message, it constructs a handler pipeline. Why is that?
 
-Well, first of all: Your `IActivateHandlers` may return multiple handler instances when asked to activate handlers for a particular message type. E.g. you might have two things happening upon receiving a `CustomerMoved` event:
+Well, first of all: Your `IHandlerActivator` may return multiple handler instances when asked to activate handlers for a particular message type. E.g. you might have two things happening upon receiving a `CustomerMoved` event:
 
     public class UpdateCustomerInformation : IHandleMessages<CustomerMoved> { ... }
 
