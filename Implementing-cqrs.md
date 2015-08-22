@@ -1,6 +1,4 @@
-I don't have any experience implementing CQRS myself, but that doesn't mean that I haven't thought about it ;)
-
-I'd just like to share a personal opinion though, because often people turn to service busses when they want to implement CQRS because there's probably messaging involved.
+Often people turn to service busses when they want to implement CQRS, because there's probably messaging involved. Here's a thing to consider :)
 
 ## First
 
