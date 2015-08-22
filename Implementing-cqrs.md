@@ -17,3 +17,7 @@ If you do want to use messaging, I suggest you take a much more lean approach an
 ## More reading
 
 I suggest you read everything that Greg Young ([Greg's blog](http://goodenoughsoftware.net/)) and Rinad Abdullin ([Rinad's blog](http://abdullin.com/)) say, and study everything that they do. They're cool, and what they do is genuinely interesting.
+
+## The framework thing
+
+If you are interested in using CQRS and event sourcing in your application architecture, and you are not interested in building your own specialized framework for these things, I recommend you take a look at [Cirqus](https://github.com/d60/Cirqus) - it's lean, mean CQRS and event sourcing machine that we have built at [d60](http://www.d60.dk/) for a bunch of client projects, and it's actually pretty sweet :)
