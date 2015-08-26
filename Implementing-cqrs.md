@@ -16,7 +16,7 @@ If you do want to use messaging, I suggest you take a much more lean approach an
 
 ## More reading
 
-I suggest you read everything that Greg Young ([Greg's blog](http://goodenoughsoftware.net/)) and Rinad Abdullin ([Rinad's blog](http://abdullin.com/)) say, and study everything that they do. They're cool, and what they do is genuinely interesting.
+I suggest you read everything that Greg Young ([Greg's blog](http://goodenoughsoftware.net/)) and Rinat Abdullin ([Rinat's blog](http://abdullin.com/)) say, and study everything that they do. They're cool, and what they do is genuinely interesting.
 
 ## The framework thing
 
