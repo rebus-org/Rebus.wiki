@@ -10,17 +10,12 @@ You can enable encryption by going:
 
     Configure.With(...)
         .(...)
-        .Decorators(d => d.EncryptMessageBodies("base 64 encoded encryption key"))
+        .Options(o => {
+            o.EnableEncryption("base 64 encoded encryption key");
+        })
         .(...)
 
-or
-
-    Configure.With(...)
-        .(...)
-        .Decorators(d => d.EncryptMessageBodies())
-        .(...)
-
-to pick up the key from the current app.config. In case you forget to provide a valid key, Rebus is nice enough to generate one for you that you may copy into your configuration file and start using :) Rebus will used the built-in functionality in .NET to generate the key.
+In case you forget to provide a valid key, Rebus is nice enough to generate one for you that you may copy into your configuration file and start using :) Rebus will used the built-in functionality in .NET to generate the key.
 
 ## Message compression
 
@@ -30,17 +25,21 @@ In order to enable compression, you can do this:
 
     Configure.With(...)
         .(...)
-        .Decorators(d => d.CompressMessageBodies(512))
+        .Options(o => {
+            o.EnableCompression(512);
+        })
         .(...)
 
 in order to compress messages whose raw `byte[]` payload exceeds 512 bytes in length, or
 
     Configure.With(...)
         .(...)
-        .Decorators(d => d.CompressMessageBodies())
+        .Options(o => {
+            o.EnableCompression();
+        })
         .(...)
 
-in order to use the default threshold of 2048 bytes.
+in order to use the default threshold of 1024 bytes.
 
 ## Encryption and compression combined
 
@@ -48,9 +47,9 @@ You can, of course, combine both encryption and compression, by going
 
     Configure.With(...)
         .(...)
-        .Decorators(d => {
-            d.EncryptMessageBodies();
-            d.CompressMessageBodies();
+        .Options(o => {
+            o.EnableEncryption(key);
+            o.EnableCompression();
         })
         .(...)
 
