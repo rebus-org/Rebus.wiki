@@ -10,11 +10,9 @@ and then you
 
 Of course the constructor above is not satisfied with `...`, it does require some real stuff to be passed to it, which is listed and described below:
 
-* [[IActivateHandlers]]
-* [[ISendMessages]]
-* [[IReceiveMessages]]
-* [[IStoreSubscriptions]]
-* [[IStoreSagaData]]
-* [[IDetermineMessageOwnership]]
-* [[ISerializeMessages]]
-* [[IInspectHandlerPipeline]]
+* [[IHandlerActivator]]
+* [[ITransport]]
+* [[ISubscriptionStorage]]
+* [[ISagaStorage]]
+* [[IRouter]]
+* [[ISerializer]]
