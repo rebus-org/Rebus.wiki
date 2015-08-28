@@ -11,7 +11,7 @@ Rebus relies on the message context to do some of its things, e.g. it needs the 
 You may also access the message context which gives you access to
 
 * the transaction context
-* the [[incoming step context][Incoming step context]]
+* the [[incoming step context|Incoming step context]]
 * the current transport message
 * possibly the deserialized message
 
