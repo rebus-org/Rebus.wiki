@@ -48,7 +48,7 @@ It is assumed that the reader is fairly well-accustomed to .NET development, and
 
 Don't pay attentions to all the fluffy descriptions of what constitutes an "enterprise service bus" - in this case, _it's just a messaging library_ that makes it easy to send messages from one process to another, usually by sending the message _without explicitly telling where to deliver it_ - that part is configured elsewhere.
 
-Ignoring configuration code, your Rebus code (in a publisher endpoing) might look like this:
+Ignoring configuration code, your Rebus code (in a publisher endpoint) might look like this:
 
     await bus.Publish(new ImportantThingHappened
     {
