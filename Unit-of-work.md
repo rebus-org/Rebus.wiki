@@ -2,7 +2,7 @@ If you intend to do something with a database in a message handler, and you want
 
 ## What is a unit of work?
 
-You can read [Fowler's ubiquitous description](http://martinfowler.com/eaaCatalog/unitOfWork.html) if you're interested in the details, but it basically boils down to this: _You want to do stuff either fully, or not at all_.
+You can read [Fowler's ubiquitous description](http://martinfowler.com/eaaCatalog/unitOfWork.html) if you're interested in the details, but it basically boils down to this: _You want to do stuff - either fully, or not at all_.
 
 Usually, when your "stuff" is "doing work in a database", you will use that database and its ability to 
 
