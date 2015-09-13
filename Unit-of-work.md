@@ -15,4 +15,47 @@ These things can of course be implemented in an ad-hoc fashion whenever you need
 
 ## Hooking into Rebus in the right places
 
-Rebus receives each message inside an `ITransactionContext` which [[can always be accessed somehow|Transaction context#accessing-the-transaction-context]].
+Rebus receives each message inside an `ITransactionContext` which [[can always be accessed somehow|Transaction context#accessing-the-transaction-context]]. The transaction context has an `Items` dictionary that we can use to stash things for the duration of handling a message, and it has a way of enlisting actions to be executed at the right time.
+
+## An example
+
+In this example, we're using Castle Windsor as the IoC container, and we want to make an Entity Framework database context called `MyDatabaseContext`.
+
+All serious IoC containers can resolve instances by using some kind of factory method, and we'll use that mechanism to set up injection of `MyDatabaseContext` by having the `GetDatabaseContext` method called like this:
+
+```
+container.Register(
+    Component.For<MyDatabaseContext>()
+        .UsingFactoryMethod(k => GetDatabaseContext(), managedExternally: true)
+        .LifestyleTransient()
+);
+```
+
+Note that since Windsor has a default lifestyle of SINGLETON, we need to specify `LifestyleTransient` in order to have the method called each time it needs to be resolved. Moreover, since Windsor is so helpful, we take over tracking by setting `managedExternally: true`.
+
+And then, the actual logic to get the database context and hook it up with Rebus' transaction context goes like this:
+```
+MyDatabaseContext GetDatabaseContext()
+{
+    // this method must never be called outside of a Rebus message handler
+    var transactionContext = AmbientTransactionContext.Current;
+    if (transactionContext == null) {
+        throw new InvalidOperationException("Tried to get tx context outside of msg handler!");
+    }
+
+    return transactionContext
+        .GetOrAdd("current-my-database-context", () => {
+            var database = new MyDatabaseContext();
+
+            // when the context is first created, it must be enlisted in the commit..
+            transactionContext.OnCommitted(async () => {
+                await database.SaveChangesAsync();
+            });
+
+            // ...and dispose callbacks on the tx context
+            transactionContext.OnDisposed(() => {
+                database.Dispose();
+            });
+        });
+}
+```
