@@ -31,7 +31,7 @@ container.Register(
 );
 ```
 
-Note that since Windsor has a default lifestyle of SINGLETON, we need to specify `LifestyleTransient` in order to have the method called each time it needs to be resolved. Moreover, since Windsor is so helpful, we take over tracking by setting `managedExternally: true`.
+Note that since Windsor has a default lifestyle of SINGLETON, we need to specify `LifestyleTransient` in order to have the method called each time it needs to be resolved. Moreover, since Windsor [is so helpful](http://kozmic.net/2010/08/19/must-windsor-track-my-components/), we take over tracking by setting `managedExternally: true`.
 
 And then, the actual logic to get the database context and hook it up with Rebus' transaction context goes like this:
 ```
