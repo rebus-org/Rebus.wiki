@@ -59,3 +59,7 @@ MyDatabaseContext GetDatabaseContext()
         });
 }
 ```
+
+## A more detailed example
+
+A more detailed example showing off Rebus with Castle Windsor and some raw ADO.NET can be found in [the Unit of work sample](https://github.com/rebus-org/RebusSamples/tree/master/UnitOfWork) from the [Rebus samples repository](https://github.com/rebus-org/RebusSamples).
