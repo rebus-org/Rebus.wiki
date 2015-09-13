@@ -31,3 +31,5 @@ If you're in the [incoming messages pipeline|Incoming messages pipeline], you ca
 Even if you don't have access to these things, you can still get to the transaction context via `AmbientTransactionContext.Current`, which is a logically thread-bound instance (i.e. it "flows" properly across continuations)
 
 ## An example
+
+If you're interested in seeing a full example on how the transaction context can be used to implement a proper unit of work, please check out [[the Unit of work page|Unit of work]].
