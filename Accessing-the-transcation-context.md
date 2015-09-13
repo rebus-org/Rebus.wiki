@@ -4,9 +4,9 @@ It can be boiled down to _wanting to support at least once delivery_, which mean
 
 This can be achieved by always performing tasks in the right order:
 
-# Receive message
-# Do work(*)
-# Delete message
+1. Receive message
+1. Do work(*)
+1. Delete message
 
 and then just not perform step 3 if step 2 fails.
 
