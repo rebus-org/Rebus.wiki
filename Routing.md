@@ -1,25 +1,31 @@
-"Routing", eh? Routing with the NServiceBus/MassTransit/Rhino ESB/Rebus class of service bus implementations is pretty simple: Either you do it manually, e.g. like so
+"Routing" is what happens when Rebus, based on some logic that you configure somehow, decide where to send your message.
 
-    advancedBus.Routing.Send("some.destination.queue.name", someMessage);
+Routing can be done manually, e.g. like so
 
-and
+    await bus.SendLocal(someMessage);
 
-    advancedBus.Routing.Subscribe<TSomeEvent>("some.destination.queue.name");
+in order to send a message directly to yourself, or
 
-which is NOT the preferred way of routing things. This is mainly due to two facts:
+    await bus.Advanced.Routing.Send("another.queue", someMessage);
+
+to send a message to `another.queue`. In some cases, this can be fine, but as the size of your system grows, explicitly routing messages is NOT the preferred way. This is mainly due to two facts:
 
 1. Hardcoding message destinations makes your system unflexible.
 1. Your application should not care about these things anyway - routing should be implemented by the bus.
 
+(although `bus.SendLocal` might still make a lot of sense if the sent message is "private" to the endpoint and thus is only used internally)
+
 ## How do you use the bus to route things?
+
+Routing in Rebus is based on "topics", where a topic is just a string, like so: `"great topic"`.
 
 Simple: Just use the overloads on `IBus` that don't take a destination endpoint as a parameter, e.g. like so:
 
-    bus.Send(someMessage);
+    await bus.Send(someMessage);
 
 and
 
-    bus.Subscribe<TSomeEvent>();
+    await bus.Subscribe<TSomeEvent>();
 
 ## So how does the bus route things?
 
