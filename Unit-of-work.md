@@ -1,4 +1,4 @@
-If you intend to do something with a database in a message handler, and you want the handling of the incoming message to function as a [unit of work](http://martinfowler.com/eaaCatalog/unitOfWork.html), then you might want to check out this page :)
+If you intend to do something with a database in a message handler, and you want the handling of the incoming message to function as a "unit of work", then you might want to check out this page :)
 
 ## What is a unit of work?
 
