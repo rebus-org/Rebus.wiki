@@ -15,4 +15,4 @@ These things can of course be implemented in an ad-hoc fashion whenever you need
 
 ## Hooking into Rebus in the right places
 
-Rebus receives each message inside an `ITransactionContext` which [[can always be accessed somehow|Accessing the transcation context]].
+Rebus receives each message inside an `ITransactionContext` which [[can always be accessed somehow|Transaction context#accessing-the-transaction-context]].
