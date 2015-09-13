@@ -10,4 +10,24 @@ This can be achieved by always performing tasks in the right order:
 
 and then just not perform step 3 if step 2 fails.
 
-if you're in a message handler, you can have an `IMessageContext` injected and use its `TransactionContext` property, if you're in the [incoming messages pipeline|Incoming messages pipeline] you can use the [incoming step context|Incoming step context] to `Load<ITransactionContext>()` - and even if you don't have access to these things, you can always fall back to getting it via `AmbientTransactionContext.Current` which is a logically thread-bound instance (i.e. it "flows" properly across continuations)
+The transaction context helps you do that :)
+
+## How to use it
+
+The first thing you can do, is to use the transaction context to stash things that you want to have access to thoughout your message handler and the logic that it carries out. 
+
+You will then usually set up your IoC container to resolve things by creating them on the first request, stashing them in the transcation context, and then resolving them from there on any subsequent requests within the same message handler.
+
+The transcation context is capable of having actions enlisted in it, which will then be executed at the right time. You will probably use this mechanism to commit your work if it was successfully completed.
+
+## Accessing the transaction context
+
+The transaction context is available everywhere it makes sense :)
+
+If you're in a message handler, you can have an `IMessageContext` injected and use its `TransactionContext` property.
+
+If you're in the [incoming messages pipeline|Incoming messages pipeline], you can use the [incoming step context|Incoming step context] to `Load<ITransactionContext>()`.
+
+Even if you don't have access to these things, you can still get to the transaction context via `AmbientTransactionContext.Current`, which is a logically thread-bound instance (i.e. it "flows" properly across continuations)
+
+## An example
