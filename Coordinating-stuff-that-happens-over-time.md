@@ -52,12 +52,12 @@ As you can see, our state consists on three pieces of information (in addition t
 
 Now, the mapping of messages to sagas would be implemented like this:
 
-    public class CollectLegalInfoSaga : Saga< ICorrelationConfig >,
-        : IAmInitiatedBy<CustomerCreated>,
+    public class CollectLegalInfoSaga : Saga<CollectLegalInfoSagaData>,
+          IAmInitiatedBy<CustomerCreated>,
           IHandleMessages<LegalInfoAcquiredInFirstSystem>,
           IHandleMessages<LegalInfoAcquiredInSecondSystem>
     {
-        protected virtual override CorrelateMessages(ICorrelationConfig<ICorrelationConfig> config)
+        protected virtual override CorrelateMessages(ICorrelationConfig<CollectLegalInfoSagaData> config)
         {
             // ensure idempotency by setting up correlation for this one in addition to
             // allowing CustomerCreated to initiate a new saga instance
