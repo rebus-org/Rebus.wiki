@@ -57,7 +57,7 @@ Now, the mapping of messages to sagas would be implemented like this:
           IHandleMessages<LegalInfoAcquiredInFirstSystem>,
           IHandleMessages<LegalInfoAcquiredInSecondSystem>
     {
-        protected virtual override CorrelateMessages(ICorrelationConfig<CollectLegalInfoSagaData> config)
+        protected override void CorrelateMessages(ICorrelationConfig<CollectLegalInfoSagaData> config)
         {
             // ensure idempotency by setting up correlation for this one in addition to
             // allowing CustomerCreated to initiate a new saga instance
