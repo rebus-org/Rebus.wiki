@@ -107,7 +107,7 @@ And then, the saga should be able to handle the two responses:
         await PossiblyPerformCompleteAction();
     }
 
-    public void Handle(LegalInfoAcquiredInSecondSystem first)
+    public async Task Handle(LegalInfoAcquiredInSecondSystem first)
     {
         Data.GotLegalInfoFromSecondSystem = true;
 
