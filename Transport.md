@@ -1,53 +1,42 @@
-Choosing a transport, i.e. which mechanism will actually transfer your messages, has a great impact on the characteristics you can expect from your service bus. In Rebus' current state, the MSMQ and the RabbitMQ transport can be considered fairly mature, as there are people using these two for critical stuff out there.
+Choosing a transport, i.e. which mechanism will actually transfer your messages, has a great impact on the characteristics you can expect from your service bus. In Rebus' current state, the MSMQ, Azure Service Bus, and the RabbitMQ transports can be considered fairly mature, as there are people using these two for critical stuff out there.
 
 ## Configuring it
 
 ### MSMQ transport
 
-Using the [[Configuration API]], you may configure your Rebus to use MSMQ transport like so:
+Using the [[Configuration API]], you may configure your Rebus to use the MSMQ transport like so:
 
     Configure.With(...)
-        .Transport(t => t.UseMsmqAndGetInputQueueNameFromAppConfig())
+        .Transport(t => t.UseMsmq("inputQueueName"))
         // etc
 
-which will make Rebus send and receive messages using MSMQ, getting the names of the input queue and the error queue from the Rebus configuration section of your app.config/web.config. The Rebus configuration section might look like this - first, the `<configSections>` element:
-
-    <configSections>
-        <section name="rebus" type="Rebus.Configuration.RebusConfigurationSection, Rebus" />
-    </configSections>
-
-and then the actual `<rebus>` element:
-
-    <rebus inputQueue="my-service.input" errorQueue="my-service.error" />
-
-This is the preferred way of configuring Rebus with MSMQ, because it gives you the most flexible way of specifying these very infrastructurey things. You can, however, if you want, specify the queue names directly in the code like this:
-
-    Configure.With(...)
-        .Transport(t => t.UseMsmq("my-service.input", "my-service.error"))
-        // etc
-
-which will make Rebus send and receive messages using MSMQ, receiving messages from the `my-service.input` queue, and using `my-service.error` as the error queue.
+which will make Rebus send and receive messages using MSMQ, using the queue "inputQueueName" as its input queue (i.e. this particular endpoint will start receiving messages from the queue named "inputQueueName", which will automatically be created).
 
 No matter how you specify the queue names, the queues will automatically be created if they do not already exist. They will automatically be made transactional, and the owner will be the current user, and local administrators will be granted full rights to the queues.
 
 ### RabbitMQ transport
 
-A transport implementation for RabbitMQ is being developed and tested at the moment, so if you include the `Rebus.RabbitMQ` package, you can go
+A transport implementation for RabbitMQ is also available, so if you include the `Rebus.RabbitMQ` package, you can go
 
     Configure.With(...)
-        .Transport(t => t.UseRabbitMqAndGetInputQueueNameFromAppConfig("amqp://localhost))
+        .Transport(t => t.UseRabbitMq("amqp://localhost", "inputQueueName"))
         // etc
 
 as well. As RabbitMQ is a totally different beast compared to MSMQ, there's some other really interesting options available for the RabbitMQ transport as well. Please check out the [[RabbitMQ transport]] for more information.
 
 ### Azure Service Bus transport
 
-A transport implementation has been made that uses Azure Service Bus to move messages around. It will automatically create a topic called `Rebus` and create subscriptions within that topic - one for each logical input queue.
+A transport implementation has been made that uses Azure Service Bus to move messages around. The Azure Service Bus transport comes in two flavors:
+
+1. one that fully utilizes Azure Service Bus' capabilities, i.e. uses topics and subscriptions for pub/sub messaging
+1. one that only uses Azure Service Bus' queues
+
+
 
 You can configure Rebus to use it by going
 
     Configure.With(...)
-        .Transport(t => t.UseAzureServiceBus(connectionString, "my_input_queue", "error")
+        .Transport(t => t.UseAzureServiceBus(connectionString, "my_input_queue")
         .(...)
         // etc
 
