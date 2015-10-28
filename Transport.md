@@ -31,10 +31,6 @@ A transport implementation has been made that uses Azure Service Bus to move mes
 1. one that fully utilizes Azure Service Bus' capabilities, i.e. uses topics and subscriptions for pub/sub messaging - requires Azure Service Bus at least on the [**Standard** tier](https://azure.microsoft.com/en-us/pricing/details/service-bus/)
 1. one that only uses Azure Service Bus' queues - works with Azure Service Bus [**Basic** tier](https://azure.microsoft.com/en-us/pricing/details/service-bus/)
 
-
-
-
-
 You can configure Rebus to use it by going
 
     Configure.With(...)
@@ -46,25 +42,14 @@ including several other `UseAzureServiceBus...` variants. If you're curious, rea
 
 ### Encrypted transport
 
-If you're worried that someone might eavesdrop and read the messages that your applications are sending and receiving, you can enable encryption as a decorator on whichever transport you've chosen. It can be done the preferred way by configuring the shared secret in XML:
+If you're worried that someone might eavesdrop and read the messages that your applications are sending and receiving, you can enable encryption as a decorator on whichever transport you've chosen. It can be done like this:
 
     Configure.With(...)
         .Transport(t => (...))
-        .Decorators(t => t.EncryptMessageBodies())
+        .Options(t => t.EnableEncryption("someKey"))
         // etc
 
-accompanied by something like this (the key can be generated with the `RijndaelManaged` class, or you can leave the generation to Rebus by trying to start the bus without it):
-
-    <rebus inputQueue="my-service.input" errorQueue="my-service.error">
-        <rijndael key="oA/ZUnFsR9w1qEatOByBSXc4woCuTxmR99tAuQ56Qko="/>
-    </rebus>
-
-or, if you prefer, you can specify everything in code like this:
-
-    Configure.With(...)
-        .Transport(t => (...))
-        .Decorators(t => t.EncryptMessageBodies(keyBase64))
-        // etc
+The key can be generated with the `RijndaelManaged` class, or you can leave the generation to Rebus by trying to start the bus without a valid key (i.e. use `null` or some other gibberish).
 
 The encryption relies on the same key being configured in all Rebus apps that should be able to communicate.
 
