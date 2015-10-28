@@ -28,8 +28,10 @@ as well. As RabbitMQ is a totally different beast compared to MSMQ, there's some
 
 A transport implementation has been made that uses Azure Service Bus to move messages around. The Azure Service Bus transport comes in two flavors:
 
-1. one that fully utilizes Azure Service Bus' capabilities, i.e. uses topics and subscriptions for pub/sub messaging
-1. one that only uses Azure Service Bus' queues
+1. one that fully utilizes Azure Service Bus' capabilities, i.e. uses topics and subscriptions for pub/sub messaging - requires Azure Service Bus at least on the [**Standard** tier](https://azure.microsoft.com/en-us/pricing/details/service-bus/)
+1. one that only uses Azure Service Bus' queues - works with Azure Service Bus [**Basic** tier](https://azure.microsoft.com/en-us/pricing/details/service-bus/)
+
+
 
 
 
