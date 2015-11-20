@@ -27,22 +27,45 @@ With Rebus, it is assumed that you want to retry delivery when it fails - and by
 You can configure the number of retries though - just do something like this:
 
     Configure.With(...)
-        .Options(b => b.SetMaxRetriesFor<Exception>(10))
+        .Options(b => b.SimpleRetryStrategy(maxDeliveryAttempts: 10))
         .(...)
 
-to increase retries to 10. As you can probably guess, you can customize the number of retries for specific exception types - e.g. like so:
+to increase the number of delivery attempts to 10.
+
+## Second-level retries
+
+If you want to handle errors with your own logic when a message delivery has failed too many times, you can enable _second-level retries_ like this:
 
     Configure.With(...)
-        .(...)
-        .Options(b => 
-        {
-            b.SetMaxRetriesFor<Raven.Abstractions.Exceptions.ConcurrencyException>(10);
-            b.SetMaxRetriesFor<System.ApplicationException>(0);
-        })
+        .Options(b => b.SimpleRetryStrategy(secondLevelRetriesEnabled: true))
         .(...)
 
-to increase the chance of overcoming transient exceptions that are prone to happen often and decrease the chance of clogging the input queue with a message that leads to something that can most likely not be overcome.
+which causes a failed message to be dispatched as a `Failed<TMessage>` when it has failed too many times. This way, message handlers can customize error handling like this:
+
+    public class SomeHandler : IHandleMessages<DoStuff>, IHandleMessages<Failed<DoStuff>>
+    {
+        readonly IBus _bus;
+
+        public SomeHandle(IBus bus)
+        {
+            _bus = bus;
+        }
+
+        public async Task Handle(DoStuff message)
+        {
+            // do stuff that can fail here...
+        }
+
+        public async Task Handle(Failed<DoStuff> failedMessage)
+        {
+            await _bus.Defer(TimeSpan.FromSeconds(30), failedMessage.Message);
+        }
+    }
+
+to retry delivery after 30 seconds when the normal delivery attempts have failed. You can then use the optional headers dictionary argument when calling the `Defer` method to pass along some information on how many second-level delivery attempts Rebus has made, allowing you to forward the message to the error queue if you at some point decide that something is so wrong that no further attempts should be made.
 
 ## A word of warning
 
 If you configure Rebus to retry messages many times, the in-memory list of exception details could grow quite large, effectively generating the symptoms of a memory leak. Therefore, Rebus will keep at most 10 pieces of full exception details around, trimming the list of the oldest whenever a new one arrives.
+
+Moreover, some transports might limit the amount of information that they include in the message headers. E.g. the Azure Service Bus transport will limit the size of each header value to around 16k characters because of a limitation in the underlying transport.
