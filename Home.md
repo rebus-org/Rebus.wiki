@@ -22,8 +22,6 @@ Also, you might want to check out the "Scenarios" section further down for some 
 # Configuration
 There's basically two ways of configuring Rebus: The [[configuration API]] and [[manual configuration]]. The configuration API is the preferred way of configuring it, but it can be an educative experience to try and configure it manually as well - just to get a chance to ponder a bit over each of Rebus' dependencies.
 
-Many relevant options can (and in many cases _should_) be configured in a [[Rebus configuration section]], i.e. in the app.config/web.config of your application.
-
 The following aspects can be (and some of them must be) configured:
 * [[Logging]]
 * [[Transport]]
@@ -59,7 +57,7 @@ and then, a special message if you're [[implementing CQRS]]...
 
 # More stuff
 
-Rebus comes with a few things in addition to the messagaging library. They are listed here, along with words on how mature/immature they are, etc.
+Rebus comes with a few things in addition to the messaging library. They are listed here, along with words on how mature/immature they are, etc.
 
 * [[Timeout Manager]]
 * [[Snoop]]
