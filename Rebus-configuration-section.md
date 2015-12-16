@@ -5,7 +5,7 @@ This can make your application slightly more flexible because this important asp
 Do this at the top of your app.config/web.config:
 
     <configSections>
-      <section name="rebus" type="Rebus.Configuration.RebusConfigurationSection, Rebus" />
+      <section name="rebus" type="Rebus.XmlConfig.RebusConfigurationSection, Rebus.XmlConfig" />
     </configSections>
 
 and then, some place further down in the file:
