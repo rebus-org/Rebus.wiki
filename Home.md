@@ -20,7 +20,7 @@ You might want to take a look at this very simple sample:
 Also, you might want to check out the "Scenarios" section further down for some information on how different problems can be solved very elegantly with Rebus.
 
 # Configuration
-There's basically two ways of configuring Rebus: The [[configuration API]] and [[manual configuration]]. The configuration API is the preferred way of configuring stuff when you're well accustomed with what Rebus can do, and you know fairly well how Rebus achieves it, but I strongly encourage you to try configuring Rebus manually as well - just to get a chance to ponder a bit over each of Rebus' dependencies.
+There's basically two ways of configuring Rebus: The [[configuration API]] and [[manual configuration]]. The configuration API is the preferred way of configuring it, but it can be an educative experience to try and configure it manually as well - just to get a chance to ponder a bit over each of Rebus' dependencies.
 
 Many relevant options can (and in many cases _should_) be configured in a [[Rebus configuration section]], i.e. in the app.config/web.config of your application.
 
