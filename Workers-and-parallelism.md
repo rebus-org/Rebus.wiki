@@ -1,0 +1,21 @@
+Since everything in Rebus is `async`, one single worker can perform a ridiculous amount of work in parallel if that work can be `await`ed.
+
+Therefore - to avoid doing too much work - the "max parallelism" is present, which puts a global max cap on how many messages to process in parallel.
+
+You can configure those options by going
+
+    Configure.With(...)
+        .(...)
+        .Options(o => {
+            o.SetNumberOfWorkers(1);
+            o.SetMaxParallelism(10);
+        })
+        .(...)
+
+Which values to use for the settings depends on the type of work you want to perform. The following are some reasonable settings that maybe can give you some food for thought:
+
+* Work is predominantly asynchronous - use a few worker threads and fairly high parallelism, e.g. `.SetNumberOfWorkers(2).SetMaxParallelism(20)`
+* Work is **fast** and synchronous - use a few worker threads and a matching parallelism, e.g. `.SetNumberOfWorkers(5).SetMaxParallelism(5)` (although setting the parallelism higher will not affect anything in this case)
+* Work is **slow** and synchronous - use more worker threads and a matching parallelism, e.g. `.SetNumberOfWorkers(15).SetMaxParallelism(15)` (again: setting the parallelism higher will not affect anything in this case)
+
+Since the parallelism setting puts an absolute upper cap on how many messages can be handled in parallel, it does not make sense to set the parallelism lower than the number of threads. It does not create any problems on the other hand though, it is just a waste of resources.
