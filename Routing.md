@@ -40,7 +40,7 @@ in order to declare that _the owner of `SomeMessage` is the endpoint receiving m
     r.TypeBased()
         .MapAssemblyOf<SomeMessage>("owner.of.SomeMessage")
 
-in order to declare that _all message types from the assembly containing `SomeMessage` are owned by `owner.of.SomeMessage`.
+in order to declare that _all message types from the assembly containing `SomeMessage` are owned by `owner.of.SomeMessage`_.
 
 ### What is this thing about "owning" a message type?
 
