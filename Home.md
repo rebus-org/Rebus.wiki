@@ -4,6 +4,11 @@
 
 Welcome to the official Rebus documentation wiki! In here, you will find a few snippets and some words about Rebus. If you haven't already done it, you might want to read the [[introduction]].
 
+If you came here to find out how to bring Rebus into your project, you can simply
+
+    Install-Package Rebus -ProjectName <your-project>
+
+in order to install Rebus into your project, possibly followed by adding [one or more of the good many integration packages available on Nuget.org](https://www.nuget.org/packages?q=rebus).
 # Getting started
 
 ### Requirements
