@@ -1,6 +1,6 @@
 Logging in Rebus can be key to understand what is going on and to diagnose problems. Therefore, it is probably a good idea to have some kind of strategy around this, ensuring that logs are properly monitored.
 
-You will most likely already have a way you prefer to log your things, probably using [Serilog](https://github.com/serilog/serilog), [NLog](https://github.com/NLog/NLog), or another .NET logging library. Only thing left, is to configure Rebus to pipe its internal logs the same way, so that you can have Rebus' work and your work interleaved in the output, allowing you to understand everything that is happening in your applications.
+You will most likely already have a way you prefer to log your things, probably using [Serilog](https://github.com/serilog/serilog), [NLog](https://github.com/NLog/NLog), or another .NET logging library. Only thing left then is to configure Rebus to pipe its internal logs the same way, so that you can have Rebus' work and your work interleaved in the output, allowing you to understand everything that is happening in your applications.
 
 ##Configuring it
 
@@ -34,7 +34,7 @@ As default, logging will be colored console logging.
 
 Rebus can use e.g. [Serilog](https://github.com/serilog/serilog) as well if you include the `Rebus.Serilog` package. Then, you can go ahead and do your usual Serilog configuration, and then you can Rebus-enable it by doing it like this:
 
-    // the usual stuff here
+    // the usual logger stuff here
     var logger = new LoggerConfiguration()
         .(...)
         .CreateLogger();
@@ -52,14 +52,42 @@ Rebus can use e.g. [Serilog](https://github.com/serilog/serilog) as well if you 
 
 Logging with Rebus is built around that principle that
 
-* you log your things the way you're used to - Rebus does not interfere with that
+* you log your things the way you're used to - Rebus does not want to interfere with that
 * Rebus most likely has a package that can pipe all of Rebus' logs the same way
+
+This means that you will not end up depending on anything Rebus anywhere that does not need to do messaging.
 
 ## Logging from Rebus extensions
 
-If, however, you are building an extension to Rebus, you are most likely hooking it in as a decorator of something. In that case, you have access to the same `IRebusLoggerFactory` as the other Rebus components, which you can retrieve from the `IResolutionContext` handed to you during instantiation:
+If you are building an extension to Rebus, you are most likely hooking it in as a decorator of something. In that case, you have access to the same `IRebusLoggerFactory` as the other Rebus components, which you can retrieve from the `IResolutionContext` handed to you during instantiation.
 
-    // code example to come
+For example, consider this configuration extension that provides a `UseMsmq` extension method on the transport configurer:
+
+    public static class MsmqTransportConfigurationExtensions
+    {
+        public static void UseMsmq(this StandardConfigurer<ITransport> configurer, string inputQueueName)
+        {
+            configurer.Register(c =>
+            {
+                var rebusLoggerFactory = c.Get<IRebusLoggerFactory>();
+
+                return new MsmqTransport(inputQueueName, rebusLoggerFactory);
+            });
+        }
+    }
+
+As you can see, the `MsmqTransport` can be constructed with access to a `IRebusLoggerFactory`, which is retrieved from the resolution context, and then `MsmqTransport` can use the `GetCurrentClassLogger` method to get a logger for it to use:
+
+    readonly ILog _log;
+
+    public MsmqTransport(string inputQueueAddress, IRebusLoggerFactory rebusLoggerFactory)
+    {
+        _log = rebusLoggerFactory.GetCurrentClassLogger();
+
+        // other stuff down here (...)
+    }
+
+...and that is how you get to log stuff good when you are extending Rebus.
 
 ## Rebus' logging strategy
 
