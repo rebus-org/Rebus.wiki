@@ -1,5 +1,7 @@
 Logging in Rebus can be key to understand what is going on and to diagnose problems. Therefore, it is probably a good idea to have some kind of strategy around this, ensuring that logs are properly monitored.
 
+You will most likely already have a way you prefer to log your things, probably using [Serilog](https://github.com/serilog/serilog), [NLog](https://github.com/NLog/NLog), or another .NET logging library. Only thing left, is to configure Rebus to pipe its internal logs the same way, so that you can have Rebus' work and your work interleaved in the output, allowing you to understand everything that is happening in your applications.
+
 ##Configuring it
 
 As mentioned in the description of the [[Configuration API]], logging must be configured as the first thing. This is to ensure that logging is properly set up for the other configurers in case they feel like logging.
@@ -30,35 +32,34 @@ whereas logging can be disabled alltogether with
 
 As default, logging will be colored console logging.
 
-Rebus can use [Log4net](http://logging.apache.org/log4net/) as well if you include the `Rebus.Log4Net` package. Then, you can go ahead and do your usual Log4Net configuration, and then you can Rebus-enable it by doing it like this:
+Rebus can use e.g. [Serilog](https://github.com/serilog/serilog) as well if you include the `Rebus.Serilog` package. Then, you can go ahead and do your usual Serilog configuration, and then you can Rebus-enable it by doing it like this:
 
+    // the usual stuff here
+    var logger = new LoggerConfiguration()
+        .(...)
+        .CreateLogger();
 
+    // might even make it global default
+    Log.Logger = logger;
+
+    // make Rebus use it too
     Configure.With(...)
-        .Logging(l => l.Log4Net())
+        .Logging(l => l.Serilog(logger))
         // etc
 
-## How does it work?
 
-Because logging is such a vital part of most applications, and logging should be available to all classes if they want it, it's implemented in a special way with Rebus. The way it's implemented allows for all classes, no matter how deep they're located architecturally, to get a hold of a `Rebus.Logging.ILog` instance by doing this funny thing:
+## Logging in your code
 
-    using Rebus.Logging;
+Logging with Rebus is built around that principle that
 
-    class MyClass
-    {
-        static ILog log;
+* you log your things the way you're used to - Rebus does not interfere with that
+* Rebus most likely has a package that can pipe all of Rebus' logs the same way
 
-        static MyClass()
-        {
-            RebusLoggerFactory.Changed += f => log = f.GetCurrentClassLogger();
-        }
-    }
+## Logging from Rebus extensions
 
-This thing may look pretty weird at first, but it has several nice properties:
-* Allows for logger instances to be specific for each class - the `GetCurrentClassLogger()` method may inspect the stack frame and create a logger instance that contains the name of the class.
-* Allows for the logger instance to be static and shared among class instances, allow for the expensive stack frame inspection to happen only once.
-* Allows for all classes to easily log stuff the right way.
+If, however, you are building an extension to Rebus, you are most likely hooking it in as a decorator of something. In that case, you have access to the same `IRebusLoggerFactory` as the other Rebus components, which you can retrieve from the `IResolutionContext` handed to you during instantiation:
 
-This is also how all of Rebus' classes do their logging.
+    // code example to come
 
 ## Rebus' logging strategy
 
