@@ -1,4 +1,4 @@
-![Bedford OB](http://mookid.dk/oncode/wp-content/2015/07/small-bus-logo-1.png)
+![Bedford OB](https://raw.githubusercontent.com/rebus-org/Rebus/master/artwork/little_rebusbus2_copy-200x200.png)
 
 # Welcome dear friend!
 
