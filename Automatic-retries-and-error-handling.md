@@ -32,6 +32,14 @@ You can configure the number of retries though - just do something like this:
 
 to increase the number of delivery attempts to 10.
 
+## Configuring which error queue to use
+
+By default, a queue named "error" will be used and will be automatically created. If you want to change this setting, you can specify an alternative error queue like this:
+
+    Configure.With(...)
+        .Options(b => b.SimpleRetryStrategy(errorQueueAddress: "somewhere_else"))
+        .(...)
+
 ## Second-level retries
 
 If you want to handle errors with your own logic when a message delivery has failed too many times, you can enable _second-level retries_ like this:
