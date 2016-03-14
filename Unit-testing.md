@@ -102,3 +102,24 @@ Say, for instance, that you want to test a saga called `MySaga` - that could be 
 	{
 		// perform test in here
 	}
+
+or - if the saga handler does not come with a default constructor:
+
+	using(var fixture = SagaFixture.For(() => new MySaga(someDependency)))
+	{
+		// perform test in here
+	}
+
+The saga fixture has all kinds of neat things on it. You can deliver messages to it by calling its `Deliver` method, like so:
+
+    fixture.Deliver("are you there?");
+
+and you can check existing saga data instances by doing some LINQ on the saga fixture's `Data` property, e.g. like so:
+
+    var myInstance = fixture.Data
+        .OfType<MySagaData>()
+        .First(d => d.CorrelationId == "blah");
+
+Internally, saga fixture uses a full in-memory Rebus bus - it just blocks until the message has been fully processed when you `Deliver` a message to it, and then its in-mem saga storage exposes all contained saga data instances to be queries using the syntax shown above.
+
+Happy testing! :grin: 
