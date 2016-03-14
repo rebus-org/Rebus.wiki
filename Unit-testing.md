@@ -23,7 +23,7 @@ This approach can be very useful to verify that messages flow like you expect th
 
 	// further down
 
-	public IBus CreateBus(string inputQueueName, InMemNetwork network, IContaineAdapter containerAdapter)
+	IBus CreateBus(string inputQueueName, InMemNetwork network, IContaineAdapter containerAdapter)
 	{
 		return Configure.With(containerAdapter)
 			.Transport(t => t.UseInMemoryTransport(network, inputQueueName))
