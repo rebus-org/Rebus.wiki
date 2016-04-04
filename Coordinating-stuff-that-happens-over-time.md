@@ -12,7 +12,7 @@ A saga is an instance of a state machine whose transitions are triggered by mess
 * a model of the transitions and actions that constitute the saga (in Rebus that's a special message handler that's derived off of `Saga<TSagaData>`)
 * a mapping of message fields to saga data fields, that allows for existing saga instances to be found for each message that is handled (or if no instance is found, maybe it's allowed for a message to initiate a new saga?)
 
-## How would you implement the financial tranding company's workflow from above with a saga?
+## How would you implement the financial trading company's workflow from above with a saga?
 
 First, I'd make sure that my service was subscribed to events from the CRM system where new customers are registered:
 
