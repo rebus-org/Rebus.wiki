@@ -73,3 +73,5 @@ and then the implementation of the actual step:
             await next();
         }
     }
+
+Remember that you can [see what is in the pipelines](https://github.com/rebus-org/Rebus/wiki/Log-message-pipelines) by calling `.Options(o => o.LogPipeline(verbose: true))`. All of Rebus' pipeline steps are nice enough to use the `[StepDocumentation]` attribute to provide an explanation about their purpose, so you can get an overview of what is happening to your messages.
