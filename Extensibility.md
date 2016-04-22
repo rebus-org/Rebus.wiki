@@ -26,3 +26,38 @@ Rebus (the `RebusBus` class, which is at the center of everything) requires the 
 * `IRebusLoggerFactory` - responsible for creating loggers
 
 # Pipelines
+
+The `IPipeline` service mentioned above is extra-special because it provides sequences of outgoing and incoming pipeline steps. When you decorate it, it is usually because you want to insert a step in a specific place in a pipeline, and so extra effort has been made to make it easy and super-declarative to provide such a decorator.
+
+An example can be seen below where a custom outgoing step is inserted, which will copy a specific from a message into a message hader if it exists. First, an extension method to decorate `IPipeline` with a `PipelineStepInjector`, which is a decorator that can inject new pipeline steps:
+
+    public static void AutomaticallySetAccountIdHeader(this OptionsConfigurer configurer)
+    {
+        configurer.Decorate<IPipeline>(c =>
+        {
+            var pipeline = c.Get<IPipeline>();
+            var step = new AutoAccountIdOutgoingStep();
+
+            return new PipelineStepInjector(pipeline)
+                .OnSend(step, PipelineRelativePosition.Before, typeof(SerializeOutgoingMessageStep));
+        });
+    }
+
+and then the implementation of the actual step:
+
+    [StepDocumentation("Automatically copies account ID from messages into a header if possible")]
+    public class AutoAccountIdOutgoingStep : IOutgoingStep
+    {
+        public async Task Process(OutgoingStepContext context, Func<Task> next)
+        {
+            var message = context.Load<Message>();
+            var bodyWithAccountId = message.Body as IHaveAccountId;
+
+            if (bodyWithAccountId != null)
+            {
+                message.Headers["x-account-id"] = bodyWithAccountId.AccountId;
+            }
+
+            await next();
+        }
+    }
