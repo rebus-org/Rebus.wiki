@@ -14,4 +14,15 @@ In the [Abstractions](#Abstractions) chapter you can see which abstractions (or 
 
 # Abstractions
 
+Rebus (the `RebusBus` class, which is at the center of everything) requires the following dependencies:
+
+* `IWorkerFactory` - responsible for creating `IWorker` instances
+* `IRouter` - responsible for looking up message destinations
+* `ITransport` - responsible for sending/receiving messages
+* `IPipeline` - holds pipeline steps for incoming and outgoing messages
+* `IPipelineInvoker` - can be used to invoke a pipeline
+* `ISubscriptionStorage` - responsible for persisting subscription information
+* `Options` - has a few configuration options
+* `IRebusLoggerFactory` - responsible for creating loggers
+
 # Pipelines
