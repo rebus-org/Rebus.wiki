@@ -86,4 +86,4 @@ Rebus gets its pipeline steps by asking the `IPipeline` service for them, so in 
 
 Since this operation is such a common Rebus extensibility scenario, a special pipeline decorator exists for that purpose: `PipelineStepInjector`. The step injector is capable of injecting a step into either pipeline, positioning the step relative to another existing step.
 
-You can get an overview of the contents of the two pipelines by having Rebus [[log the contents of them][Log message pipelines]] at startup.
+You can get an overview of the contents of the two pipelines by having Rebus  [[log the contents of them|Log message pipelines]] at startup.
