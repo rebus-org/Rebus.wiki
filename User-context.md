@@ -4,7 +4,7 @@ This page describes how that can be achieved, at the same time serving as an exa
 
 # Create a configuration extension method
 
-Extend `OptionsConfigurer` by attaching a configuration extension method to the `o` in `.Options(o => ...)` like this:
+Extend `OptionsConfigurer` by attaching a configuration extension method to it:
 
     public static class UsernameFlowConfigurationExtensions
     {
@@ -21,8 +21,10 @@ which in the end will provide you with a nice, fluent configuration experience l
         .Options(o => o.EnableUsernameFlow())
         .Start();
 
+The extension method can of course easily be augmented to accept arguments or even to return a fluent builder of some sorts.
+
 # Create an outgoing pipeline step that sets the header
 
-All outgoing messages must be provided with a username _if `Thread.CurrentPrincipal` is set_.
+All outgoing messages must be provided with a username _if `Thread.CurrentPrincipal` is set_. With Rebus, a task like that is usually solved by inserting a pipeline step into the [[Outgoing messages pipeline]]
 
 # Create an incoming pipeline step that sets current principal
