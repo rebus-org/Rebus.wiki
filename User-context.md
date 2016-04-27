@@ -2,7 +2,7 @@ In a similar way to how [[Correlation IDs]] work, it can be useful to configure 
 
 This page describes how that can be achieved, at the same time serving as an example on how Rebus can be extended.
 
-# Create a configuration extension method
+## Create a configuration extension method
 
 Extend `OptionsConfigurer` by attaching a configuration extension method to it:
 
@@ -23,7 +23,7 @@ which in the end will provide you with a nice, fluent configuration experience l
 
 The extension method can of course easily be augmented to accept arguments or even to return a fluent builder of some sorts.
 
-# Create an outgoing pipeline step that sets the header
+## Create an outgoing pipeline step that sets the header
 
 All outgoing messages must be provided with a username if `Thread.CurrentPrincipal` is set. With Rebus, a task like that is usually solved by inserting a pipeline step into the [[Outgoing messages pipeline]]. Outgoing pipeline steps must implement `IOutgoingStep`, and in this case it could look like this:
 
@@ -48,7 +48,7 @@ As you can see, we used C# 6's null-propagation capabilities to elegantly extrac
 
 If we found something different from `null`, we add it as the `username` header on the outgoing message.
 
-# Create an incoming pipeline step that sets current principal
+## Create an incoming pipeline step that sets current principal
 
 In order to properly identify the user when handling a received message, we will now set the current principal from the `username` of the handled message (if it exists). We do this in a similar manner with an incoming pipeline step by implementing `IIncomingStep` like so:
 
@@ -79,3 +79,11 @@ In order to properly identify the user when handling a received message, we will
     }
 
 As you can see, we do a little extra work to restore the current thread's principal after having invoked the rest of the pipeline.
+
+## Install the pipeline steps
+
+Rebus gets its pipeline steps by asking the `IPipeline` service for them, so in order to insert new steps into either pipeline we must decorate `IPipeline` and change what is returned from `SendPipeline()` and `ReceivePipeline()` respectively.
+
+Since this operation is such a common Rebus extensibility scenario, a special pipeline decorator exists for that purpose: `PipelineStepInjector`. The step injector is capable of injecting a step into either pipeline, positioning the step relative to another existing step.
+
+You can get an overview of the contents of the two pipelines by having Rebus [log the contents of them][Log message pipelines] at startup.
