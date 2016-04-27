@@ -86,4 +86,30 @@ Rebus gets its pipeline steps by asking the `IPipeline` service for them, so in 
 
 Since this operation is such a common Rebus extensibility scenario, a special pipeline decorator exists for that purpose: `PipelineStepInjector`. The step injector is capable of injecting a step into either pipeline, positioning the step relative to another existing step.
 
-You can get an overview of the contents of the two pipelines by having Rebus  [[log the contents of them|Log message pipelines]] at startup.
+You can get an overview of the contents of the two pipelines by having Rebus [[log their contents|Log message pipelines]] at startup. In this case we will position our two steps right after deserialization and right before serialization, respectively. We can now fill in the `EnableUsernameFlow` method with an implementation that looks like this:
+
+    public static class UsernameFlowConfigurationExtensions
+    {
+        public static void EnableUsernameFlow(this OptionsConfigurer configurer)
+        {
+            configurer.Decorate<IPipeline>(c =>
+            {
+                var outgoingStep = new SetUsernameOutgoingStep();
+                var incomingStep = new SetCurrentPrincipalIncomingStep();
+
+                var pipeline = c.Get<IPipeline>();
+
+                return new PipelineStepInjector(pipeline)
+                    .OnReceive(incomingStep, PipelineRelativePosition.After, typeof (DeserializeIncomingMessageStep))
+                    .OnSend(outgoingStep, PipelineRelativePosition.Before, typeof (SerializeOutgoingMessageStep));
+            });
+        }
+    }
+
+## Conclusion
+
+This concludes the username-flow extensibility example. 
+
+In case you would to use another header key, it should be easy to extend the code to use a custom header key provided to it from the extension method.
+
+Another possible extension could be the ability to serialize claims, thus picking up the current claims identity and flowing that one instead of the old-school `GenericPrincipal`/`GenericIdentity`.
