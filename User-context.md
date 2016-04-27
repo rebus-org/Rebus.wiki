@@ -25,7 +25,7 @@ The extension method can of course easily be augmented to accept arguments or ev
 
 # Create an outgoing pipeline step that sets the header
 
-All outgoing messages must be provided with a username _if `Thread.CurrentPrincipal` is set_. With Rebus, a task like that is usually solved by inserting a pipeline step into the [[Outgoing messages pipeline]]. Outgoing pipeline steps must implement `IOutgoingStep`, and in this case it could look like this:
+All outgoing messages must be provided with a username if `Thread.CurrentPrincipal` is set. With Rebus, a task like that is usually solved by inserting a pipeline step into the [[Outgoing messages pipeline]]. Outgoing pipeline steps must implement `IOutgoingStep`, and in this case it could look like this:
 
     class SetUsernameOutgoingStep : IOutgoingStep
     {
