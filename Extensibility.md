@@ -10,7 +10,7 @@ Injectionist is a simple, IoC container-like thing, that allows you to register 
 
 Rebus relies heavily on decorators to do its things, and you too can leverate the Injectionist's decoration capabilities. In fact, any of Rebus' abstractions can be decorated if you like - you can even replace any of Rebus' own implementations.
 
-In the [Abstractions](#Abstractions) chapter you can see which abstractions (or "services") Rebus relies on, which you can provide an implementation for or customize by a decorator, and in the [Pipelines](#Pipelines) chapter you can get some more information about the special `IPipeline` service which is probably the one that is decorated the most.
+In the [Abstractions](#Abstractions) section you can see which abstractions (or "services") Rebus relies on, which you can provide an implementation for or customize by a decorator, and in the [Pipelines](#Pipelines) section you can get some more information about the special `IPipeline` service which is probably the one that is decorated the most.
 
 # Abstractions
 
