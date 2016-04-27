@@ -25,6 +25,57 @@ The extension method can of course easily be augmented to accept arguments or ev
 
 # Create an outgoing pipeline step that sets the header
 
-All outgoing messages must be provided with a username _if `Thread.CurrentPrincipal` is set_. With Rebus, a task like that is usually solved by inserting a pipeline step into the [[Outgoing messages pipeline]]
+All outgoing messages must be provided with a username _if `Thread.CurrentPrincipal` is set_. With Rebus, a task like that is usually solved by inserting a pipeline step into the [[Outgoing messages pipeline]]. Outgoing pipeline steps must implement `IOutgoingStep`, and in this case it could look like this:
+
+    class SetUsernameOutgoingStep : IOutgoingStep
+    {
+        public async Task Process(OutgoingStepContext context, Func<Task> next)
+        {
+            var currrentUsername = Thread.CurrentPrincipal?.Identity?.Name;
+
+            if (currrentUsername != null)
+            {
+                var message = context.Load<Message>();
+                var headers = message.Headers;
+                headers["username"] = currrentUsername;
+            }
+
+            await next();
+        }
+    }
+
+As you can see, we used C# 6's null-propagation capabilities to elegantly extract the username of the current thread's identity if it has been set.
+
+If we found something different from `null`, we add it as the `username` header on the outgoing message.
 
 # Create an incoming pipeline step that sets current principal
+
+In order to properly identify the user when handling a received message, we will now set the current principal from the `username` of the handled message (if it exists). We do this in a similar manner with an incoming pipeline step by implementing `IIncomingStep` like so:
+
+    class SetCurrentPrincipalIncomingStep : IIncomingStep
+    {
+        public async Task Process(IncomingStepContext context, Func<Task> next)
+        {
+            var message = context.Load<Message>();
+            var headers = message.Headers;
+
+            var originalPrincipal = Thread.CurrentPrincipal;
+
+            try
+            {
+                string username;
+                if (headers.TryGetValue("username", out username))
+                {
+                    Thread.CurrentPrincipal = new GenericPrincipal(new GenericIdentity(username), new string[0]);
+                }
+
+                await next();
+            }
+            finally
+            {
+                Thread.CurrentPrincipal = originalPrincipal;
+            }
+        }
+    }
+
+As you can see, we do a little extra work to restore the current thread's principal after having invoked the rest of the pipeline.
