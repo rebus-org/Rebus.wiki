@@ -12,6 +12,14 @@ As such, the bus instance is often best kept as a SINGLETON in your IoC containe
 
 If you have more than one input queue (i.e. you're hosting multiple endpoints) in the same process, you will of course have a bus instance per endpoint - but you will probably never have multiple bus instances per input queue in the same process, because that kind of concurrency would be better achieved by configuring a higher [[number of threads and/or level of parallelism|Workers and parallelism]].
 
+# Disposal
+
+When you create a bus instance using the `Configure.With(...)` syntax, you will most likely be using an IoC container via one of the adapters provided by Rebus.
+
+The configuration API will insert the bus instance (an instance of a class that implements `IBus`) into the container as a singleton, _and it will do so in a way that ensures that the bus is disposed when the container is disposed_. This means that you should be sure to dispose the container when your application exists.
+
+If you prefer, you CAN also just go ahead and dispose the bus instance when your application exits - nothing bad will happen if it was somehow disposed more than once.
+
 # Message handlers (stateless handlers)
 
 When a message is received, it is dispatched to your message handler(s). 
