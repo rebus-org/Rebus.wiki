@@ -5,6 +5,10 @@ Generally, transports can be divided into
 1. those that DO support pub/sub natively, and
 1. those that DO NOT support pub/sub natively
 
+The first kind of transport is really nice to work with because pub/sub "just works" and requires very little configuration. It usually requires some kind of central broker though, which comes with its own set of challenges.
+
+The second kind of transport can be more distributed in nature, as it is capable of working without a central broker, which also means that it can be more scalable. E.g. with Rebus on MSMQ and e.g. a local database as a subscription storage, you can have real pub/sub messaging without any central bottlenecks.
+
 
 ## Transports WITH native pub/sub support
 
