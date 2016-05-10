@@ -7,6 +7,8 @@ Generally, the transports can be divided into two camps:
 1. those that DO support deferred messages, and
 1. those that DO NOT support deferred messages
 
+where it requires less configuration to work with transports that have native timeouts.
+
 ## Transports WITH native support for deferred messages
 
 ## Transports WITHOUT native support for deferred messages
