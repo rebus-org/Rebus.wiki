@@ -6,10 +6,11 @@ Generally, transports can be divided into
 1. those that DO NOT support pub/sub natively
 
 
-
 ## Transports WITH native pub/sub support
 
 With Rebus, transports with native pub/sub support insert themselves as [[ISubscriptionStorage]] implementations in addition to the usual [[ITransport]]. This means that the transport gets to handle subscribe/unsubscribe requests and can manage subscriptions accordingly.
+
+This also means that _you need not configure owners for events_, because subscriptions can be manages at the transport level. There is simply no need for a subscriber to know beforehand who is going to publish a given event type, because anyone can publish any event, and the transport takes care of distributing it to whoever subscribed.
 
 For example, with **RabbitMQ**, a call to `await bus.Subscribe<SomeEvent>()` will immediately bind the topic `SomeNamespace.SomeEvent, SomeAssembly` to the subscriber's input queue, and this will naturally be the topic that the publisher will publish messages to when it does an `await bus.Publish(new SomeEvent(...))`.
 
