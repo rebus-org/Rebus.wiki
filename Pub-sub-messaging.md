@@ -5,6 +5,6 @@ Generally, transports can be divided into
 1. those that DO support pub/sub natively, and
 1. those that DO NOT support pub/sub natively
 
-# Transports WITH native pub/sub support
+## Transports WITH native pub/sub support
 
-# Transports WITHOUT native pub/sub support
+## Transports WITHOUT native pub/sub support
