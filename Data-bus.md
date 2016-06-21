@@ -37,7 +37,7 @@ When you want to create an attachment, you reach for Rebus' advanced API and use
 
 As you can see, the `CreateAttachment` will asynchronously pipe the `source` stream into its configured data store, returning an attachment to the caller. This attachment is the claim check - it holds nothing more than a generated ID for the attachment.
 
-The ID is inside the returned `DataBusAttachment`, which can be included in messages as-is if the serializer supports it (the built-in JSON serializer does). Alternatively, the contained ID can be sent as a string.
+The ID is inside the returned `DataBusAttachment`, which can be included in messages as-is if the serializer supports it (all of Rebus' currently supported serializers do). Alternatively, the contained ID can be sent as a string.
 
 In the receiving end, the attachment can be retrieved in a message handler by calling the `OpenRead` method on `DataBusAttachment`, like so:
 
