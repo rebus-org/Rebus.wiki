@@ -64,3 +64,26 @@ If you chose to transfer the ID as a `string`, you can simply use the static `Op
     }
 
 ## Metadata
+
+When you create an attachment, you can add some custom metadata to it if you like. If I wanted to add the username of the current user account to a new attachment, I could do it like this:
+
+    var metadata = new Dictionary<string, string {
+        { "username", Thread.CurrentPrincipal.Identity.Name }
+    };
+
+    var attachment = await bus.Advanced.DataBus.CreateAttachment(source, metadata);
+
+and then at the receiving end, I could retrieve the metadata (without retrieving the entire payload!) like this:
+
+    var attachment = message.Attachment;
+    var metadata = await attachment.GetMetadata();
+
+which can be pretty neat to include e.g. original file names and other things along with an attachment.
+
+## Default metadata
+
+By default, the data bus will provide the following metadata fields:
+
+* `Rbs2DataBusLength`: Length (in bytes) of the stored data
+* `Rbs2DataBusSaveTime`: ISO8601-encoded time of when the data was saved
+* `Rbs2DataBusReadTime`: ISO8601-encoded time of when the data was last read (updated on every commenced read operation of the payload, absent when the data has not been read yet)
