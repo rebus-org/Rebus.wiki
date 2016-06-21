@@ -22,7 +22,7 @@ Simply use the `.EnableDataBus()` extension on the options configurer and build 
 
 where `StoreInFileSystem` in this case configures Rebus to store data as files on a network share somewhere.
 
-Rebus comes with build-in data bus data storage options for SQL Server, an in-memory storage (useful for testing), and a storage implementation that uses Azure blobs.
+Rebus comes with built-in data bus data storage options for SQL Server, an in-memory storage (useful for testing), and a storage implementation that uses Azure blobs.
 
 ## How is it used?
 
