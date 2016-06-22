@@ -75,3 +75,11 @@ where the following classes would FAIL to deserialize the JSON text shown above:
         public string Item { get; set; } // << missing 'Id' in name!
         public string NewLocationId { get; set; }
     }
+
+## Message size
+
+Another thing with messages is that _it is usually advised to keep them small!_ This is because big messages can end up clogging the queues, leading to unpredictable latencies when processing them, etc.
+
+It also this realization that has caused most queueing systems to have a hard cap on how big messages can be - e.g. MSMQ allows for maximum 4 MB messages (which is actually pretty big!) where Azure Service Bus has a maximum of 64 kB.
+
+If you need to transfer bigger chunks of data with Rebus, you should probably look into using Rebus' [[data bus]].
