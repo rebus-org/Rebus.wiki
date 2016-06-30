@@ -20,7 +20,7 @@ If you want to select another serializer, bring in one of the several serializat
     var settings = new JsonSerializerSettings { ... }
     
     Configure.With(...)
-        .Serialization(s => s.UseJsonSerializer(settings))
+        .Serialization(s => s.UseNewtonsoftJson(settings))
         //...
 
 or [`Rebus.Protobuf`](https://www.nuget.org/packages/Rebus.Protobuf/)
