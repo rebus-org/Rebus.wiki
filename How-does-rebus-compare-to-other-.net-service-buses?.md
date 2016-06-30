@@ -16,6 +16,8 @@ I don't know that much about MassTransit, except it seems that RabbitMQ has beco
 
 ### ShuttleESB
 
+### Nimbus
+
 ### Other?
 
 Please tell me about them :)
