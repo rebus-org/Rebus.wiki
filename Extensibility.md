@@ -41,7 +41,7 @@ All of them can be completely replaced by your own implementations if you like. 
 
 The `IPipeline` service mentioned above is extra-special because it provides sequences of outgoing and incoming pipeline steps. When you decorate it, it is usually because you want to insert a step in a specific place in a pipeline, and so extra effort has been made to make it easy and super-declarative to provide such a decorator.
 
-An example can be seen below where a custom outgoing step is inserted, which will copy a specific from a message into a message hader if it exists. First, an extension method to decorate `IPipeline` with a `PipelineStepInjector`, which is a decorator that can inject new pipeline steps:
+An example can be seen below where a custom outgoing step is inserted, which will copy a specific field from a message into a message hader if it exists. First, an extension method to decorate `IPipeline` with a `PipelineStepInjector`, which is a decorator that can inject new pipeline steps:
 
     public static void AutomaticallySetAccountIdHeader(this OptionsConfigurer configurer)
     {
