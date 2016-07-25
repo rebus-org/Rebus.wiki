@@ -1,6 +1,6 @@
 This is a very basic example on how to get started.
 
-Make sure you have MSMQ installed on your machine (Program & Features)
+Make sure you have MSMQ installed on your machine ("Programs & Features" / "Turn Windows features on or off" / "MSMQ Server Core")
 
 Create a C# project - any kind of project really - and use NuGet to pull down the `Rebus` package, and then find someplace where you can write the following magic spells (in this case, we're pretending to be in a console application):
 
