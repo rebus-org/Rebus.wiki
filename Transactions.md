@@ -22,6 +22,7 @@ So, if it's important to you that either ALL or NONE of the recipients/subscribe
 
     using(var tx = new TransactionScope())
     {
+        tx.EnlistRebus();
         // perform several calls to the queueing system in here
         bus.Send(something);
         bus.Send(somethingElse);
