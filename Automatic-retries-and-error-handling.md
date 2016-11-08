@@ -26,6 +26,8 @@ With Rebus, it is assumed that you want to retry delivery when it fails - and by
 
 You can configure the number of retries though - just do something like this:
 
+    using Rebus.Retry.Simple;
+    
     Configure.With(...)
         .Options(b => b.SimpleRetryStrategy(maxDeliveryAttempts: 10))
         .(...)
@@ -36,6 +38,8 @@ to increase the number of delivery attempts to 10.
 
 By default, a queue named "error" will be used and will be automatically created. If you want to change this setting, you can specify an alternative error queue like this:
 
+    using Rebus.Retry.Simple;
+    
     Configure.With(...)
         .Options(b => b.SimpleRetryStrategy(errorQueueAddress: "somewhere_else"))
         .(...)
@@ -44,6 +48,8 @@ By default, a queue named "error" will be used and will be automatically created
 
 If you want to handle errors with your own logic when a message delivery has failed too many times, you can enable _second-level retries_ like this:
 
+    using Rebus.Retry.Simple;
+    
     Configure.With(...)
         .Options(b => b.SimpleRetryStrategy(secondLevelRetriesEnabled: true))
         .(...)
