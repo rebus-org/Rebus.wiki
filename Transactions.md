@@ -43,7 +43,7 @@ In this special case, Rebus will create a queue transaction _which will surround
 * receive the incoming message
 * send/publish all outgoing messages
 
-as a part of the same queue transaction.
+as a part of the same queue transaction(*).
 
 This also means that if your work fails, the queue transaction is rolled back, and nothing is lost.
 
@@ -62,3 +62,7 @@ With MSMQ this is highly unlikely, though, because the queueing system is residi
 If you want to use DTC, you'll have to do some work yourself. At the moment, no transport implementation exists for Rebus that can enlist in a distributed transaction.
 
 It shouldn't be that hard to create one though, e.g. by grabbing the existing `MsmqTransport`, copy the source code to a new class, e.g. `DtcMsmqTransport`, and then use MSMQ in a way that enlists the queue transaction in a way that allows for DTC escalation.
+
+---
+
+(*) It should be noted that the transactional behavior in message handlers does NOT include send/publish operations carried out on other bus instances. Each bus instance will exhibit transactional behavior with regards to itself, but if you receive a message with one bus instance and in its message handler you use ANOTHER bus instance to send/publish a message, that message will be sent/published immediately.
