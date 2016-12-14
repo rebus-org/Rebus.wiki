@@ -24,4 +24,4 @@ By default, the SQL Server saga storage will go and ensure that the two tables s
 
 If you want to customize the used schema, you can do that as well – just specify the schema and table name explicitly, e.g. like `[rebus].[Sagas]` in order to have the table created in the `[rebus]` schema (which will automatically be created if it does not already exist).
 
-With SQL Server, the saga data gets serialized as JSON into a single column, and then the configured correlation properties will be saved "on the side" in the configured index table, allowing an otherwise (to SQL Server) black-box blob of JSON to be looked up by the value of some of its properties.
+With SQL Server, the saga data gets serialized as JSON into a single column, and then the configured correlation properties will be saved "on the side" in the configured index table, allowing an otherwise black-box (to SQL Server, at least) blob of JSON to be looked up by the value of some of its properties.
