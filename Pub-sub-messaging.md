@@ -39,7 +39,7 @@ The first thing is done by configuring a subscription storage at the publisher's
 
 There is a slight twist to the subscription storage configuration though, as _some subscription storages are capable of being configured to be CENTRALIZED_. What this means is that you can get the same behavior as a real pub/sub-capable transport by using a central database (i.e. one that can be reached by all subscribers and all publishers) as a subscription storage.
 
-You can read more about the subscription storage coniguration on the [[ISubscriptionStorage]] page. Whether it is available, and how you enable it, varies with the chosen subscription storage database. With SQL Server it looks somewhat like this:
+You can read more about the subscription storage configuration on the [[ISubscriptionStorage]] page. Whether it is available, and how you enable it, varies with the chosen subscription storage database. With SQL Server it looks somewhat like this:
 
     Configure.With(...)
         .(...)
