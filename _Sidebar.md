@@ -10,16 +10,34 @@ Configuration
 
 * [[Configuration API]]
 * [[Manual configuration]]
+* [[Configuration requirements]]
+* [[Rebus configuration section]]
 
 Areas
 
 * [[Logging]]
+* [[Routing]]
+* [[Serialization]]
 * [[Pub sub messaging]]
 * [[Process managers]]
+* [[Message context]]
+* [[Data bus]]
+* [[Correlation ids]]
+* [[Container adapters]]
+* [[Automatic retries and error handling]]
+* [[Message dispatch]]
+* [[Thread safety and instance policies]]
+* [[Timeouts]]
+* [[Timeout manager]]
+* [[Transactions]]
+* [[Unit of work]]
+* [[Workers and parallelism]]
+* [[Wire level format of messages]]
 
 Customization
 
 * [[Extensibility]]
+* [[Auto flowing user context extensibility example]]
 * [[Back off strategy]]
 
 Pipelines
@@ -30,6 +48,7 @@ Pipelines
 * [[Outgoing messages pipeline]]
 * [[Outgoing step context]]
 
+
 Prominent application services
 
 * [[ITransport]]
@@ -37,8 +56,10 @@ Prominent application services
 * [[ISubscriptionStorage]]
 * [[ISagaStorage]]
 * [[ISerializer]]
+* [[IHandlerActivator]]
+* [[Handler pipeline]]
 
 Scenarios
 
-* [[Handling off work]]
+* [[Handing off work]]
 * [[Coordinating stuff that happens over time]]
