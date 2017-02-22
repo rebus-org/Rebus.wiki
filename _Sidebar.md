@@ -13,6 +13,12 @@ Configuration
 * [[Configuration requirements]]
 * [[Rebus configuration section]]
 
+Scenarios
+
+* [[Handing off work]]
+* [[Coordinating stuff that happens over time]]
+* [[Web service integration]]
+
 Areas
 
 * [[Logging]]
@@ -59,7 +65,3 @@ Prominent application services
 * [[IHandlerActivator]]
 * [[Handler pipeline]]
 
-Scenarios
-
-* [[Handing off work]]
-* [[Coordinating stuff that happens over time]]
