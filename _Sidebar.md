@@ -40,6 +40,8 @@ Areas
 * [[Workers and parallelism]]
 * [[Wire level format of messages]]
 * [[Handler pipeline]]
+* [[Polymorphic message dispatch]]
+* [[Persistence ignorance]]
 
 Transports (not a full list)
 
@@ -52,6 +54,8 @@ Customization
 * [[Extensibility]]
 * [[Auto flowing user context extensibility example]]
 * [[Back off strategy]]
+* [[Message compression and encryption]]
+
 
 Pipelines
 
