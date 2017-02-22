@@ -3,12 +3,18 @@ Basic stuff
 * [[Home]]
 * [[Introduction]]
 * [[Getting started]]
-* [[Configuration API]]
 * [[Different bus modes]]
+
+Configuration
+
+* [[Configuration API]]
+* [[Manual configuration]]
 
 Areas
 
-* [[]]
+* [[Logging]]
+* [[Pub sub messaging]]
+* [[Process managers]]
 
 Customization
 
@@ -30,3 +36,8 @@ Prominent application services
 * [[ISubscriptionStorage]]
 * [[ISagaStorage]]
 * [[ISerializer]]
+
+Scenarios
+
+* [[Handling off work]]
+* [[Coordinating stuff that happens over time]]
