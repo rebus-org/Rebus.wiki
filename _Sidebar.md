@@ -43,7 +43,7 @@ Areas
 Customization
 
 * [[Extensibility]]
-* [[Auto flowing user context extensibility example]]
+  * [[Auto flowing user context extensibility example]]
 * [[Back off strategy]]
 
 Pipelines
