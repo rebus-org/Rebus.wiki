@@ -46,7 +46,7 @@ Transports
 * [[Azure Service Bus transport]]
 * [[MSMQ transport]]
 * [[RabbitMQ transport]]
-* (additional transports are available)
+* [Additional transports are available](https://github.com/rebus-org?utf8=%E2%9C%93&q=rebus.&type=&language=)
 
 Customization
 
