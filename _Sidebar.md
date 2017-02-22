@@ -41,12 +41,11 @@ Areas
 * [[Wire level format of messages]]
 * [[Handler pipeline]]
 
-Transports
+Transports (not a full list)
 
 * [[Azure Service Bus transport]]
 * [[MSMQ transport]]
 * [[RabbitMQ transport]]
-* [Additional transports are available](https://github.com/rebus-org?utf8=%E2%9C%93&q=rebus.&type=&language=)
 
 Customization
 
