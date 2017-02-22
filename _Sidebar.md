@@ -13,8 +13,15 @@ Areas
 Customization
 
 * [[Extensibility]]
-* [[Log message pipelines]]
 * [[Back off strategy]]
+
+Pipelines
+
+* [[Log message pipelines]]
+* [[Incoming messages pipeline]]
+* [[Incoming step context]]
+* [[Outgoing messages pipeline]]
+* [[Outgoing step context]]
 
 Prominent application services
 
