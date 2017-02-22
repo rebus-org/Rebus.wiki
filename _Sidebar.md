@@ -39,11 +39,12 @@ Areas
 * [[Unit of work]]
 * [[Workers and parallelism]]
 * [[Wire level format of messages]]
+* [[Handler pipeline]]
 
 Customization
 
 * [[Extensibility]]
-  * [[Auto flowing user context extensibility example]]
+* [[Auto flowing user context extensibility example]]
 * [[Back off strategy]]
 
 Pipelines
@@ -63,5 +64,4 @@ Prominent application services
 * [[ISagaStorage]]
 * [[ISerializer]]
 * [[IHandlerActivator]]
-* [[Handler pipeline]]
 
