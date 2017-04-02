@@ -1,6 +1,6 @@
 This is a very basic example on how to get started.
 
-Make sure you have MSMQ installed on your machine ("Programs & Features" / "Turn Windows features on or off" / "MSMQ Server Core")
+Since we will be using MSMQ as the transport for this example, you need to make sure you have MSMQ installed on your machine ("Programs & Features" / "Turn Windows features on or off" / "MSMQ Server Core"). Rebus works with several other transports as well (i.e. Azure Service Bus, Amazon SQS, RabbitMQ, SQL Server, etc.), so MSMQ is not a requirement, it's just what we're using for this example.
 
 Create a C# project - any kind of project really - and use NuGet to pull down the `Rebus` package, and then find someplace where you can write the following magic spells (in this case, we're pretending to be in a console application):
 
