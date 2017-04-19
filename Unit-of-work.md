@@ -15,51 +15,68 @@ These things can of course be implemented in an ad-hoc fashion whenever you need
 
 ## Hooking into Rebus in the right places
 
-Rebus receives each message inside an `ITransactionContext` which [[can always be accessed somehow|Transaction context#accessing-the-transaction-context]]. The transaction context has an `Items` dictionary that we can use to stash things for the duration of handling a message, and it has a way of enlisting actions to be executed at the right time.
+The easiest way to hook into the right places is to include the [Rebus.UnitOfWork](https://www.nuget.org/packages/Rebus.UnitOfWork/) package and use its extension methods to manage your unit of work.
+
+It is encouraged that whatever constitutes your unit of work is modeled in a class explicitly made for this purpose, and then you use that class to manage whichever resources are required for your particular usage scenario.
+
+After you `Install-Package Rebus.UnitOfWork -ProjectName <your-project>` you can
+
+    Configure.With(...)
+        .(...)
+        .Options(o => {
+            o.EnableUnitOfWork(Create, Commit, Rollback, Cleanup);
+        })
+        .Start();
+
+where `Create`, `Commit`, `Rollback`, and `Cleanup` are generic methods that are invoked as one would expect for each message handled. The `EnableUnitOfWork` method is overloaded, so it comes in a synchronous as well as an asynchronous flavor.
+
+The expected method signatures are such that it is expected that `Create` accepts an `IMessageContext` and returns a unit of work instance `TUnitOfWork`, whose type is then used to infer the signature of `Commit`, `Rollback`, and `Cleanup`, which all receive `IMessageContext` and `TUnifOfWork` – this way, your unit of work instance need not implement any interfaces or anything in order to be hooked up with Rebus.
 
 ## An example
 
-In this example, we're using Castle Windsor as the IoC container, and we want to make an Entity Framework database context called `MyDatabaseContext`.
+This example code is taken from [the Unit of work sample](https://github.com/rebus-org/RebusSamples/tree/master/UnitOfWork) from the [Rebus samples repository](https://github.com/rebus-org/RebusSamples) – in this case, the unit of work is configured like this:
 
-All serious IoC containers can resolve instances by using some kind of factory method, and we'll use that mechanism to set up injection of `MyDatabaseContext` by having the `GetDatabaseContext` method called like this:
+    Configure.With(new CastleWindsorContainerAdapter(container))
+        .Transport(t => t.UseMsmq("uow.test"))
+        .Options(o =>
+        {
+            o.EnableUnitOfWork(Create, commitAction: Commit, cleanupAction: Dispose);
+        })
+        .Start();
 
-```
-container.Register(
-    Component.For<MyDatabaseContext>()
-        .UsingFactoryMethod(k => GetDatabaseContext(), managedExternally: true)
-        .LifestyleTransient()
-);
-```
+where `Create` looks like this:
 
-Note that since Windsor has a default lifestyle of SINGLETON, we need to specify `LifestyleTransient` in order to have the method called each time it needs to be resolved. Moreover, since Windsor [is so helpful](http://kozmic.net/2010/08/19/must-windsor-track-my-components/), we take over tracking by setting `managedExternally: true`.
+    static UnitOfWork Create(IMessageContext context)
+    {
+        var unitOfWork = new UnitOfWork();
 
-And then, the actual logic to get the database context and hook it up with Rebus' transaction context goes like this:
-```
-MyDatabaseContext GetDatabaseContext()
-{
-    // this method must never be called outside of a Rebus message handler
-    var transactionContext = AmbientTransactionContext.Current;
-    if (transactionContext == null) {
-        throw new InvalidOperationException("Tried to get tx context outside of msg handler!");
+        // stash current unit of work in the transaction context's items
+        context.TransactionContext.Items["uow"] = unitOfWork;
+
+        return unitOfWork;
     }
 
-    return transactionContext
-        .GetOrAdd("current-my-database-context", () => {
-            var database = new MyDatabaseContext();
+and the `Commit` and `Dispose` methods are implemented as these simple expression-bodied members:
 
-            // when the context is first created, it must be enlisted in the commit..
-            transactionContext.OnCommitted(async () => {
-                await database.SaveChangesAsync();
-            });
+    static void Commit(IMessageContext context, UnitOfWork uow) => uow.Commit();
 
-            // ...and dispose callbacks on the tx context
-            transactionContext.OnDisposed(() => {
-                database.Dispose();
-            });
-        });
-}
-```
+    static void Dispose(IMessageContext context, UnitOfWork uow) => uow.Dispose();
 
-## A more detailed example
+As you can see, the `Create` method stashes the created unit of work instance under the `uow` key in the transaction context, because then it can be retrieved in a factory method configured in the IoC container and then used to resolve the necessary `SqlConnection` and `SqlTransaction` instances in our handlers.
 
-A more detailed example showing off Rebus with Castle Windsor and some raw ADO.NET can be found in [the Unit of work sample](https://github.com/rebus-org/RebusSamples/tree/master/UnitOfWork) from the [Rebus samples repository](https://github.com/rebus-org/RebusSamples).
+And example on how to do this can be seen in the `GetUnitOfWork` which is invoked as part of the container's handler activation:
+
+    static UnitOfWork GetUnitOfWork()
+    {
+        var transactionContext = AmbientTransactionContext.Current;
+
+        if (transactionContext == null)
+        {
+            throw new InvalidOperationException("Attempted to get transaction context outside of a message handler!");
+        }
+
+        // get unit of work that was stashed in the transaction context
+        return transactionContext.GetOrThrow<UnitOfWork>("uow");
+    }
+
+And that's really all there is to it 😃 take a look at [the Unit Of Work sample](https://github.com/rebus-org/RebusSamples/tree/master/UnitOfWork) for running code to play around with.
