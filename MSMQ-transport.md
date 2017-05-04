@@ -7,4 +7,4 @@ Since MSMQ has no readily available mechanism for transferring raw key/value pai
 ### Rebus headers with special meaning in MSMQ context
 
 * `rebus-express`: Will be used to disable MSMQ dead-lettering (i.e. that the message ends up in the dead-letter queue when it expired or is deleted) and disable "recovery" (i.e. the message is not written to disk and therefore is not durable)
-* `rebus-time-to-be-received`: The value will be interpreted as a time span ("hh:mm:ss") which is the "time-to-live" of the message. The message will be automatically removed from the queue when the TTL expires.
+* `rebus-time-to-be-received`: The value will be interpreted as a time span ("HH:mm:ss") which is the "time-to-live" of the message. The message will be automatically removed from the queue when the TTL expires.
