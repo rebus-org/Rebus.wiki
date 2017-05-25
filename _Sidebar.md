@@ -37,6 +37,7 @@ Areas
 * [[Timeout manager]]
 * [[Transactions]]
 * [[Delivery guarantees]]
+* [[Idempotence]]
 * [[Unit of work]]
 * [[Workers and parallelism]]
 * [[Wire level format of messages]]
