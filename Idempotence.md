@@ -1,4 +1,4 @@
-Idempotence (which you may read a formal definition of [on Wikipedia](https://en.wikipedia.org/wiki/Idempotence)), when we are talking about messaging, is when a message re-delivery can be handled without ending up in an unintended state.
+Idempotence (which you may read a formal definition of [on Wikipedia](https://en.wikipedia.org/wiki/Idempotence)), when we are talking about messaging, is when a message redelivery can be handled without ending up in an unintended state.
 
 Since we always run the risk of processing the same message twice, it is a good idea to think a little bit about idempotence from time to time.
 
@@ -8,7 +8,7 @@ So how do we deal with the risk of receiving the same message twice?
 
 ## Naturally idempotent message processing
 
-Generally, the best way to deal with message re-deliveries is to make the processing of each message naturally idempotent.
+Generally, the best way to deal with message redeliveries is to make the processing of each message naturally idempotent.
 
 Natural idempotence arises when the processing of a message consists of calling an idempotent method on a domain object, like 
 
@@ -28,8 +28,70 @@ or something like that, or if the processing of the message is of the upsert typ
 
 You can come a long way, simply by making much of your message handler code idempotent like this.
 
-## Explicitly handling re-deliveries
+## Explicitly handling redeliveries
+
+Another way of making message processing idempotent, is to simply track IDs of processed messages explicitly, and then make your code handle a redelivery.
+
+Assuming that you are keeping track of message IDs by using an `IMessageTracker` that uses the same transactional data store as the rest of your work, your code might look somewhat like this:
+
+    readonly IMessageContext _messageContext;
+    readonly IMessageTracker _messageTracker;
+
+    public SomeMessageHandler(IMessageContext messageContext, IMessageTracker messageTracker)
+    {
+        _messageContext = messageContext;
+        _messageTracker = messageTracker;
+    }
+
+    public async Task Handle(SomeMessage message) 
+    {
+        var messageId = _messageContext.Headers[Headers.MessageId];
+
+        if (await _messageTracker.HasProcessed(messageId))
+        {
+            // REMEMBER TO SEND/PUBLISH ANY OUTGOING MESSAGES AGAIN
+            // IN HERE!
+            return;
+        }
+
+        // do the work here
+        // ...
+
+        // remember that this message has been processed
+        await _messageTracker.MarkAsProcessed(messageId);
+    }
+
+It is of course crucial that the `IMessageTracker`'s underlying data store supports unique constraints on the message IDs passed to it, and it must use the same transaction as the rest of your work.
+
+## Idempotent sagas
+
+When you are using processing managers a.k.a. "sagas", you often want to make them idempotent. This can be done quite easily with Rebus, because it has the concept of "idempotent sagas".
+
+An idempotent sagas simply stores IDs of all handled messages, and it contains an outbox of all sent/published messages, meaning that the saga itself is capable of handling all the tricky bits associated with a redelivered message.
+
+You create an idempotent saga by first enabling the feature:
+
+    .Options(o =>
+    {
+        o.EnableIdempotentSagas();
+    })
+
+and then your saga handler must be derived from `IdempotentSaga<>` like this:
+
+    public class MySaga : IdempotentSaga<MySagaData>, ...
+    {
+        ...
+    }
+
+and your saga data must be derived from `IdempotentSagaData` like this:
+
+    public class MySagaData : IdempotentSagaData
+    {
+        //.. add your own stuff here
+    }
 
 ## Do not forget this!
 
-When a message can be re-delivered, and it follows from [[the order of operations when handling a message|Delivery-guarantees#at-least-once]] that we are unsure whether any outgoing messages were sent, you must always ensure that outgoing sent and published messages are sent and published every time, even though the processing of a message can be identified as a re-delivery.
+When a message can be redelivered, and it follows from [[the order of operations when handling a message|Delivery-guarantees#at-least-once]] that we are unsure whether any outgoing messages were sent, you must always ensure that outgoing sent and published messages are sent and published every time, even though the processing of a message can be identified as a redelivery.
+
+Idempotent sagas handle this aspect automatically, but in all other cases you need to be careful to ensure that this is done.
