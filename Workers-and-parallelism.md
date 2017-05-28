@@ -17,5 +17,6 @@ Which values to use for the settings depends on the type of work you want to per
 * Work is predominantly asynchronous - use a few worker threads and fairly high parallelism, e.g. `o.SetNumberOfWorkers(2); o.SetMaxParallelism(20);`
 * Work is **fast** and synchronous - use a few worker threads and a matching parallelism, e.g. `o.SetNumberOfWorkers(5); o.SetMaxParallelism(5);` (although setting the parallelism higher will not affect anything in this case)
 * Work is **slow** and synchronous - use more worker threads and a matching parallelism, e.g. `o.SetNumberOfWorkers(15); o.SetMaxParallelism(15);` (again: setting the parallelism higher will not affect anything in this case)
+* Work must be performed in a synchronous manner, effectively serializing access to some particular resource (or to make an endpoint easier to debug during development) – use one single worker thread and a matching parallelism: `o.SetNumberOfWorkers(1); o.SetMaxParallelism(1);`
 
 Since the parallelism setting puts an absolute upper cap on how many messages can be handled in parallel, it does not make sense to set the parallelism lower than the number of threads. It does not create any problems on the other hand though, it is just a waste of resources.
