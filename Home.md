@@ -12,10 +12,12 @@ in order to install Rebus into your project, possibly followed by adding [one or
 # Getting started
 
 ### Requirements
-Rebus depends on .NET 4.5 only. Everything that is feasible to implement with the BCL only is included in Rebus' core DLL: `Rebus.dll` - that means MSMQ, SQL Server persistence, and more is in the DLL. Integration with other stuff can be achieved with various integration DLLs. Rebus will probably only work in Windows environments.
+Rebus depends on Newtonsoft JSON.NET only, and it supports .NET 4.5 or .NET Standard 1.3 as platform targets. This means that there is a pretty good change that Rebus is supported on your platform, regardless of whether you are using the full .NET framework or are using .NET Core.
+
+Integration with other stuff can be achieved with various integration DLLs, which of course might impact supported platforms (e.g. `Rebus.Msmq` does not support .NET Core because there is no MSMQ driver for .NET Core). 
 
 ### Get the library
-Rebus binaries are currently available only as NuGet packages on [NuGet.org](http://nuget.org/packages?q=rebus) and can be found by searching for NuGet packages with the text "rebus". If you're a PSH kind of guy, you could e.g. `install-package rebus -projectName NameOfYourProject`.
+Rebus binaries are available as NuGet packages on [NuGet.org](http://nuget.org/packages?q=rebus) and can be found by searching for NuGet packages with the text "rebus". If you're a PSH kind of guy, you could e.g. `install-package rebus -projectName NameOfYourProject`.
 
 ### Walkthrough
 You might want to take a look at this very simple sample:
