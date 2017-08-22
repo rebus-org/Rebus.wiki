@@ -2,7 +2,7 @@ Logging in Rebus can be key to understand what is going on and to diagnose probl
 
 You will most likely already have a way you prefer to log your things, probably using [Serilog](https://github.com/serilog/serilog), [NLog](https://github.com/NLog/NLog), or another .NET logging library. Only thing left then is to configure Rebus to pipe its internal logs the same way, so that you can have Rebus' work and your work interleaved in the output, allowing you to understand everything that is happening in your applications.
 
-##Configuring it
+## Configuring it
 
 As mentioned in the description of the [[Configuration API]], logging must be configured as the first thing. This is to ensure that logging is properly set up for the other configurers in case they feel like logging.
 
