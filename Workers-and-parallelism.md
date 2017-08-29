@@ -1,6 +1,6 @@
 Since everything in Rebus is `async`, one single worker can perform a ridiculous amount of work in parallel if that work can be `await`ed.
 
-Therefore – to avoid doing too much work – the "max parallelism" is present, which puts a global max cap on how many messages to process in parallel.
+Therefore – to avoid doing too much work – the "max parallelism" concept is present, which puts a global max cap on how many messages to process in parallel.
 
 You can configure those options by going
 
