@@ -5,6 +5,7 @@ Basic stuff
 * [[Getting started]]
 * [[Different bus modes]]
 * [[How does rebus compare to other .net service buses?]]
+* [[3rd party extensions]]
 
 Configuration
 
