@@ -2,7 +2,7 @@
 
 ### Wire-level format of messages
 
-Since MSMQ has no readily available mechanism for transferring raw key/value pairs, the `Extension` property (described [here](http://msdn.microsoft.com/en-us/library/windows/desktop/ms703177(v=vs.85).aspx]) is used to transfer the bytes of a UTF7-encoded JSON serialized dictionary containing the Rebus headers.
+Since MSMQ has no readily available mechanism for transferring raw key/value pairs, the `Extension` property (described [here](https://msdn.microsoft.com/en-us/library/ms703177(v=vs.85).aspx) is used to transfer the bytes of a UTF7-encoded JSON serialized dictionary containing the Rebus headers.
 
 ### Rebus headers with special meaning in MSMQ context
 
