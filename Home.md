@@ -1,4 +1,4 @@
-![Bedford OB](https://raw.githubusercontent.com/rebus-org/Rebus/master/artwork/little_rebusbus2_copy-200x200.png)
+![Rebus](https://raw.githubusercontent.com/rebus-org/Rebus/master/artwork/little_rebusbus2_copy-200x200.png)
 
 # Welcome dear friend!
 
@@ -25,6 +25,10 @@ You might want to take a look at this very simple sample:
 * [[Getting started]]
 
 Also, you might want to check out the "Scenarios" section further down for some information on how different problems can be solved very elegantly with Rebus.
+
+### Samples
+
+If you're interested in seeing running code that show off various pieces of functionality in Rebus, you should take a look at [the RebusSamples repository](https://github.com/rebus-org/RebusSamples) – it has code samples e.g. for [request/reply](https://github.com/rebus-org/RebusSamples/tree/master/RequestReply), [pub/sub](https://github.com/rebus-org/RebusSamples/tree/master/PubSub), [sagas](https://github.com/rebus-org/RebusSamples/tree/master/Sagas), etc.
 
 # Configuration
 There's basically two ways of configuring Rebus: The [[configuration API]] and [[manual configuration]]. The configuration API is the preferred way of configuring it, but it can be an educative experience to try and configure it manually as well - just to get a chance to ponder a bit over each of Rebus' dependencies.
