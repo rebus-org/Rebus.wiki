@@ -48,7 +48,6 @@ Here's a couple of things that you might want to read:
 * [[Return addresses]]
 * [[Correlation IDs]]
 * [[Message context]]
-* [[User context]]
 * [[Wire level format of messages]]
 * [[Message compression and encryption]]
 * [[Transactions]]
