@@ -9,6 +9,24 @@ If you came here to find out how to bring Rebus into your project, you can simpl
     Install-Package Rebus -ProjectName <your-project>
 
 in order to install Rebus into your project, possibly followed by adding [one or more of the good many integration packages available from Nuget.org](https://www.nuget.org/packages?q=rebus).
+
+After that, you
+```csharp
+Configure.With(<1>)
+    .Transport(t => t.Use<2>)
+    .<3>
+    .Start();
+```
+where 
+
+1. would be either Rebus' [`BuiltinHandlerActivator`](https://github.com/rebus-org/Rebus/blob/master/Rebus/Activation/BuiltinHandlerActivator.cs) or a "container adapter" (i.e. a bridge to your favorite IoC container)
+2. would depend on which transport you intended to use – e.g. if you `Install-Package Rebus.Msmq`, an extension method would be available so you could do this: `.Transport(t => t.UseMsmq("my-queue"))`
+3. would be zero or more additional configuration extensions
+
+and then the bus would be started.
+
+Please check out [the samples repository](https://github.com/rebus-org/RebusSamples) for several examples on what can be configured.
+
 # Getting started
 
 ### Requirements
