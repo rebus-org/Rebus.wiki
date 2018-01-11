@@ -110,6 +110,6 @@ You can get an overview of the contents of the two pipelines by having Rebus [[l
 
 This concludes the username-flow extensibility example. 
 
-In case you would to use another header key, it should be easy to extend the code to use a custom header key provided to it from the extension method.
+In case you would like to use another header key, it should be easy to extend the code to use a custom header key provided to it from the extension method.
 
 Another possible extension could be the ability to serialize claims, thus picking up the current claims identity and flowing that one instead of the old-school `GenericPrincipal`/`GenericIdentity`.
