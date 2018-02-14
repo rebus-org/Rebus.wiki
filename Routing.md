@@ -19,7 +19,7 @@ Therefore, Rebus has an extra level of indirection that helps you route messages
 
 ## How do you use the bus to route things?
 
-The most basic routing mechanism in Rebus is based on "topics", where a topic is just a string, like so: `"great topic"`. This is pretty low level, and as such it is not that useful.
+The most basic routing mechanism in Rebus is based on "topics", where a topic is just a string, like so: `"great topic"`. This is pretty low level and can be pretty useful in itself, but it is a little bit rough around the edges.
 
 On top of this mechanism, Rebus enables you to route your messages _based on their type_, which has proven to be such a useful model that it's the default routing mechanism, and is the one most prominently exposed in the API.
 
