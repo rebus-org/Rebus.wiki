@@ -15,7 +15,7 @@ to send a message to `another.queue`. In some cases, this can be fine, but as th
 
 (although `bus.SendLocal` might still make a lot of sense if the sent message is "private" to the endpoint and thus is only used internally)
 
-Therefore, Rebus has an extra level of indirection that helps you route messages by adding some configuration.
+Therefore, Rebus has an extra level of indirection that helps you route messages by adding some configuration in the form of "endpoint mappings".
 
 ## How do you use the bus to route things?
 
@@ -41,6 +41,39 @@ in order to declare that _the owner of `SomeMessage` is the endpoint receiving m
         .MapAssemblyOf<SomeMessage>("owner.of.SomeMessage")
 
 in order to declare that _all message types from the assembly containing `SomeMessage` are owned by `owner.of.SomeMessage`_.
+
+### So how does Rebus make use of the endpoint mapping in different scenarios?
+
+When you
+
+    await bus.Send(commandMessage);
+
+Rebus will
+
+* generate a topic string out of `commandMessage`'s type, e.g. something like `Messages.CommandMessage, Messages`
+* look through its endpoint mappings to find the queue name of the owner of `Messages.CommandMessage, Messages`, e.g. something like `command-processor`
+* send the message to the `command-processor` queue
+
+When you
+
+    await bus.Subscribe<EventMessage>();
+
+Rebus will 
+
+* generate a topic string out of the `EventMessage` type, e.g. something like `Messages.EventMessage, Messages`
+* look through its endpoint mappings to find the queue name of the owner of `Messages.EventMessage, Messages`, e.g. something like `event-publisher`
+* send a `SubscribeRequest` to the `event-publisher` queue
+* (the Rebus endpoint behind `event-publisher` will intercept the message and store the sender's input queue name as a subscriber of the topic `Messages.EventMessage, Messages` in its subscription storage)
+
+When you
+
+    await bus.Publish(eventMessage);
+
+Rebus will
+
+* generate a topic string out of `eventMessage`'s type, e.g. something like `Messages.EventMessage, Messages`
+* look into its subscription storage and find the queue names of those, who subscribed to the topic `Messages.EventMessage, Messages`
+* send `eventMessage` to each queue found in the subscription storage
 
 ### What is this thing about "owning" a message type?
 
