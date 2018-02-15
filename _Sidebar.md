@@ -45,6 +45,7 @@ Areas
 * [[Handler pipeline]]
 * [[Polymorphic message dispatch]]
 * [[Persistence ignorance]]
+* [[Saga parallelism]]
 
 Transports (not a full list)
 
