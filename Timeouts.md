@@ -1,6 +1,6 @@
 Similarly to how [[Pub-sub-messaging]] requires more or less configuration depending on the choice of transport, the same thing holds for timeouts.
 
-"Timeouts", or "deferred messages" as we also call it, is when you `await bus.Defer(TimeSpan.FromMinutes(2), new WakeMeUp())` in order to have the `WakeMeUp` messaged delivered to yourself in 2 minutes.
+"Timeouts", or "deferred messages" as we also call it, is when you `await bus.Defer(TimeSpan.FromMinutes(2), new WakeMeUp())` in order to have the `WakeMeUp` message delivered to yourself in 2 minutes.
 
 Generally, the transports can be divided into two camps:
 
