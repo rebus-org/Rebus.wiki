@@ -9,7 +9,7 @@ If a system is persistence ignorant, it means that e.g. an object like this:
 
 can be saved and retrieved again, and the system need not care if it's NHibernate, Entity Framework, [HybridDB](https://github.com/asgerhallas/HybridDb), or whatever that saves and loads the object.
 
-Rebus aims to be persistence ignorant in every way, thus providing storage abstrations for
+Rebus aims to be persistence ignorant in every way, thus providing storage abstractions for
 
 * transport
 * sagas
