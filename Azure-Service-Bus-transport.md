@@ -19,7 +19,7 @@ If you need longer time to finish your work, you can enable Rebus' automatic pee
 
 which will cause Rebus to create an async timer along with every received message, allowing the peek lock to be periodically renewed while you work on the message.
 
-**Caution**: Long-running message handlers should generally be avoided because it will be hard to determine from the outside whether something is wrong or if everything is chugging along nicely. Therefore, if you can, prefer to break down your work into several smaller bits which can be completed/fail+retries individually.
+**Caution**: Long-running message handlers should generally be avoided because it will be hard to determine from the outside whether something is wrong or if everything is chugging along nicely. Therefore, if you can, prefer to break down your work into several smaller bits which can complete/fail/be retried individually.
 
 ----
 
