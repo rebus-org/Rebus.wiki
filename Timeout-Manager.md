@@ -11,13 +11,17 @@ When Rebus receives an incoming message with these headers, and it determines th
 
 If it determines that the message can be consumed already, it will immediately forward the message to the intended recipient.
 
+# Default timeout manager
+
+By default, Rebus will throw an exception if you try to `Defer`/`DeferLocal` a message without having configured a timeout manager. This is because it _could_ be an error if you did it, and if it e.g. would just use the in-mem timeout manager as the default, then the message could get lost in the event of a restart.
+
 # Internal timeout manager
 
-By default, Rebus uses an in-mem internal timeout manager. You can configure a persistent timeout manager by going
+You can configure a timeout manager by going
 
     Configure.With(...)
         .(...)
-        .Timeouts(t => t.(...))
+        .Timeouts(t => t.StoreIn(...))
         .(...)
 
 for example
@@ -30,6 +34,13 @@ for example
         .(...)
 
 in order to store the timeouts in a table called `RebusTimeouts` in a local SQL Server.
+
+If your deferred messages are not that important and you can tolerate losing them when your endpoint restarts, you can enable the in-mem timeout manager like this:
+
+    Configure.With(...)
+        .(...)
+        .Timeouts(t => t.StoreInMemory())
+        .(...)
 
 # External timeout manager
 
