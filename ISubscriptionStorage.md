@@ -10,7 +10,7 @@ When the publisher then publishes a `SomethingInterestingHappened`, the subscrip
 
 ## Current implementations
 
-Out of the box, Rebus can store subscriptions in SQL Server, and in a JSON file (which is not recommended for most scenarios). And then there's packages that allow you to store subscriptions in RavenDB, MongoDB, and Postgres.
+Out of the box, Rebus can store subscriptions in memory (thus not persistent in any way), and in a JSON file (which is not recommended for most scenarios). And then there's packages that allow you to store subscriptions in SQL Server, RavenDB, MongoDB, Postgres, etc.
 
 ## Central subscription storages
 
@@ -19,6 +19,22 @@ The aforementioned subscription request can be bypassed when a subscription stor
 This way, subscribers just register themselves directly in the shared subscription storage, where publishers will find them when they publish events.
 
 A centralized subscription storage can be configured for database-based subscription storages with the `isCentralized: true` parameter on the configuration API.
+
+The in-mem subscription storage, which is usually configured by going `.Subscriptions(s => s.StoreInMemory())` in the Rebus configuration, can ALSO be configured to be centralized:
+
+```csharp
+var subscriberStore = new InMemorySubscriberStore();
+
+Configure.With(...)
+    .(...)
+    .Subscriptions(s => s.StoreInMemory(subscriberStore))
+    .Start();
+
+// configure more publishers/subscribers with the same
+// subscriberStore...
+```
+
+Since subscriptions are residing in memory, it only makes sense to configure a centralized in-mem subscription storage when all endpoints sharing it are running in the same process/appdomain, e.g. when unit testing.
 
 ## Certain transports and pub/sub messaging
 
