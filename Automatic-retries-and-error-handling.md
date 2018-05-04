@@ -72,11 +72,13 @@ which causes a failed message to be dispatched as a `IFailed<TMessage>` () when 
 
         public async Task Handle(IFailed<DoStuff> failedMessage)
         {
-            await _bus.Defer(TimeSpan.FromSeconds(30), failedMessage.Message);
+            await _bus.Advanced.TransportMessage.Defer(TimeSpan.FromSeconds(30));
         }
     }
 
 to retry delivery after 30 seconds when the normal delivery attempts have failed. You can then use the optional headers dictionary argument when calling the `Defer` method to pass along some information on how many second-level delivery attempts Rebus has made, allowing you to forward the message to the error queue if you at some point decide that something is so wrong that no further attempts should be made.
+
+_Please note that the transport message API (available via `bus.Advanced.TransportMessage` is used to defer the transport message in its entirety, preserving all of its original headers (including its message ID)_.
 
 ## A word of warning
 
