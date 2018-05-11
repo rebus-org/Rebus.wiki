@@ -18,11 +18,30 @@ Nothing to worry about here - just `await bus.Send(theMessage)` and all is good.
 
 Since publishing a message with Rebus consists of sending the message directly to possibly many subscribers, these two operations are equivalent (unless you're using one of the multicast-capable transports, like e.g. RabbitMQ or Azure Service Bus - then an `await bus.Publish(anEvent)` translates into one single publish).
 
-So, if it's important to you that either ALL or NONE of the recipients/subscribers get the message, you must perform the operation in a transaction. You can do that by letting Rebus enlist in an ordinary ambient transaction like so (via the [`Rebus.TransactionScope`](https://www.nuget.org/packages/Rebus.TransactionScope/) package):
+So, if it's important to you that either ALL or NONE of the recipients/subscribers get the message, you must perform the operation in a transaction. 
+
+Rebus has a built-in transaction scope mechanism called `RebusTransactionScope`, which is used like this:
+
+```csharp
+using(var scope = new RebusTransactionScope())
+{
+    await bus.Send(firstMessage);
+    await bus.Send(secondMessage);
+
+    // commit it like this
+    await scope.CompleteAsync();
+}
+```
+
+which is the preferred way of doing this, because it has an `async` way of being completed (which is where messages actually get sent, when using transports that do not actually support transactions).
+
+### What if I want .NET's transaction scope?
+
+You can also let Rebus enlist in an ordinary ambient .NET transaction like so (via the [`Rebus.TransactionScopes`](https://www.nuget.org/packages/Rebus.TransactionScopes/) package):
 
     using(var tx = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled))
     {
-        tx.EnlistRebus();
+        tx.EnlistRebus(); //< remember to hook Rebus' scope up with .NET's scope
 
         // perform several calls to the queueing system in here
         await bus.Send(something);
@@ -32,7 +51,6 @@ So, if it's important to you that either ALL or NONE of the recipients/subscribe
         tx.Complete();
     }
 
-This will work, because Rebus' transports are nice enough to enlist a lightweight queue transaction in the ambient transaction, thus allowing all queue interactions to be performed within that transaction, and thus committed/rolled back atomically.
 
 It should be noted that _not all transports support transactions_, so – depending on your choice of transport – the shown operation might turn into several calls to the transport in the end.
 
