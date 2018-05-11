@@ -50,27 +50,33 @@ Don't pay attentions to all the fluffy descriptions of what constitutes an "ente
 
 Ignoring configuration code, your Rebus code (in a publisher endpoint) might look like this:
 
-    await bus.Publish(new ImportantThingHappened
-    {
-        Id = 139,
-        Importance = Importance.High
-    });
+```csharp
+await bus.Publish(new ImportantThingHappened
+{
+    Id = 139,
+    Importance = Importance.High
+});
+```
 
 if you want to make information about important things happening available to the world, and like this (in a subscriber endpoint):
 
-    public class ImportantThingHappenedHandler : IHandleMessages<ImportantThingHappened>
+```csharp
+public class ImportantThingHappenedHandler : IHandleMessages<ImportantThingHappened>
+{
+    public async Task Handle(ImportantThingHappened message)
     {
-        public async Task Handle(ImportantThingHappened message)
-        {
-            var id = message.Id;
-            var importance = message.Importance;
+        var id = message.Id;
+        var importance = message.Importance;
 
-            // do stuff in here
-        }
+        // do stuff in here
     }
+}
+````
 
 in order to be able to handle `ImportantThingHappened` events, and than at startup in order to begin subscribing to this particular message type:
 
-    await bus.Subscribe<ImportantThingHappened>();
+```csharp
+await bus.Subscribe<ImportantThingHappened>();
+```
 
 This is of course a silly example, so please check out the [Scenarios](https://github.com/rebus-org/Rebus/wiki#scenarios) section of the wiki front page for some real-world usage scenarios.
