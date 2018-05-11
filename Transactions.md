@@ -39,18 +39,19 @@ which is the preferred way of doing this, because it has an `async` way of being
 
 You can also let Rebus enlist in an ordinary ambient .NET transaction like so (via the [`Rebus.TransactionScopes`](https://www.nuget.org/packages/Rebus.TransactionScopes/) package):
 
-    using(var tx = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled))
-    {
-        tx.EnlistRebus(); //< remember to hook Rebus' scope up with .NET's scope
+```csharp
+using(var tx = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled))
+{
+    tx.EnlistRebus(); //< remember to hook Rebus' scope up with .NET's scope
 
-        // perform several calls to the queueing system in here
-        await bus.Send(something);
-        await bus.Send(somethingElse);
-        await bus.Publish(whatever);
+    // perform several calls to the queueing system in here
+    await bus.Send(something);
+    await bus.Send(somethingElse);
+    await bus.Publish(whatever);
 
-        tx.Complete();
-    }
-
+    tx.Complete();
+}
+```
 
 It should be noted that _not all transports support transactions_, so – depending on your choice of transport – the shown operation might turn into several calls to the transport in the end.
 
