@@ -15,7 +15,7 @@ When the transport does not support delaying messages natively, it is necessary 
 
 When the transport supports delayed delivery, the message is usually deferred simply by setting a timestamp on the message when sending it, causing it to stay invisible in its destination queue until that time comes.
 
-This works out-of-the-box with the Azure Service Bus tranport, the Azure Storage Queues transport, and the Amazon SQS transport. Curiously, it also works with the SQL Server transport, is all messages are provided with a `visible` `DateTime2` value, which is used by the transport when querying for messages to receive.
+This works out-of-the-box with the Azure Service Bus tranport, the Azure Storage Queues transport, and the Amazon SQS transport. Curiously, it also works with the SQL Server transport, as all messages are provided with a `visible` `DateTime2` value, which is used by the transport when querying for messages to receive.
 
 
 ## Transports WITHOUT native support for deferred messages
