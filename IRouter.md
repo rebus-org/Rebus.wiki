@@ -8,7 +8,18 @@ Note that this need can disappear for publish/subscribe if the transport nativel
 
 When you send a message with `await bus.Send(message)`, it is assumed that the message is some kind of command or request, and that the bus should figure out who the proper recipient is.
 
-In this case, `IRouter` will be called with the message type, asking it where to send messages of the specified type.
+In this case, `IRouter` will be called with the message, asking it where to send that message. If Rebus is configured with the type-based router like this:
+
+```csharp
+Configure.With(...)
+    .(...)
+    .Routing(r => {
+        r.TypeBased()
+            .Map<SomeMessage>("some-queue");
+    })
+    .Start();
+```
+then the router will simply use the message's type to look up a destination, where e.g. the message type `SomeMessage` would yield the queue `some-queue` given the configuration shown above.
 
 ## Subscribing to messages
 
