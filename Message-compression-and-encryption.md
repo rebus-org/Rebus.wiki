@@ -54,3 +54,9 @@ You can, of course, combine both encryption and compression, by going
         .(...)
 
 Since encryption scrambles messages badly, Rebus will of course compress messages before they're encrypted when sending, and in reverse upon receiving them, no matter how you configure it.
+
+## JSON Encryption
+
+The awesome [Simon Cropp](https://github.com/SimonCropp) has provided a Rebus-compatible version of his excellent [JSON encryption library](https://github.com/SimonCropp/Newtonsoft.Json.Encryption#rebus), which allows for selectively encrypting nodes of JSON-serialized message objects, e.g. by attaching an `[Encrypt]` attribute to a property.
+
+The library speaks for itself, so please visit [the code repository](https://github.com/SimonCropp/Newtonsoft.Json.Encryption), or go download [the NuGet package](https://www.nuget.org/packages/Rebus.Newtonsoft.Encryption/).
