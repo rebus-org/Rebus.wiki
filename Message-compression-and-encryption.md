@@ -1,6 +1,6 @@
 ## Serialization
 
-By default, Rebus uses the built-in JSON serializer which internally uses the excellent [Newtonsoft JSON.NET](http://json.codeplex.com/). The Newtonsoft DLL is Ilmerged into Rebus, so as to not bother you by that dependency.
+By default, Rebus uses the built-in JSON serializer which internally uses the excellent [Newtonsoft JSON.NET](http://json.codeplex.com/).
 
 ## Message encryption
 
