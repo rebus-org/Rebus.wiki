@@ -43,35 +43,38 @@ The `IPipeline` service mentioned above is extra-special because it provides seq
 
 An example can be seen below where a custom outgoing step is inserted, which will copy a specific field from a message into a message hader if it exists. First, an extension method to decorate `IPipeline` with a `PipelineStepInjector`, which is a decorator that can inject new pipeline steps:
 
-    public static void AutomaticallySetAccountIdHeader(this OptionsConfigurer configurer)
+```csharp
+public static void AutomaticallySetAccountIdHeader(this OptionsConfigurer configurer)
+{
+    configurer.Decorate<IPipeline>(c =>
     {
-        configurer.Decorate<IPipeline>(c =>
-        {
-            var pipeline = c.Get<IPipeline>();
-            var step = new AutoAccountIdOutgoingStep();
-
-            return new PipelineStepInjector(pipeline)
-                .OnSend(step, PipelineRelativePosition.Before, typeof(SerializeOutgoingMessageStep));
-        });
-    }
+        var pipeline = c.Get<IPipeline>();
+        var step = new AutoAccountIdOutgoingStep();
+        return new PipelineStepInjector(pipeline)
+            .OnSend(step, PipelineRelativePosition.Before, typeof(SerializeOutgoingMessageStep));
+    });
+}
+```
 
 and then the implementation of the actual step:
 
-    [StepDocumentation("Automatically copies account ID from messages into a header if possible")]
-    public class AutoAccountIdOutgoingStep : IOutgoingStep
+```csharp
+[StepDocumentation("Automatically copies account ID from messages into a header if possible")]
+public class AutoAccountIdOutgoingStep : IOutgoingStep
+{
+    public async Task Process(OutgoingStepContext context, Func<Task> next)
     {
-        public async Task Process(OutgoingStepContext context, Func<Task> next)
+        var message = context.Load<Message>();
+        var bodyWithAccountId = message.Body as IHaveAccountId;
+
+        if (bodyWithAccountId != null)
         {
-            var message = context.Load<Message>();
-            var bodyWithAccountId = message.Body as IHaveAccountId;
-
-            if (bodyWithAccountId != null)
-            {
-                message.Headers["x-account-id"] = bodyWithAccountId.AccountId;
-            }
-
-            await next();
+            message.Headers["x-account-id"] = bodyWithAccountId.AccountId;
         }
+
+        await next();
     }
+}
+```
 
 Remember that you can [see what is in the pipelines](https://github.com/rebus-org/Rebus/wiki/Log-message-pipelines) by calling `.Options(o => o.LogPipeline(verbose: true))`. All of Rebus' pipeline steps are nice enough to use the `[StepDocumentation]` attribute to provide an explanation about their purpose, so you can get an overview of what is happening to your messages.
