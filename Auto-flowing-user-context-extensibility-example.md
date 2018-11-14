@@ -6,20 +6,24 @@ This page describes how that can be achieved, at the same time serving as an exa
 
 Extend `OptionsConfigurer` by attaching a configuration extension method to it:
 
-    public static class UsernameFlowConfigurationExtensions
+```csharp
+public static class UsernameFlowConfigurationExtensions
+{
+    public static void EnableUsernameFlow(this OptionsConfigurer configurer)
     {
-        public static void EnableUsernameFlow(this OptionsConfigurer configurer)
-        {
-            // we'll put some code in here in a second
-        }
+        // we'll put some code in here in a second
     }
+}
+```
 
 which in the end will provide you with a nice, fluent configuration experience like this:
 
-    Configure.With(activator)
-        .Transport(t => t.UseMsmq("username-flow-test"))
-        .Options(o => o.EnableUsernameFlow())
-        .Start();
+```csharp
+Configure.With(activator)
+    .Transport(t => t.UseMsmq("username-flow-test"))
+    .Options(o => o.EnableUsernameFlow())
+    .Start();
+```
 
 The extension method can of course easily be augmented to accept arguments or even to return a fluent builder of some sorts.
 
@@ -27,22 +31,24 @@ The extension method can of course easily be augmented to accept arguments or ev
 
 All outgoing messages must be provided with a username if `Thread.CurrentPrincipal` is set. With Rebus, a task like that is usually solved by inserting a pipeline step into the [[Outgoing messages pipeline]]. Outgoing pipeline steps must implement `IOutgoingStep`, and in this case it could look like this:
 
-    class SetUsernameOutgoingStep : IOutgoingStep
+```csharp
+class SetUsernameOutgoingStep : IOutgoingStep
+{
+    public async Task Process(OutgoingStepContext context, Func<Task> next)
     {
-        public async Task Process(OutgoingStepContext context, Func<Task> next)
+        var currrentUsername = Thread.CurrentPrincipal?.Identity?.Name;
+
+        if (currrentUsername != null)
         {
-            var currrentUsername = Thread.CurrentPrincipal?.Identity?.Name;
-
-            if (currrentUsername != null)
-            {
-                var message = context.Load<Message>();
-                var headers = message.Headers;
-                headers["username"] = currrentUsername;
-            }
-
-            await next();
+            var message = context.Load<Message>();
+            var headers = message.Headers;
+            headers["username"] = currrentUsername;
         }
+
+        await next();
     }
+}
+```
 
 As you can see, we used C# 6's null-propagation capabilities to elegantly extract the username of the current thread's identity if it has been set.
 
@@ -52,31 +58,33 @@ If we found something different from `null`, we add it as the `username` header 
 
 In order to properly identify the user when handling a received message, we will now set the current principal from the `username` of the handled message (if it exists). We do this in a similar manner with an incoming pipeline step by implementing `IIncomingStep` like so:
 
-    class SetCurrentPrincipalIncomingStep : IIncomingStep
+```csharp
+class SetCurrentPrincipalIncomingStep : IIncomingStep
+{
+    public async Task Process(IncomingStepContext context, Func<Task> next)
     {
-        public async Task Process(IncomingStepContext context, Func<Task> next)
+        var message = context.Load<Message>();
+        var headers = message.Headers;
+
+        var originalPrincipal = Thread.CurrentPrincipal;
+
+        try
         {
-            var message = context.Load<Message>();
-            var headers = message.Headers;
-
-            var originalPrincipal = Thread.CurrentPrincipal;
-
-            try
+            string username;
+            if (headers.TryGetValue("username", out username))
             {
-                string username;
-                if (headers.TryGetValue("username", out username))
-                {
-                    Thread.CurrentPrincipal = new GenericPrincipal(new GenericIdentity(username), new string[0]);
-                }
+                Thread.CurrentPrincipal = new GenericPrincipal(new GenericIdentity(username), new string[0]);
+            }
 
-                await next();
-            }
-            finally
-            {
-                Thread.CurrentPrincipal = originalPrincipal;
-            }
+            await next();
+        }
+        finally
+        {
+            Thread.CurrentPrincipal = originalPrincipal;
         }
     }
+}
+```
 
 As you can see, we do a little extra work to restore the current thread's principal after having invoked the rest of the pipeline.
 
@@ -88,23 +96,25 @@ Since this operation is such a common Rebus extensibility scenario, a special pi
 
 You can get an overview of the contents of the two pipelines by having Rebus [[log their contents|Log message pipelines]] at startup. In this case we will position our two steps right after deserialization and right before serialization, respectively. We can now fill in the `EnableUsernameFlow` method with an implementation that looks like this:
 
-    public static class UsernameFlowConfigurationExtensions
+```csharp
+public static class UsernameFlowConfigurationExtensions
+{
+    public static void EnableUsernameFlow(this OptionsConfigurer configurer)
     {
-        public static void EnableUsernameFlow(this OptionsConfigurer configurer)
+        configurer.Decorate<IPipeline>(c =>
         {
-            configurer.Decorate<IPipeline>(c =>
-            {
-                var outgoingStep = new SetUsernameOutgoingStep();
-                var incomingStep = new SetCurrentPrincipalIncomingStep();
+            var outgoingStep = new SetUsernameOutgoingStep();
+            var incomingStep = new SetCurrentPrincipalIncomingStep();
 
-                var pipeline = c.Get<IPipeline>();
+            var pipeline = c.Get<IPipeline>();
 
-                return new PipelineStepInjector(pipeline)
-                    .OnReceive(incomingStep, PipelineRelativePosition.After, typeof (DeserializeIncomingMessageStep))
-                    .OnSend(outgoingStep, PipelineRelativePosition.Before, typeof (SerializeOutgoingMessageStep));
-            });
-        }
+            return new PipelineStepInjector(pipeline)
+                .OnReceive(incomingStep, PipelineRelativePosition.After, typeof (DeserializeIncomingMessageStep))
+                .OnSend(outgoingStep, PipelineRelativePosition.Before, typeof (SerializeOutgoingMessageStep));
+        });
     }
+}
+```
 
 ## Conclusion
 
