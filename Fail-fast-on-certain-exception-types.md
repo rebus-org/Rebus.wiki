@@ -42,7 +42,7 @@ To help reduce the amount of noise in the logs, Rebus has the concept of "fail f
 
 By default, Rebus will check exceptions for the presence of `IFailFastException` on the thrown exception, so the easiest (but most intrusive) way to make Rebus fail fast on your exceptions, is to add that interface to your exception.
 
-The more flexible and less intrusive way is to decorate Rebus' [[`IFailFastChecker`]], and thus add some additional behavior.
+The more flexible and less intrusive way is to decorate Rebus' [`IFailFastChecker`][IFailFastChecker], and thus add some additional behavior.
 
 The two approaches are demonstrated here.
 
