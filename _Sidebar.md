@@ -59,6 +59,7 @@ Customization
 * [[Auto flowing user context extensibility example]]
 * [[Back off strategy]]
 * [[Message compression and encryption]]
+* [[Fail fast on certain exception types]]
 
 
 Pipelines
