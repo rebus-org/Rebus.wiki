@@ -8,9 +8,11 @@ This way, the message is persisted to be retried at a later time.
 
 Also, Rebus _can_ receive the message and handle it inside of a `TransactionScope` (an "ambient transaction"), provided that you
 
-    Configure.With(...)
-        .Options(b => b.HandleMessagesInsideTransactionScope())
-        .(...)
+```csharp
+Configure.With(...)
+    .Options(b => b.HandleMessagesInsideTransactionScope())
+    .(...)
+```
 
 some time during the configuration spell. This requires the [Rebus TransactionScope](https://www.nuget.org/packages/Rebus.TransactionScope/) package (and at least .NET 4.5.1, because that's required in order for the ambient transaction to flow properly to continuations when you `await` something.
 
@@ -26,11 +28,13 @@ With Rebus, it is assumed that you want to retry delivery when it fails - and by
 
 You can configure the number of retries though - just do something like this:
 
-    using Rebus.Retry.Simple;
-    
-    Configure.With(...)
-        .Options(b => b.SimpleRetryStrategy(maxDeliveryAttempts: 10))
-        .(...)
+```csharp
+using Rebus.Retry.Simple;
+
+Configure.With(...)
+    .Options(b => b.SimpleRetryStrategy(maxDeliveryAttempts: 10))
+    .(...)
+```
 
 to increase the number of delivery attempts to 10.
 
@@ -38,43 +42,48 @@ to increase the number of delivery attempts to 10.
 
 By default, a queue named "error" will be used and will be automatically created. If you want to change this setting, you can specify an alternative error queue like this:
 
-    using Rebus.Retry.Simple;
-    
-    Configure.With(...)
-        .Options(b => b.SimpleRetryStrategy(errorQueueAddress: "somewhere_else"))
-        .(...)
+```csharp
+using Rebus.Retry.Simple;
+
+Configure.With(...)
+    .Options(b => b.SimpleRetryStrategy(errorQueueAddress: "somewhere_else"))
+    .(...)
+```
 
 ## Second-level retries
 
 If you want to handle errors with your own logic when a message delivery has failed too many times, you can enable _second-level retries_ like this:
 
-    using Rebus.Retry.Simple;
-    
-    Configure.With(...)
-        .Options(b => b.SimpleRetryStrategy(secondLevelRetriesEnabled: true))
-        .(...)
+```csharp
+using Rebus.Retry.Simple;
 
+Configure.With(...)
+    .Options(b => b.SimpleRetryStrategy(secondLevelRetriesEnabled: true))
+    .(...)
+```
 which causes a failed message to be dispatched as a `IFailed<TMessage>` () when it has failed too many times. This way, message handlers can customize error handling like this:
 
-    public class SomeHandler : IHandleMessages<DoStuff>, IHandleMessages<IFailed<DoStuff>>
+```csharp
+public class SomeHandler : IHandleMessages<DoStuff>, IHandleMessages<IFailed<DoStuff>>
+{
+    readonly IBus _bus;
+
+    public SomeHandle(IBus bus)
     {
-        readonly IBus _bus;
-
-        public SomeHandle(IBus bus)
-        {
-            _bus = bus;
-        }
-
-        public async Task Handle(DoStuff message)
-        {
-            // do stuff that can fail here...
-        }
-
-        public async Task Handle(IFailed<DoStuff> failedMessage)
-        {
-            await _bus.Advanced.TransportMessage.Defer(TimeSpan.FromSeconds(30));
-        }
+        _bus = bus;
     }
+
+    public async Task Handle(DoStuff message)
+    {
+        // do stuff that can fail here...
+    }
+
+    public async Task Handle(IFailed<DoStuff> failedMessage)
+    {
+        await _bus.Advanced.TransportMessage.Defer(TimeSpan.FromSeconds(30));
+    }
+}
+```
 
 to retry delivery after 30 seconds when the normal delivery attempts have failed. You can then use the optional headers dictionary argument when calling the `Defer` method to pass along some information on how many second-level delivery attempts Rebus has made, allowing you to forward the message to the error queue if you at some point decide that something is so wrong that no further attempts should be made.
 
