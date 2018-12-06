@@ -79,4 +79,4 @@ Prominent application services
 * [[ISagaStorage]]
 * [[ISerializer]]
 * [[IHandlerActivator]]
-
+* [[IFailFastChecker]]
