@@ -34,7 +34,7 @@ System.AggregateException: 5 unhandled exceptions ---> ( ... full base exception
 ```
 I.e. every message moved to the error queue means 5 full stack traces at `WARNING` log level, and one `AggregateException` containing all 5 exceptions at the `ERROR` log level. As you can probably imagine, this takes up a lot of space in the logs.
 
-An example could be the case shown above, where out code throws a special `DomainException`, which happens to be one we throw when some business logic receives bad input. In this case, we pretend that the incoming message is the entire input to this particular business operation, so it doesn't really make sense to try consuming the message again.
+An example could be the case shown above, where our code throws a special `DomainException`, which happens to be one we throw when some business logic receives bad input. In this case, we pretend that the incoming message is the entire input to this particular business operation, so it doesn't really make sense to try consuming the message again.
 
 ## How to fail fast
 
