@@ -68,4 +68,47 @@ System.AggregateException: 1 unhandled exceptions ---> MyDomain.DomainException:
 ```
 which is much prettier. 🙂
 
+### Decorate `IFailFastChecker`
 
+A less intrusive way of getting Rebus to fail fast on certain exception types, is to extend the default behavior by installing a decorator. This approach is preferable when you don't want to add a reference to Rebus from the project that defines your exception type, or if it's an exception type that's defined somewhere else.
+
+You install the decorator in the usual Rebus way:
+```csharp
+Configure.With(...)
+    .(...)
+    .Options(o =>
+    {
+        o.Decorate<IFailFastChecker>(c => new MyFailFastChecker(c.Get<IFailFastChecker>()));
+    })
+    .Start();
+```
+
+The decorator could then look like this:
+```csharp
+class MyFailFastChecker : IFailFastChecker
+{
+    readonly IFailFastChecker _failFastChecker;
+
+    public MyFailFastChecker(IFailFastChecker failFastChecker)
+    {
+        _failFastChecker = failFastChecker;
+    }
+
+    public bool ShouldFailFast(string messageId, Exception exception)
+    {
+        switch (exception)
+        {
+            // fail fast on our domain exception
+            case DomainException _: return true;
+
+            // fail fast if table doesn't exist, or we don't have permission
+            case SqlException sqlException when sqlException.Number == 3701: return true;
+
+            // delegate all other behavior to default
+            default: return _failFastChecker.ShouldFailFast(messageId, exception);
+        }
+    }
+}
+
+```
+As you can see, we also extended our fail fast checker to avoid retrying in cases where our SQL Server thrown a "table does not exist, or you do not have permission" error at us.
