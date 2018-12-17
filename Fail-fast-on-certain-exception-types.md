@@ -83,13 +83,13 @@ and then you declare a new configuration extension somewhere else:
 ```csharp
 static class MyFailFastCheckerConfigurationExtensions
 {
-	public static void UseMyFailFastChecker(this OptionsConfigurer configurer)
-	{
-		options.Decorate<IFailFastChecker>(c => {
-			var failFastChecker = c.Get<IFailFastChecker>();
-			return new MyFailFastChecker(failFastChecker)
-		});
-	}
+    public static void UseMyFailFastChecker(this OptionsConfigurer configurer)
+    {
+        configurer.Decorate<IFailFastChecker>(c => {
+            var failFastChecker = c.Get<IFailFastChecker>();
+            return new MyFailFastChecker(failFastChecker)
+        });
+    }
 }
 ```
 
