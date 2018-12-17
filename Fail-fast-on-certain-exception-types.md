@@ -66,7 +66,7 @@ System.AggregateException: 1 unhandled exceptions ---> MyDomain.DomainException:
 
 ---> (Inner Exception #0) MyDomain.DomainException: ( ... full exception details here ... )
 ```
-which is much prettier. 🙂
+which is much prettier. 🙂 Note the text `(FINAL)` in the log above – it marks the point where Rebus decides that the exception should short-circuit the error tracking and mark the message as having failed too many times.
 
 ### Decorate `IFailFastChecker`
 
