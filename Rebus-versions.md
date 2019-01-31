@@ -25,3 +25,7 @@ Here's a table that gives an overview of the version history so far.
 Check out [Rebus on NuGet.org](https://www.nuget.org/packages/Rebus) for information about the most recently released versions.
 
 [The changelog](https://github.com/rebus-org/Rebus/blob/master/CHANGELOG.md) has information about which features/changes were made in each version.
+
+----
+
+(*) There's a caveat to this rule though: While all Rebus 2 versions use the same wire-level format (which is mostly about how message headers are used), each particular TRANSPORT might still impose some breaking changes. Most of them don't, but e.g. the SQL Transport has seen a breaking change from version 4 to 5, because it went from a single-table layout to a table-per-queue layout.
