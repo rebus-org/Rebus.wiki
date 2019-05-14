@@ -27,7 +27,8 @@ Now, what if you NEED to update customer information before doing anything else?
 ```csharp
 Configure.With(...)
     .Options(o => {
-        o.SpecifyOrderOfHandlers(o => o.First<UpdateCustomerInformation>());
+        o.SpecifyOrderOfHandlers()
+            .First<UpdateCustomerInformation>();
     })
     //etc
 ```
@@ -36,9 +37,10 @@ which will fit a special implementation of `IInspectHandlerPipeline` that orders
 ```csharp
 Configure.With(...)
     .Option(o => {
-        .SpecifyOrderOfHandlers(o => o.First<ThisHandler>()
-                                      .Then<AnotherHandler>()
-                                      .Then<YetAnotherHandler>())
+        .SpecifyOrderOfHandlers()
+            .First<ThisHandler>()
+            .Then<AnotherHandler>()
+            .Then<YetAnotherHandler>();
     })
     //etc
 ```
