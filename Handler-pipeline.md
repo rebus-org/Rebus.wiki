@@ -18,7 +18,9 @@ public class CustomerMoved : GeneralCustomerChange { ... }
 and you actually have a handler that will sometimes notify some customer handling department of certain things that relate to when general stuff changes on a customer:
 
 ```csharp
-public class NotifyCustomerDepartmentSometimes : IHandleMessages<GeneralCustomerChange> { ... }
+public class NotifyCustomerDepartmentSometimes : IHandleMessages<GeneralCustomerChange> { 
+    ...
+}
 ```
 and since Rebus does [[polymorphic message dispatch]], you now have three handlers to be executed on an incoming `CustomerMoved` event.
 
