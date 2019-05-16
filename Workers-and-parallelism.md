@@ -4,14 +4,15 @@ Therefore – to avoid doing too much work – the "max parallelism" concept is 
 
 You can configure those options by going
 
-    Configure.With(...)
-        .(...)
-        .Options(o => {
-            o.SetNumberOfWorkers(1);
-            o.SetMaxParallelism(10);
-        })
-        .(...)
-
+```csharp
+Configure.With(...)
+    .(...)
+    .Options(o => {
+        o.SetNumberOfWorkers(1);
+        o.SetMaxParallelism(10);
+    })
+    .(...)
+```
 Which values to use for the settings depends on the type of work you want to perform. The following are some reasonable settings that maybe can give you some food for thought:
 
 * Work is predominantly asynchronous – use a few worker threads and fairly high parallelism, e.g. `o.SetNumberOfWorkers(2); o.SetMaxParallelism(20);`
