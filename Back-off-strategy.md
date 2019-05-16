@@ -8,34 +8,38 @@ The default back-off strategy is a compromise, as it balances the above consider
 
 If you can tolerate higher latencies (or if you have many threads and/or high parallelism), you might want to relax them a bit by customizing the back-off times – it can be done like so:
 
-	Configure.With(...)
-		.(...)
-		.Options(o => {
-			o.SetBackoffTimes(
-				TimeSpan.FromMilliseconds(100),
-				TimeSpan.FromMilliseconds(200),
-				TimeSpan.FromSeconds(1)
-			);
-		})
-                .Start();
+```csharp
+Configure.With(...)
+	.(...)
+	.Options(o => {
+		o.SetBackoffTimes(
+			TimeSpan.FromMilliseconds(100),
+			TimeSpan.FromMilliseconds(200),
+			TimeSpan.FromSeconds(1)
+		);
+	})
+    .Start();
+```
 
 and you can even replace the back-off strategy completely by registering your own `ISyncBackoffStrategy` like so:
 
-	Configure.With(...)
-		.(...)
-		.Options(o => {
-			o.Register<ISyncBackoffStrategy>(c => {
-				var strategy = new MyOwnBackoffStrategy();
-				return strategy;
-			});
-		})
-		.Start();
-
+```csharp
+Configure.With(...)
+	.(...)
+	.Options(o => {
+		o.Register<ISyncBackoffStrategy>(c => {
+			var strategy = new MyOwnBackoffStrategy();
+			return strategy;
+		});
+	})
+	.Start();
+```
 where you would probably wrap the registration part in an extension method that makes it read better – e.g. like this:
 
-	Configure.With(...)
-		.(...)
-		.Options(o => o.UseMyOwnBackoffStrategy())
-		.Start();
-
+```csharp
+Configure.With(...)
+	.(...)
+	.Options(o => o.UseMyOwnBackoffStrategy())
+	.Start();
+```
 
