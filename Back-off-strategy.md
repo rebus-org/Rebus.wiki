@@ -27,7 +27,7 @@ and you can even replace the back-off strategy completely by registering your ow
 Configure.With(...)
 	.(...)
 	.Options(o => {
-		o.Register<ISyncBackoffStrategy>(c => {
+		o.Register<IBackoffStrategy>(c => {
 			var strategy = new MyOwnBackoffStrategy();
 			return strategy;
 		});
