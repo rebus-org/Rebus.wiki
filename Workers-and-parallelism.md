@@ -21,3 +21,13 @@ Which values to use for the settings depends on the type of work you want to per
 * Work must be performed in a synchronous manner, effectively serializing access to some particular resource (or to make an endpoint easier to debug during development) – use one single worker thread and a matching parallelism: `o.SetNumberOfWorkers(1); o.SetMaxParallelism(1);`
 
 Since the parallelism setting puts an absolute upper cap on how many messages can be handled in parallel, it does not make sense to set the parallelism lower than the number of threads. It does not create any problems on the other hand though, it is just a waste of resources.
+
+## Defaults
+
+Rebus will default to **1 worker thread** and **a max parallelism of 5**.
+
+## Worker threads
+
+Rebus will actually spawn the number of worker threads as dedicated threads. The threads will be used for polling the transport for messages.
+
+Depending on whether the transport is asynchronous or not, the continuation after having received a message will either execute on the worker thread or on the thread pool.
