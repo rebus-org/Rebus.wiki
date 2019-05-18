@@ -2,11 +2,15 @@
 
 You don't HAVE to configure anything in order to send messages - you can specify their destination manually, like so:
 
-    await bus.SendLocal(someMessage);
+```csharp
+await bus.SendLocal(someMessage);
+```
 
 in order to send a message directly to yourself, or
 
-    await bus.Advanced.Routing.Send("another.queue", someMessage);
+```csharp
+await bus.Advanced.Routing.Send("another.queue", someMessage);
+```
 
 to send a message to `another.queue`. In some cases, this can be fine, but as the size of your system grows, explicitly routing messages is NOT the preferred way. This is mainly due to two facts:
 
@@ -25,20 +29,26 @@ On top of this mechanism, Rebus enables you to route your messages _based on the
 
 In order to configure the type-based routing, you use the `Routing` part of the configurer, like so:
 
-    Configure.With(...)
-        .(...)
-        .Routing(r => r.TypeBased())
-        .(...);
+```csharp
+Configure.With(...)
+    .(...)
+    .Routing(r => r.TypeBased())
+    .(...);
+```
 
 The `TypeBased()` configuration extension above can then be fluently built upon with more extension methods, e.g. like so:
 
-    r.TypeBased()
-        .Map<SomeMessage>("owner.of.SomeMessage")
+```csharp
+r.TypeBased()
+    .Map<SomeMessage>("owner.of.SomeMessage")
+```
 
 in order to declare that _the owner of `SomeMessage` is the endpoint receiving messages from the `owner.of.SomeMessage` queue_, or
 
-    r.TypeBased()
-        .MapAssemblyOf<SomeMessage>("owner.of.SomeMessage")
+```csharp
+r.TypeBased()
+    .MapAssemblyOf<SomeMessage>("owner.of.SomeMessage")
+```
 
 in order to declare that _all message types from the assembly containing `SomeMessage` are owned by `owner.of.SomeMessage`_.
 
@@ -46,7 +56,9 @@ in order to declare that _all message types from the assembly containing `SomeMe
 
 When you
 
-    await bus.Send(commandMessage);
+```csharp
+await bus.Send(commandMessage);
+```
 
 Rebus will
 
@@ -56,7 +68,9 @@ Rebus will
 
 When you
 
-    await bus.Subscribe<EventMessage>();
+```csharp
+await bus.Subscribe<EventMessage>();
+```
 
 Rebus will 
 
@@ -67,7 +81,9 @@ Rebus will
 
 When you
 
-    await bus.Publish(eventMessage);
+```csharp
+await bus.Publish(eventMessage);
+```
 
 Rebus will
 
