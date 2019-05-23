@@ -47,6 +47,7 @@ Areas
 * [[Polymorphic message dispatch]]
 * [[Persistence ignorance]]
 * [[Saga parallelism]]
+* [[Transport message forwarding]]
 
 Transports (not a full list)
 
