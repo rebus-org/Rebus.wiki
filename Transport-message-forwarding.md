@@ -13,3 +13,44 @@ Configure.With(...)
     }))
     .Start();
 ```
+which in this case will forward all received messages to the `another-queue` queue.
+
+This API can easily be used to e.g. implement a simple load-balance algorithm, distributing messages evenly among a number of worker queues:
+```csharp
+var counter = 0L;
+var queues = new[] { "queue-a", "queue-b", "queue-c" };
+
+string GetQueueName() => queues[Interlocked.Increment(ref counter) % queues.Length];
+
+// (...)....
+
+Configure.With(activator)
+    .Transport(t => t.UseInMemoryTransport(new InMemNetwork(), "router-tjek"))
+    .Routing(r => r.AddTransportMessageForwarder(async transportMessage =>
+    {
+        var headers = transportMessage.Headers; //< Dictionary<string, string>
+        var body = transportMessage.Body;       //< byte[]
+
+        // return action here:
+        return ForwardAction.ForwardTo(GetQueueName());
+    }))
+    .Start();
+```
+
+By returning different `ForwardAction`s, the forwarder can decide what to do about the transport message – e.g. forward to multiple queues:
+```csharp
+r.AddTransportMessageForwarder(async transportMessage =>
+{
+    var destinations = new[] {"one-queue", "another-queue"};
+    
+    return ForwardAction.ForwardTo(destinations);
+});
+```
+or be handled normally:
+```csharp
+r.AddTransportMessageForwarder(async transportMessage => ForwardAction.None);
+```
+or simply discard the message completely:
+```csharp
+r.AddTransportMessageForwarder(async transportMessage => ForwardAction.Ignore());
+```
