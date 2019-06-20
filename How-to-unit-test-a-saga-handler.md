@@ -37,6 +37,7 @@ public class InviteNewUserSaga : Saga<InviteNewUserSagaData>,
         config.Correlate<InviteNewUserByEmail>(m => m.EmailAddress, d => d.EmailAddress);
         config.Correlate<UserSuccessfullyRegistered>(m => m.EmailAddress, d => d.EmailAddress);
         config.Correlate<ResendInvitation>(m => m.EmailAddress, d => d.EmailAddress);
+        config.Correlate<AbortInvitation>(m => m.EmailAddress, d => d.EmailAddress);
     }
 
     public async Task Handle(InviteNewUserByEmail message)
