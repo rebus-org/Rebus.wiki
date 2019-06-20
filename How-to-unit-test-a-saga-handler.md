@@ -85,3 +85,23 @@ public class InviteNewUserSagaData : SagaData
     public string EmailAddress { get; set; }
 }
 ```
+The saga is initiated by the `InviteNewUserByEmail`, as indicated by `IAmInitiatedBy<InviteNewUserByEmail>` – the other message types, `ResendInvitation`, `UserSuccessfullyRegistered`, and `AbortInvitation` are simply handled.
+
+They're all correlated by the value of the `EmailAddress` field contained in the message, which gets correlated with the `EmailAddress` field of the saga data, as indicated by this portion of the code:
+```csharp
+protected override void CorrelateMessages(ICorrelationConfig<InviteNewUserSagaData> config)
+{
+    config.Correlate<InviteNewUserByEmail>(m => m.EmailAddress, d => d.EmailAddress);
+    config.Correlate<UserSuccessfullyRegistered>(m => m.EmailAddress, d => d.EmailAddress);
+    config.Correlate<ResendInvitation>(m => m.EmailAddress, d => d.EmailAddress);
+    config.Correlate<AbortInvitation>(m => m.EmailAddress, d => d.EmailAddress);
+}
+```
+For each message handled, the logic is as follows:
+
+* `InviteNewUserByEmail`: We get the necessary data from the message and its headers, then we store the email address in the saga data, and then we send a `ResendInvitation` to our future selves.
+* `UserSuccessfullyRegistered`: We simply mark the saga as completed, which means it'll get deleted.
+* `ResendInvitation`: When we receive this, a week has passed by, and the saga is still alive – it means that the user has NOT completed the registration at this point, so we resend the invitation, and then we send an `AbortInvitation` command to our future selves.
+* `AbortInvidation`: If the saga is STILL alive at this point, the email recipient has not completed registration within 14 days, so we just stop trying at this point. 
+
+A real user registration flow could probably contain more sophisticated handling of deviations from the sunshine scenario, but this will do for this example. 😃 
