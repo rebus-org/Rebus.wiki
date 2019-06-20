@@ -105,3 +105,50 @@ For each message handled, the logic is as follows:
 * `AbortInvidation`: If the saga is STILL alive at this point, the email recipient has not completed registration within 14 days, so we just stop trying at this point. 
 
 A real user registration flow could probably contain more sophisticated handling of deviations from the sunshine scenario, but this will do for this example. 😃 
+
+If you install the [`Rebus.TestHelpers`](https://www.nuget.org/packages/Rebus.TestHelpers/) NuGet package, you'll get access to a `SagaFixture`, which is a great way to test your sagas.
+
+Check this out! 😉 
+
+## How to use it?
+
+It basically goes like this:
+```csharp
+[Test]
+public void CanDoStuff()
+{
+    var bus = new FakeBus();
+    var invitationService = A.Fake<IInvitationService>();
+    var messageContext = new FakeMessageContext();
+    
+    using (var fixture = SagaFixture.For(() => new InviteNewUserSaga(bus, invitationService, messageContext)))
+    {
+        // do stuff in here
+    }
+}
+```
+`SagaFixture` actually spins up a full Rebus instance, using in-mem implementations of transport, subscriptions, sagas, timeouts, etc., so it's fully capable and very realistic. This is great, because then there's very little difference between exercising your code with `SagaFixture` and how it's going to run when activated in an actual application.
+
+Let's test that `InviteNewUserByEmail` actually starts a new saga instance:
+```csharp
+[Test]
+public void CanInitiateRegistration()
+{
+    var bus = new FakeBus();
+    var invitationService = A.Fake<IInvitationService>();
+    var headers = new Dictionary<string, string> { { Headers.SentTime, DateTimeOffset.Now.ToString("o") } };
+    var messageContext = new FakeMessageContext(headers: headers);
+
+    using (var fixture = SagaFixture.For(() => new InviteNewUserSaga(bus, invitationService, messageContext)))
+    {
+        fixture.Deliver(new InviteNewUserByEmail("hello@rebus.fm"));
+
+        var data = fixture.Data.OfType<InviteNewUserSagaData>()
+            .FirstOrDefault(d => d.EmailAddress == "hello@rebus.fm");
+
+        Assert.That(data, Is.Not.Null);
+        Assert.That(data.EmailAddress, Is.EqualTo("hello@rebus.fm"));
+    }
+}
+
+```
