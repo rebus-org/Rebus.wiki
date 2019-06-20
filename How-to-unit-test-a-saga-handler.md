@@ -13,7 +13,7 @@ Here's an example: In the "[[How to unit test a message handler]]" example, you 
 
 thus turning the process of inviting a user into a process, governed by a ["process manager"](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ProcessManager.html) (which is what "sagas" are called in the literature).
 
-First, let's turn the code into this – now it's called `InviteNewUserSaga`, because it handles more than one message:
+First, let's turn the code into this – now it's called `InviteNewUserSaga`, because it handles more than one message, and it's slightly longer 😁:
 ```csharp
 public class InviteNewUserSaga : Saga<InviteNewUserSagaData>,
     IAmInitiatedBy<InviteNewUserByEmail>,
@@ -75,5 +75,12 @@ public class InviteNewUserSaga : Saga<InviteNewUserSagaData>,
     {
         MarkAsComplete();
     }
+}
+```
+The saga data is simple – it looks like this:
+```csharp
+public class InviteNewUserSagaData : SagaData
+{
+    public string EmailAddress { get; set; }
 }
 ```
