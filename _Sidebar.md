@@ -48,6 +48,7 @@ Areas
 * [[Persistence ignorance]]
 * [[Saga parallelism]]
 * [[Transport message forwarding]]
+* [[Testing]]
 
 Transports (not a full list)
 
