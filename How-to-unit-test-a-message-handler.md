@@ -38,3 +38,30 @@ public class InviteNewUserByEmailHandlerTest
 }
 ```
 and that is basically it! 😄 
+
+## Injecting a message context
+
+In some situations, your code might need some stuff that Rebus' message context can provide. All the supported IoC container adapters automatically set up a resolver for `IMessageContext`, so your handler can have the context injected into its constructor.
+
+So let's pretend that our `IInvitationService` needs the time of when the command was sent, and we want to grab the timestamp automatically provided by Rebus as the `rbs2-senttime` header – the updated handler code looks like this:
+```csharp
+public class InviteNewUserByEmailHandler : IHandleMessages<InviteNewUserByEmail>
+{
+    readonly IInvitationService _invitationService;
+    readonly IMessageContext _messageContext;
+
+    public InviteNewUserByEmailHandler(IInvitationService invitationService, IMessageContext messageContext)
+    {
+        _invitationService = invitationService;
+        _messageContext = messageContext;
+    }
+
+    public async Task Handle(InviteNewUserByEmail message)
+    {
+        var headerValue = _messageContext.Headers.GetValue(Headers.SentTime);
+        var sentTime = DateTimeOffset.ParseExact(headerValue, "o", null, DateTimeStyles.RoundtripKind);
+
+        await _invitationService.Invite(message.EmailAddress, sentTime);
+    }
+}
+```
