@@ -4,5 +4,5 @@ Here's a few words about that – e.g. check out
 
 * [[How to unit test a message handler]]
 * [[How to unit test a saga handler]]
-* [[How to test code that uses `IBus` to do things]]
+* [[How to test code that uses the bus to do things]]
 * [[How to create integration tests]]
