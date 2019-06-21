@@ -71,7 +71,7 @@ class DefaultInvitationService : IInvitationService
 
 As you can see, the `Invite` method asks some kind of email template service for an appropriate email subject and body to use, so our test just needs to set up some known values to return from that and then verify that the `SendEmail` command got sent as expected.
 
-Using [FakeItEasy](https://fakeiteasy.github.io/)) to mock the `IEmailTemplateService` stuff, we can write a test like this:
+Using [FakeItEasy](https://fakeiteasy.github.io/) to mock the `IEmailTemplateService` stuff, we can write a test like this:
 
 ```csharp
 [Test]
