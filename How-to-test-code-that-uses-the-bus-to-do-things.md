@@ -2,6 +2,8 @@ When your code depends on `IBus` and uses it to send messages, you can sometimes
 
 Other times, you have more stuff going on, which would be too tedious to test using generic mocking libraries. Therefore, Rebus' test helpers come with `FakeBus`, which is an implementation of `IBus` that simply records all the stuff you do to it.
 
+## Getting started
+
 To get started with it, install the [`Rebus.TestHelpers`](https://www.nuget.org/packages/Rebus.TestHelpers/) package via NuGet, and then you simply do something like this:
 
 ```csharp
@@ -16,6 +18,8 @@ var events = bus.Events; // IEnumerable of things that happened
 
 
 ```
+
+## Full example
 
 An example could be an implementation of the `IInvitationService` that was mentioned on the [[How to unit test a message handler]] page:
 
