@@ -22,7 +22,9 @@ public void MyTest()
 }
 ```
 
-If you let two bus instances share the `InMemNetwork` passed to `UseInMemoryTransport`, they can communicate, so that's how you can run realistic integration tests on your build server without any message broker available, and without the concurrency problems that that would incur. In a similary way, if you pass an `InMemorySubscriberStore` instance to `StoreInMemory` under the `Subscriptions` configurer, you can integration test a simple `System.String` pub/sub scenario like this:
+If you let two bus instances share the `InMemNetwork` passed to `UseInMemoryTransport`, they can communicate, so that's how you can run realistic integration tests on your build server without any message broker available, and without the concurrency problems that that would incur. 
+
+Similarly, if you pass an `InMemorySubscriberStore` instance to `StoreInMemory` under the `Subscriptions` configurer, you can integration test a simple `System.String` pub/sub scenario like this:
 
 ```csharp
 [Test]
