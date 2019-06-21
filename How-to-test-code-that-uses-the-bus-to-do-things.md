@@ -64,3 +64,69 @@ class DefaultInvitationService : IInvitationService
     }
 }
 ```
+
+As you can see, the `Invite` method asks some kind of email template service for an appropriate email subject and body to use, so our test just needs to set up some known values to return from that and then verify that the `SendEmail` command got sent as expected.
+
+Using [FakeItEasy](https://fakeiteasy.github.io/)) to mock the `IEmailTemplateService` stuff, we can write a test like this:
+
+```csharp
+[Test]
+public async Task SendsEmailAsExpected()
+{
+    // arrange
+    var fakeBus = new FakeBus();
+    var emailTemplateService = A.Fake<IEmailTemplateService>();
+    var sut = new DefaultInvitationService(fakeBus, emailTemplateService);
+
+    var now = DateTimeOffset.Now;
+    
+    A.CallTo(() => emailTemplateService.GetInvitationTemplate("hello@rebus.fm", now))
+        .Returns((subject: "interesting subject", body: "great body"));
+
+    // act
+    await sut.Invite("hello@rebus.fm", now);
+
+    // assert
+    var sentEmailCommand = fakeBus.Events
+        .OfType<MessageSent<SendEmail>>()
+        .Single()
+        .CommandMessage;
+
+    Assert.That(sentEmailCommand.To, Is.EqualTo("hello@rebus.fm"));
+    Assert.That(sentEmailCommand.Subject, Is.EqualTo("interesting subject"));
+    Assert.That(sentEmailCommand.Body, Is.EqualTo("great body"));
+}
+```
+
+The `Events` property of `FakeBus` returns an `IEnumerable<FakeBusEvent>`, where `FakeBusEvent` is an abstract class with the following derived classes:
+
+
+* FakeBusDisposed
+* FakeBusEvent
+* MessageDeferred
+  * MessageDeferred<TMessage>
+* MessageDeferredToDestination
+  * MessageDeferredToDestination<TMessage>
+* MessageDeferredToSelf
+  * MessageDeferredToSelf<TMessage>
+* MessagePublished
+  * MessagePublished<TMessage>
+* MessagePublishedToTopic
+  * MessagePublishedToTopic<TMessage>
+* MessageSent
+  * MessageSent<TMessage>
+* MessageSentToDestination
+  * MessageSentToDestination<TMessage>
+* MessageSentToSelf
+  * MessageSentToSelf<TMessage>
+* MessageSentWithRoutingSlip
+  * MessageSentWithRoutingSlip<TMessage>
+* NumberOfWorkersChanged
+* ReplyMessageSent
+  * ReplyMessageSent<TMessage>
+* Subscribed
+* SubscribedToTopic
+* TransportMessageDeferred
+* TransportMessageForwarded
+* Unsubscribed
+* UnsubscribedFromTopic
