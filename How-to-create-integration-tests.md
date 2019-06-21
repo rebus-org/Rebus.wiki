@@ -68,33 +68,30 @@ One of the important distinctions to make early on in my experience, is between 
 I often end up with using configuration code that looks like this:
 
 ```csharp
-using (var activator = new BuiltinHandlerActivator())
-{
-    Configure.With(activator)
-        .Transport(t =>
+Configure.With(activator)
+    .Transport(t =>
+    {
+        if (Backdoor.Network != null)
         {
-            if (Backdoor.Network != null)
-            {
-                t.UseInMemoryTransport(Backdoor.Network, "queue-name");
-            }
-            else
-            {
-                t.UseMsmq("queue-name");
-            }
-        })
-        .Subscriptions(s =>
+            t.UseInMemoryTransport(Backdoor.Network, "queue-name");
+        }
+        else
         {
-            if (Backdoor.SubscriberStore != null)
-            {
-                s.StoreInMemory(Backdoor.SubscriberStore);
-            }
-            else
-            {
-                s.StoreInSqlServer(connectionString, "Subscriptions", isCentralized: true);
-            }
-        })
-        .Start();
-}
+            t.UseMsmq("queue-name");
+        }
+    })
+    .Subscriptions(s =>
+    {
+        if (Backdoor.SubscriberStore != null)
+        {
+            s.StoreInMemory(Backdoor.SubscriberStore);
+        }
+        else
+        {
+            s.StoreInSqlServer(connectionString, "Subscriptions", isCentralized: true);
+        }
+    })
+    .Start();
 ```
 
 and then I have a `Backdoor` lying around in the project that looks somewhat like this:
@@ -130,3 +127,5 @@ Backdoor.Reset();
 ```
 
 before and after each test in my `BusIntegrationTestFixtureBase`.
+
+This way, the configuration code I use in my integration tests is the same as the configuratino code I use in my production system, save for the few lines that configure which queue and subscription storage I'm using.
