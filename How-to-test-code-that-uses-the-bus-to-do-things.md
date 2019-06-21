@@ -98,35 +98,38 @@ public async Task SendsEmailAsExpected()
 }
 ```
 
-The `Events` property of `FakeBus` returns an `IEnumerable<FakeBusEvent>`, where `FakeBusEvent` is an abstract class with the following derived classes:
+The `Events` property of `FakeBus` returns an `IEnumerable<FakeBusEvent>`, where `FakeBusEvent` is an abstract class, which is root of the following inheritance hierarchy:
 
-
-* `FakeBusDisposed`
 * `FakeBusEvent`
-* `MessageDeferred`
-  * `MessageDeferred<TMessage>`
-* `MessageDeferredToDestination`
-  * `MessageDeferredToDestination<TMessage>`
-* `MessageDeferredToSelf`
-  * `MessageDeferredToSelf<TMessage>`
-* `MessagePublished`
-  * `MessagePublished<TMessage>`
-* `MessagePublishedToTopic`
-  * `MessagePublishedToTopic<TMessage>`
-* `MessageSent`
-  * `MessageSent<TMessage>`
-* `MessageSentToDestination`
-  * `MessageSentToDestination<TMessage>`
-* `MessageSentToSelf`
-  * `MessageSentToSelf<TMessage>`
-* `MessageSentWithRoutingSlip`
-  * `MessageSentWithRoutingSlip<TMessage>`
-* `NumberOfWorkersChanged`
-* `ReplyMessageSent`
-  * `ReplyMessageSent<TMessage>`
-* `Subscribed`
-* `SubscribedToTopic`
-* `TransportMessageDeferred`
-* `TransportMessageForwarded`
-* `Unsubscribed`
-* `UnsubscribedFromTopic`
+  * `MessageDeferred`
+    * `MessageDeferred<TMessage>`
+  * `MessageDeferredToDestination`
+    * `MessageDeferredToDestination<TMessage>`
+  * `MessageDeferredToSelf`
+    * `MessageDeferredToSelf<TMessage>`
+  * `MessagePublished`
+    * `MessagePublished<TMessage>`
+  * `MessagePublishedToTopic`
+    * `MessagePublishedToTopic<TMessage>`
+  * `MessageSent`
+    * `MessageSent<TMessage>`
+  * `MessageSentToDestination`
+    * `MessageSentToDestination<TMessage>`
+  * `MessageSentToSelf`
+    * `MessageSentToSelf<TMessage>`
+  * `MessageSentWithRoutingSlip`
+    * `MessageSentWithRoutingSlip<TMessage>`
+  * `NumberOfWorkersChanged`
+  * `ReplyMessageSent`
+    * `ReplyMessageSent<TMessage>`
+  * `Subscribed`
+  * `SubscribedToTopic`
+  * `TransportMessageDeferred`
+  * `TransportMessageForwarded`
+  * `Unsubscribed`
+  * `UnsubscribedFromTopic`
+  * `FakeBusDisposed`
+
+The event names should be pretty self-explanatory... so, as you can see, it's pretty easy to verify that your code uses `IBus` as expected.
+
+Btw. ff your code relies on `ISyncBus` to do its thing, there's a functionally similar `FakeSyncBus`, that you can use. 😊
