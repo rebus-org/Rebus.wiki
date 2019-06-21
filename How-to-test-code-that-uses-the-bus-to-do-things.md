@@ -140,4 +140,4 @@ The event names should be pretty self-explanatory... so, as you can see, it's pr
 
 ## What about `ISyncBus`?
 
-Btw. ff your code relies on `ISyncBus` to do its thing, there's a functionally similar `FakeSyncBus`, that you can use. 😊
+Btw. if your code relies on `ISyncBus` to do its thing, there's a functionally similar `FakeSyncBus`, that you can use. 😊
