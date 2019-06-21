@@ -1,4 +1,6 @@
-Since sagas are slightly more involved than ordinary messages handlers, Rebus has special support to help you test them. Sagas differ from ordinary message handlers in the sense that 
+Since sagas are slightly more involved than ordinary messages handlers, Rebus has special support to help you test them: A little helper thing called `SagaFixture`.
+
+Sagas differ from ordinary message handlers in the sense that 
 
 * correlation of incoming messages, and
 * inspection of saga state before/after message handling, and
@@ -6,14 +8,43 @@ Since sagas are slightly more involved than ordinary messages handlers, Rebus ha
 
 become important aspects of the test.
 
+## Overview
+
+You need to install the [`Rebus.TestHelpers`](https://www.nuget.org/packages/Rebus.TestHelpers/) NuGet package, and then you'll get access to `SagaFixture`. It can be used like this:
+```csharp
+[Test]
+public void CanDoStuff()
+{
+    // you create a fixture for your saga
+    using (var fixture = SagaFixture.For(() => new YourSaga()))
+    {
+        // and then you do stuff in here - e.g. deliver a message:
+        fixture.Deliver(new SomeMessage());
+
+        // or inspect the saga data
+        var data = fixture.Data
+            .OfType<YourSagaData>()
+            .Single(d => d.SomeField == "whatever");
+        
+        Assert.That(data.SomeOtherField, Is.EqualTo("cool"));
+
+        // and more :)
+    }
+}
+```
+
+Read on for a fuller example. 😊
+
+## Example
+
 Here's an example: In the "[[How to unit test a message handler]]" example, you can see how a simple message handler can be tested. Let's extend the example by turning it into a saga, so we can
 
 * make it idempotent towards email addresses (it doesn't make sense to run two concurrent invitation flows for the same email address), and
-* make it consist of multiple steps: Send an invitation email, and then after a week: Re-send the invitation email (in case the first one was missed)
+* make it consist of multiple steps: Send an invitation email, and then after a week: Re-send the invitation email (in case the first one was missed), and then after yet another week: Abort the invitation process.
 
-thus turning the process of inviting a user into a process, governed by a ["process manager"](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ProcessManager.html) (which is what "sagas" are called in the literature).
+thus turning the process of inviting a user into a process governed by a ["process manager"](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ProcessManager.html) (which is what this type of "sagas" are called in the literature).
 
-First, let's turn the code into this – now it's called `InviteNewUserSaga`, because it handles more than one message, and it's slightly longer 😁:
+First, let's turn the code into this – now it's called `InviteNewUserSaga`, because it handles more than one message, and it's slightly longer: 😁
 ```csharp
 public class InviteNewUserSaga : Saga<InviteNewUserSagaData>,
     IAmInitiatedBy<InviteNewUserByEmail>,
@@ -97,6 +128,9 @@ protected override void CorrelateMessages(ICorrelationConfig<InviteNewUserSagaDa
     config.Correlate<AbortInvitation>(m => m.EmailAddress, d => d.EmailAddress);
 }
 ```
+
+### Logic to test
+
 For each message handled, the logic is as follows:
 
 * `InviteNewUserByEmail`: We get the necessary data from the message and its headers, then we store the email address in the saga data, and then we send a `ResendInvitation` to our future selves.
@@ -110,23 +144,8 @@ If you install the [`Rebus.TestHelpers`](https://www.nuget.org/packages/Rebus.Te
 
 Check this out! 😉 
 
-## How to use it?
+### How to use it?
 
-It basically goes like this:
-```csharp
-[Test]
-public void CanDoStuff()
-{
-    var bus = new FakeBus();
-    var invitationService = A.Fake<IInvitationService>();
-    var messageContext = new FakeMessageContext();
-    
-    using (var fixture = SagaFixture.For(() => new InviteNewUserSaga(bus, invitationService, messageContext)))
-    {
-        // do stuff in here
-    }
-}
-```
 `SagaFixture` actually spins up a full Rebus instance, using in-mem implementations of transport, subscriptions, sagas, timeouts, etc., so it's fully capable and very realistic. This is great, because then there's very little difference between exercising your code with `SagaFixture` and how it's going to run when activated in an actual application.
 
 Let's test that `InviteNewUserByEmail` actually starts a new saga instance:
