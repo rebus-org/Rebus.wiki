@@ -102,6 +102,8 @@ public async Task SendsEmailAsExpected()
 }
 ```
 
+## Types of events recorded by fake bus
+
 The `Events` property of `FakeBus` returns an `IEnumerable<FakeBusEvent>`, where `FakeBusEvent` is an abstract class, which is root of the following inheritance hierarchy:
 
 * `FakeBusEvent`
@@ -135,5 +137,7 @@ The `Events` property of `FakeBus` returns an `IEnumerable<FakeBusEvent>`, where
   * `FakeBusDisposed`
 
 The event names should be pretty self-explanatory... so, as you can see, it's pretty easy to verify that your code uses `IBus` as expected.
+
+## What about `ISyncBus`?
 
 Btw. ff your code relies on `ISyncBus` to do its thing, there's a functionally similar `FakeSyncBus`, that you can use. 😊
