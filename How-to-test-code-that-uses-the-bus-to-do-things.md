@@ -104,26 +104,26 @@ The `Events` property of `FakeBus` returns an `IEnumerable<FakeBusEvent>`, where
 * `FakeBusDisposed`
 * `FakeBusEvent`
 * `MessageDeferred`
-  * `MessageDeferred&lt;TMessage&gt;`
+  * `MessageDeferred<TMessage>`
 * `MessageDeferredToDestination`
-  * `MessageDeferredToDestination&lt;TMessage&gt;`
+  * `MessageDeferredToDestination<TMessage>`
 * `MessageDeferredToSelf`
-  * `MessageDeferredToSelf&lt;TMessage&gt;`
+  * `MessageDeferredToSelf<TMessage>`
 * `MessagePublished`
-  * `MessagePublished&lt;TMessage&gt;`
+  * `MessagePublished<TMessage>`
 * `MessagePublishedToTopic`
-  * `MessagePublishedToTopic&lt;TMessage&gt;`
+  * `MessagePublishedToTopic<TMessage>`
 * `MessageSent`
-  * `MessageSent&lt;TMessage&gt;`
+  * `MessageSent<TMessage>`
 * `MessageSentToDestination`
-  * `MessageSentToDestination&lt;TMessage&gt;`
+  * `MessageSentToDestination<TMessage>`
 * `MessageSentToSelf`
-  * `MessageSentToSelf&lt;TMessage&gt;`
+  * `MessageSentToSelf<TMessage>`
 * `MessageSentWithRoutingSlip`
-  * `MessageSentWithRoutingSlip&lt;TMessage&gt;`
+  * `MessageSentWithRoutingSlip<TMessage>`
 * `NumberOfWorkersChanged`
 * `ReplyMessageSent`
-  * `ReplyMessageSent&lt;TMessage&gt;`
+  * `ReplyMessageSent<TMessage>`
 * `Subscribed`
 * `SubscribedToTopic`
 * `TransportMessageDeferred`
