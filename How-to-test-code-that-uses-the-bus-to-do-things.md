@@ -101,32 +101,32 @@ public async Task SendsEmailAsExpected()
 The `Events` property of `FakeBus` returns an `IEnumerable<FakeBusEvent>`, where `FakeBusEvent` is an abstract class with the following derived classes:
 
 
-* FakeBusDisposed
-* FakeBusEvent
-* MessageDeferred
-  * MessageDeferred<TMessage>
-* MessageDeferredToDestination
-  * MessageDeferredToDestination<TMessage>
-* MessageDeferredToSelf
-  * MessageDeferredToSelf<TMessage>
-* MessagePublished
-  * MessagePublished<TMessage>
-* MessagePublishedToTopic
-  * MessagePublishedToTopic<TMessage>
-* MessageSent
-  * MessageSent<TMessage>
-* MessageSentToDestination
-  * MessageSentToDestination<TMessage>
-* MessageSentToSelf
-  * MessageSentToSelf<TMessage>
-* MessageSentWithRoutingSlip
-  * MessageSentWithRoutingSlip<TMessage>
-* NumberOfWorkersChanged
-* ReplyMessageSent
-  * ReplyMessageSent<TMessage>
-* Subscribed
-* SubscribedToTopic
-* TransportMessageDeferred
-* TransportMessageForwarded
-* Unsubscribed
-* UnsubscribedFromTopic
+* `FakeBusDisposed`
+* `FakeBusEvent`
+* `MessageDeferred`
+  * `MessageDeferred&lt;TMessage&gt;`
+* `MessageDeferredToDestination`
+  * `MessageDeferredToDestination&lt;TMessage&gt;`
+* `MessageDeferredToSelf`
+  * `MessageDeferredToSelf&lt;TMessage&gt;`
+* `MessagePublished`
+  * `MessagePublished&lt;TMessage&gt;`
+* `MessagePublishedToTopic`
+  * `MessagePublishedToTopic&lt;TMessage&gt;`
+* `MessageSent`
+  * `MessageSent&lt;TMessage&gt;`
+* `MessageSentToDestination`
+  * `MessageSentToDestination&lt;TMessage&gt;`
+* `MessageSentToSelf`
+  * `MessageSentToSelf&lt;TMessage&gt;`
+* `MessageSentWithRoutingSlip`
+  * `MessageSentWithRoutingSlip&lt;TMessage&gt;`
+* `NumberOfWorkersChanged`
+* `ReplyMessageSent`
+  * `ReplyMessageSent&lt;TMessage&gt;`
+* `Subscribed`
+* `SubscribedToTopic`
+* `TransportMessageDeferred`
+* `TransportMessageForwarded`
+* `Unsubscribed`
+* `UnsubscribedFromTopic`
