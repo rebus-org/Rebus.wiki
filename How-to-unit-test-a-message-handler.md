@@ -65,7 +65,7 @@ public class InviteNewUserByEmailHandler : IHandleMessages<InviteNewUserByEmail>
     }
 }
 ```
-To be able to test this, we could create a dynamic mock for `IMessageContext` and inject that, similar to how we mock the `IInvitationService`. That would be fairly easy, and it would definitely be a valid way to test this. But Rebus also comes with a `FakeMessageContext` that you can use – just install the [`Rebus.TestHelpers`](https://github.com/rebus-org/Rebus.TestHelpers) NuGet package, and then you can do this:
+To be able to test this, we could create a dynamic mock for `IMessageContext` and inject that, similar to how we mock the `IInvitationService`. That would be fairly easy, and it would definitely be a valid way to test this. But Rebus also comes with a `FakeMessageContext` that you can use – just install the [`Rebus.TestHelpers`](https://www.nuget.org/packages/Rebus.TestHelpers/) NuGet package, and then you can do this:
 ```csharp
 [TestFixture]
 public class InviteNewUserByEmailHandlerTest
