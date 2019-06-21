@@ -243,8 +243,8 @@ So, as you can see, it's fairly easy to subject your saga to various messages, c
 `SagaFixture` has the following members, which you can use in your test:
 
 * `Data`: `IEnumerable<ISagaData>` that provides access to all instances currently in the saga store
-* `HandlerExceptions`: Gets exceptions caught while handling messages
-* `LogEvents`: Gets all logged events, allowing you to e.g. inspect that warnings were logged, etc.
+* `HandlerExceptions`: `IEnumerable<HandlerException>` that gets exceptions and additional data caught while handling messages
+* `LogEvents`: `IEnumerable<LogEvet>` that gets all logged events, allowing you to e.g. inspect that warnings were logged, etc.
 * `Deliver`: Delivers a message to the saga
 * `DeliverFailed`: Delivers a message to the saga as an `IFailed<YourMessage>` as if the message is a 2nd level retry
 * `PrepareConflict`: Puts a special mark on saga instances, causing their next update to cause a conflict (i.e. a `ConcurrencyException` – provides a way for you to test your implementation of `ResolveConflict`, if you've implemented that)
