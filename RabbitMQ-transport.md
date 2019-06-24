@@ -9,12 +9,12 @@ You can read more about the subject in the Rebus routing page.
 Relying only on Rebus to implement all routing works fine with RabbitMQ. But you have another option: let RabbitMQ take care of everything multicast.
 
 You can do that by configuring the Rabbit transport like so:
-
+```csharp
     Configure.With(...)
         .Transport(t => t.UseRabbitMqAndGetInputQueueNameFromAppConfig()
                          .ManageSubscriptions())
         (...)
-
+```
 which will change Rebus' behavior in the following places:
 
 * When you subscribe to a message type, Rebus will bind the topic with the full .NET type name to the service's input queue instead of sending a `SubscriptionMessage` to the publisher.
