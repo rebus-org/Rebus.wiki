@@ -11,12 +11,12 @@ Since Azure Service Bus' transactional receive works by taking a "peek lock" on 
 Rebus sets the peek lock timeout to 5 minutes, which is currently the maximum supported timeout supported by Azure Service Bus. Rebus is nice enough to correctly abandon failed messages, causing them to be immediately returned to the queue should message handling fail.
 
 If you need longer time to finish your work, you can enable Rebus' automatic peek lock renewal like this:
-
+```csharp
     Configure.With(...)
         .Transport(t => t.UseAzureServiceBus(connectionString, "queue")
                          .AutomaticallyRenewPeekLock())
         .(...)
-
+```
 which will cause Rebus to create an async timer along with every received message, allowing the peek lock to be periodically renewed while you work on the message.
 
 **Caution**: Long-running message handlers should generally be avoided because it will be hard to determine from the outside whether something is wrong or if everything is chugging along nicely. Therefore, if you can, prefer to break down your work into several smaller bits which can complete/fail/be retried individually.
