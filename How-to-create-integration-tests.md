@@ -128,4 +128,4 @@ Backdoor.Reset();
 
 before and after each test in my `BusIntegrationTestFixtureBase`.
 
-This way, the configuration code I use in my integration tests is the same as the configuratino code I use in my production system, save for the few lines that configure which queue and subscription storage I'm using.
+This way, the configuration code I use in my integration tests is the same as the configuration code I use in my production system, save for the few lines that configure which queue and subscription storage I'm using.
