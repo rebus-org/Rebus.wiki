@@ -5,10 +5,10 @@ Rebus will do that by asking the [[IHandlerActivator]] abstraction for handlers 
 This way, handlers can have dependencies injected, instance lifetimes managed, etc.
 
 In order to configure Rebus to use a container adapter, include the NuGet package of the container of your choice (e.g. [Rebus.Castle.Windsor](http://www.nuget.org/packages/Rebus.Castle.Windsor/)) and go
-
-    Configure.With(new CastleWindsorContainerAdapter(container))
-        .(...)
-
+```csharp
+Configure.With(new CastleWindsorContainerAdapter(container))
+ .(...)
+```
 This will do the following two things:
 
 1. Pass the container adapter to Rebus, thus delegating handler instantiation to the container.
@@ -17,9 +17,9 @@ This will do the following two things:
 ## When your application shuts down
 
 When your application shuts down, you would have done this anyway:
-
-    container.Dispose();
-
+```csharp
+container.Dispose();
+```
 Just keep doing it, because the container adapter ensures that the `IBus` instance is registered in a way that disposes the bus properly when the container is disposed, allowing currently executing handlers to finish gracefully, etc.
 
 ## The Rebus philosophy
@@ -28,11 +28,12 @@ At some point, Rebus had a registration API for automatically picking up and reg
 
 It shouldn't be too hard, though - I'm not an expert on all IoC containers, but with Castle Windsor you'd usually be satisfied doing something like this:
 
-    container.Register(Classes.FromAssemblyContaining<SomeHandler>()
+```csharp
+container.Register(Classes.FromAssemblyContaining<SomeHandler>()
                           .BasedOn<IHandleMessages>()
                           .WithServiceAllInterfaces()
                           .LifestyleTransient());
-
+```
 in order to automagically pick up all Rebus handlers from one particular assembly.
 
 ## A word of warning, though
@@ -52,39 +53,39 @@ It's not an IoC container, so it's a little different - one aspect that's differ
 You can dispose the `IBus` too - basically, just make sure you either dispose the `IBus` or the `BuiltinHandlerActivator`.
 
 Here's an example on how it can be used:
-
-    using(var activator = new BuiltinHandlerActivator())
-    {
-        Configure.With(activator)
+```csharp
+using(var activator = new BuiltinHandlerActivator())
+{
+    Configure.With(activator)
             .Transport(t => t.UseMsmq("inputQueue"))
             .Start();
 
-        // here's the bus
-        var bus = activator.Bus;
+    // here's the bus
+    var bus = activator.Bus;
 
-        // publish greetings forever
-        while(true)
-        {
-            bus.Publish(Console.ReadLine()).Wait();
-        }
+    // publish greetings forever
+    while(true)
+    {
+        bus.Publish(Console.ReadLine()).Wait();
     }
+}
 
 If you want to handle messages with `BuiltinHandlerActivator`, you have a couple of options - first, you can register a handler factory:
-
-    adapter.Register(() => new SomeHandler(pass, dependencies, into, ctor));
-
+```csharp
+adapter.Register(() => new SomeHandler(pass, dependencies, into, ctor));
+```
 The `Register` method will reflect on the inferred handler type and figure out which messages it can handler.
 
 Lastly, there's the inline handler:
-
-    adapter.Handle<SomeMessage>(async msg => Console.WriteLine("Got message: {0}", msg.Text));
-
+```csharp
+adapter.Handle<SomeMessage>(async msg => Console.WriteLine("Got message: {0}", msg.Text));
+```
 which can be neat to use in simple scenarios. If you need the bus and/or the message context with the inline handler, there' two overloads for that:
+```csharp
+adapter.Handle<SomeRequest>(async (bus, msg) => await bus.Reply(new SomeReply()));
 
-    adapter.Handle<SomeRequest>(async (bus, msg) => await bus.Reply(new SomeReply()));
-
-    adapter.Handle<SomeRequest>(async (bus, context, msg) => {
-        var headers = context.TransportMessage.Headers;
-        var returnAddress = headers[Headers.ReturnAddress];
-        await bus.Reply(new SomeReply(string.Format("hello {0}", returnAddress)));
-    });
+adapter.Handle<SomeRequest>(async (bus, context, msg) => {
+    var headers = context.TransportMessage.Headers;
+    var returnAddress = headers[Headers.ReturnAddress];
+    await bus.Reply(new SomeReply(string.Format("hello {0}", returnAddress)));
+});
