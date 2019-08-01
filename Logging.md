@@ -7,46 +7,46 @@ You will most likely already have a way you prefer to log your things, probably 
 As mentioned in the description of the [[Configuration API]], logging must be configured as the first thing. This is to ensure that logging is properly set up for the other configurers in case they feel like logging.
 
 A couple of logging options are included in the box, including logging to the console and via `System.Diagnostics.Trace`. They can be configured like so:
-
-    Configure.With(...)
-        .Logging(l => l.Console())
-        // etc
-
+```csharp
+Configure.With(...)
+         .Logging(l => l.Console())
+         // etc
+```
 in order to set up plain and unsexy console output logging, or 
-
-    Configure.With(...)
-        .Logging(l => l.ColoredConsole())
-        // etc
-
+```csharp
+Configure.With(...)
+         .Logging(l => l.ColoredConsole())
+         // etc
+```
 to add some colors to the console logging. `System.Diagnostics.Trace` logging can be set up with
-
-    Configure.With(...)
-        .Logging(l => l.Trace())
-        // etc
-
+```csharp
+Configure.With(...)
+         .Logging(l => l.Trace())
+         // etc
+```
 whereas logging can be disabled alltogether with
-
-    Configure.With(...)
-        .Logging(l => l.None())
-        // etc
-
+```csharp
+Configure.With(...)
+         .Logging(l => l.None())
+         // etc
+```
 As default, logging will be colored console logging.
 
 Rebus can use e.g. [Serilog](https://github.com/serilog/serilog) as well if you include the `Rebus.Serilog` package. Then, you can go ahead and do your usual Serilog configuration, and then you can Rebus-enable it by doing it like this:
+```csharp
+// the usual logger stuff here
+var logger = new LoggerConfiguration()
+    .(...)
+    .CreateLogger();
 
-    // the usual logger stuff here
-    var logger = new LoggerConfiguration()
-        .(...)
-        .CreateLogger();
+// might even make it global default
+Log.Logger = logger;
 
-    // might even make it global default
-    Log.Logger = logger;
-
-    // make Rebus use it too
-    Configure.With(...)
-        .Logging(l => l.Serilog(logger))
-        // etc
-
+// make Rebus use it too
+Configure.With(...)
+         .Logging(l => l.Serilog(logger))
+         // etc
+```
 
 ## Logging in your code
 
@@ -62,31 +62,31 @@ This means that you will not end up depending on anything Rebus anywhere that do
 If you are building an extension to Rebus, you are most likely hooking it in as a decorator of something. In that case, you have access to the same `IRebusLoggerFactory` as the other Rebus components, which you can retrieve from the `IResolutionContext` handed to you during instantiation.
 
 For example, consider this configuration extension that provides a `UseMsmq` extension method on the transport configurer:
-
-    public static class MsmqTransportConfigurationExtensions
+```csharp
+public static class MsmqTransportConfigurationExtensions
+{
+    public static void UseMsmq(this StandardConfigurer<ITransport> configurer, string inputQueueName)
     {
-        public static void UseMsmq(this StandardConfigurer<ITransport> configurer, string inputQueueName)
+        configurer.Register(c =>
         {
-            configurer.Register(c =>
-            {
-                var rebusLoggerFactory = c.Get<IRebusLoggerFactory>();
+            var rebusLoggerFactory = c.Get<IRebusLoggerFactory>();
 
-                return new MsmqTransport(inputQueueName, rebusLoggerFactory);
-            });
-        }
+            return new MsmqTransport(inputQueueName, rebusLoggerFactory);
+        });
     }
-
+}
+```
 As you can see, the `MsmqTransport` can be constructed with access to a `IRebusLoggerFactory`, which is retrieved from the resolution context, and then `MsmqTransport` can use the `GetCurrentClassLogger` method to get a logger for it to use:
+```csharp
+readonly ILog _log;
 
-    readonly ILog _log;
+public MsmqTransport(string inputQueueAddress, IRebusLoggerFactory rebusLoggerFactory)
+{
+    _log = rebusLoggerFactory.GetCurrentClassLogger();
 
-    public MsmqTransport(string inputQueueAddress, IRebusLoggerFactory rebusLoggerFactory)
-    {
-        _log = rebusLoggerFactory.GetCurrentClassLogger();
-
-        // other stuff down here (...)
-    }
-
+    // other stuff down here (...)
+}
+```
 ...and that is how you get to log stuff good when you are extending Rebus.
 
 ## Rebus' logging strategy
