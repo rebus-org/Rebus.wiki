@@ -69,7 +69,7 @@ using(var activator = new BuiltinHandlerActivator())
         bus.Publish(Console.ReadLine()).Wait();
     }
 }
-
+```
 If you want to handle messages with `BuiltinHandlerActivator`, you have a couple of options - first, you can register a handler factory:
 ```csharp
 adapter.Register(() => new SomeHandler(pass, dependencies, into, ctor));
