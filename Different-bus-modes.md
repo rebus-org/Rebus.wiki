@@ -17,15 +17,19 @@ If a transport supports one-way client mode, it should support configuration ext
 
 For example, with the MSMQ transport, you configure it normally like this:
 
-    Configure.With(activator)
-        .Transport(t => t.UseMsmq("my_input_queue"))
-        .(...)
+```csharp
+Configure.With(activator)
+    .Transport(t => t.UseMsmq("my_input_queue"))
+    .(...)
+```
 
 which means that MSMQ one-way client mode can be configured like this:
 
-    Configure.With(activator)
-        .Transport(t => t.UseMsmqAsOneWayClient())
-        .(...)
+```csharp
+Configure.With(activator)
+    .Transport(t => t.UseMsmqAsOneWayClient())
+    .(...)
+```
 
 ## Configuration options and one-way clients
 
@@ -35,10 +39,12 @@ Since one-way clients are not capable of receiving messages, it does not make se
 
 Timeouts (i.e. the ability to `bus.Defer` messages to the future) should either be supported natively by the transport (e.g. as it is with SQL Server, Azure Service Bus, Azure Storage Queues, ...) or be configured to be sent to an external timeout manager like so:
 
-    Configure.With(activator)
-        .Transport(t => t.UseMsmqAsOneWayClient())
-        .Options(o => o.UseExternalTimeoutManager("timeouts"))
-        .(...)
+```csharp
+Configure.With(activator)
+    .Transport(t => t.UseMsmqAsOneWayClient())
+    .Timeouts(o => o.UseExternalTimeoutManager("timeouts"))
+    .(...)
+```
 
 Subscription storage can be configured for a one-way client if it should be capable of publishing messages. It will not be able to receive subscribe/unsubscribe requests though, so this only makes sense if the subscription storage is centralized (i.e. subscribers, or a dedicated endpoint, can register/unregister subscribers directly in the subscription storage).
 
