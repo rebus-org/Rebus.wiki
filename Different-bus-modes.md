@@ -39,6 +39,6 @@ Timeouts (i.e. the ability to `bus.Defer` messages to the future) should either 
         .Transport(t => t.UseMsmqAsOneWayClient())
         .Options(o => o.UseExternalTimeoutManager("timeouts"))
         .(...)
-in rebus version 5.4 ,it should be `Timeouts(t => t.UseExternalTimeoutManager("timeouts"))`
+
 Subscription storage can be configured for a one-way client if it should be capable of publishing messages. It will not be able to receive subscribe/unsubscribe requests though, so this only makes sense if the subscription storage is centralized (i.e. subscribers, or a dedicated endpoint, can register/unregister subscribers directly in the subscription storage).
 
