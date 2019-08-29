@@ -52,7 +52,7 @@ r.TypeBased()
 
 in order to declare that _all message types from the assembly containing `SomeMessage` are owned by `owner.of.SomeMessage`_.
 
-### So how does Rebus make use of the endpoint mapping in different scenarios?
+### So how does Rebus make use of the endpoint mappings in different scenarios?
 
 When you
 
@@ -62,8 +62,7 @@ await bus.Send(commandMessage);
 
 Rebus will
 
-* generate a topic string out of `commandMessage`'s type, e.g. something like `Messages.CommandMessage, Messages`
-* look through its endpoint mappings to find the queue name of the owner of `Messages.CommandMessage, Messages`, e.g. something like `command-processor`
+* look through its endpoint mappings to find the queue name of the owner of the type `Messages.CommandMessage, Messages`, e.g. something like `command-processor`
 * send the message to the `command-processor` queue
 
 When you
@@ -75,7 +74,7 @@ await bus.Subscribe<EventMessage>();
 Rebus will 
 
 * generate a topic string out of the `EventMessage` type, e.g. something like `Messages.EventMessage, Messages`
-* look through its endpoint mappings to find the queue name of the owner of `Messages.EventMessage, Messages`, e.g. something like `event-publisher`
+* look through its endpoint mappings to find the queue name of the owner of `Messages.EventMessage, Messages`, e.g. something like `event-publisher`(*)
 * send a `SubscribeRequest` to the `event-publisher` queue
 * (the Rebus endpoint behind `event-publisher` will intercept the message and store the sender's input queue name as a subscriber of the topic `Messages.EventMessage, Messages` in its subscription storage)
 
@@ -88,8 +87,11 @@ await bus.Publish(eventMessage);
 Rebus will
 
 * generate a topic string out of `eventMessage`'s type, e.g. something like `Messages.EventMessage, Messages`
-* look into its subscription storage and find the queue names of those, who subscribed to the topic `Messages.EventMessage, Messages`
+* look into its subscription storage and find the queue names of those, who subscribed to the topic `Messages.EventMessage, Messages`(*)
 * send `eventMessage` to each queue found in the subscription storage
+
+---
+(*) If you're using a transport with native support for publish/subscribe messaging (e.g. like Azure Service Bus or RabbitMQ), then Rebus will NOT send a `SubscribeRequest` – instead it will simply *bind* the relevant topic to the subscriber's input queue.
 
 ### What is this thing about "owning" a message type?
 
