@@ -92,6 +92,7 @@ Rebus will
 
 ---
 (*) If you're using a transport with native support for publish/subscribe messaging (e.g. like Azure Service Bus or RabbitMQ), then Rebus will NOT send a `SubscribeRequest` – instead it will simply *bind* the relevant topic to the subscriber's input queue.
+---
 
 ### What is this thing about "owning" a message type?
 
