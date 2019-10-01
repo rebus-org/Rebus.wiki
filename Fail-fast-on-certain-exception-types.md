@@ -1,8 +1,8 @@
 When a message handler throws an exception, Rebus will retry message delivery a couple of times – by default 5 times – before moving the message to the error queue (see [[Automatic retries and error handling]] for more details).
 
-This is a pretty good default approach, because it doesn't hurt to try consuming a message agin in most circumstances. In some cases it just seems pretty silly, though, especially because we – as humans – can often easily see that it doesn't make sense to try again.
+This is a pretty good default approach, because it doesn't hurt to try consuming a message again in most circumstances. In some cases it just seems pretty silly, though, especially because we – as humans – can often easily see that it doesn't make sense to try again.
 
-A downside of always retrying 5 times, is that failed messages tage up a huge amount of space in our log files, because each failed delivery attempt is logged like this:
+A downside of always retrying 5 times, is that failed messages take up a huge amount of space in our log files, because each failed delivery attempt is logged like this:
 ```console
 [WRN] Rebus.Retry.ErrorTracking.InMemErrorTracker (Rebus 4 worker 1): Unhandled exception 1 while handling message with ID "488e48bd-20cc-482f-a213-ff8aee3edb82"
 MyDomain.DomainException: ( ... full exception details here ...)
