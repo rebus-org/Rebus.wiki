@@ -1,4 +1,4 @@
-Choosing a transport, i.e. which mechanism will actually transfer your messages, has a great impact on the characteristics you can expect from your service bus. In Rebus' current state, the MSMQ, Azure Service Bus, and the RabbitMQ transports can be considered fairly mature, as there are people using these two for critical stuff out there.
+Choosing a transport, i.e. which mechanism will actually transfer your messages, has a great impact on the characteristics you can expect from your service bus. Generally, Rebus' transport can be considered mature, although transports based on the relations database systems SQL Server, PostgreSQL, and Oracle should be used only in scenarios where you do not expect a super-high load.
 
 ## Configuring it
 
@@ -26,10 +26,7 @@ as well. As RabbitMQ is a totally different beast compared to MSMQ, there's some
 
 ### Azure Service Bus transport
 
-A transport implementation has been made that uses Azure Service Bus to move messages around. The Azure Service Bus transport comes in two flavors:
-
-1. one that fully utilizes Azure Service Bus' capabilities, i.e. uses topics and subscriptions for pub/sub messaging - requires Azure Service Bus at least on the [**Standard** tier](https://azure.microsoft.com/en-us/pricing/details/service-bus/)
-1. one that only uses Azure Service Bus' queues - works with Azure Service Bus [**Basic** tier](https://azure.microsoft.com/en-us/pricing/details/service-bus/)
+A transport implementation has been made that uses Azure Service Bus to move messages around. Your Azure Service Bus instance must be on the "Standard" or "Premium" tiers – Rebus will NOT work with the "Basic" tier, because it doesn't support topics.
 
 You can configure Rebus to use it by going
 
@@ -53,6 +50,18 @@ The key can be generated with the `RijndaelManaged` class, or you can leave the 
 
 The encryption relies on the same key being configured in all Rebus apps that should be able to communicate.
 
-### Other transports
+### All transports
 
-A transports implementation exists for Azure Queues as well, but it's to be considered _very immature_! If the Azure Queues transport divorces you from your wife, eats your sandwich, pisses in your coffee, and just generally ruins your life, don't say I didn't warn you!
+Here's the full list of supported transports (with links to their corresponding NuGet packages):
+
+* In-memory transport (comes with the Rebus core library)
+* [Azure Service Bus](https://www.nuget.org/packages/Rebus.AzureServiceBus)
+* [Azure Storage Queues](https://www.nuget.org/packages/Rebus.AzureQueues/)
+* [RabbitMQ](https://www.nuget.org/packages/Rebus.RabbitMq/)
+* [MSMQ](https://www.nuget.org/packages/Rebus.Msmq/)
+* [SQL Server](https://www.nuget.org/packages/Rebus.SqlServer)
+* [PostgreSQL](https://www.nuget.org/packages/Rebus.PostgreSql)
+* [Amazon SQS](https://www.nuget.org/packages/Rebus.AmazonSqs)
+* [Oracle (Devart)](https://www.nuget.org/packages/Rebus.Oracle.Devart)
+* [Oracle](https://www.nuget.org/packages/Rebus.Oracle)
+* [MySQL](https://www.nuget.org/packages/Rebus.MySql/)
