@@ -1,4 +1,4 @@
-Choosing a transport, i.e. which mechanism will actually transfer your messages, has a great impact on the characteristics you can expect from your service bus. Generally, Rebus' transport can be considered mature, although transports based on the relations database systems SQL Server, PostgreSQL, and Oracle should be used only in scenarios where you do not expect a super-high load.
+Choosing a transport, i.e. which mechanism will actually transfer your messages, has a great impact on the characteristics you can expect from your service bus. Generally, Rebus' transport can be considered mature, although _transports based on RDBMSes should be used only in scenarios where you do not expect a super-high load_.
 
 ## Configuring it
 
