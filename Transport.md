@@ -65,3 +65,5 @@ Here's the full list of supported transports (with links to their corresponding 
 * [Oracle (Devart)](https://www.nuget.org/packages/Rebus.Oracle.Devart)
 * [Oracle](https://www.nuget.org/packages/Rebus.Oracle)
 * [MySQL](https://www.nuget.org/packages/Rebus.MySql/)
+
+Please note that the RDBMS transport implementations are only meant for low throughput scenarios.
