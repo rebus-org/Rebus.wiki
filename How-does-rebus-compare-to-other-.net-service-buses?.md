@@ -12,6 +12,10 @@ The most prominent _free_ .NET service bus implementation out there, and one tha
 
 I don't know that much about MassTransit, except it seems that RabbitMQ has become the de facto default transport for it. If anyone knows more about this, please enlighten me :)
 
+### ReBus
+
+Many of the features of NServiceBus but free and open source. [https://github.com/rebus-org](https://github.com/rebus-org)
+
 ### Rhino Service Bus
 
 ### ShuttleESB
