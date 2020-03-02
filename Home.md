@@ -30,7 +30,7 @@ Please check out [the samples repository](https://github.com/rebus-org/RebusSamp
 # Getting started
 
 ### Requirements
-Rebus depends on Newtonsoft JSON.NET only, and it supports .NET 4.5 or .NET Standard 1.3 as platform targets. This means that there is a pretty good chance that Rebus is supported on your platform, regardless of whether you are using the full .NET framework or are using .NET Core.
+Rebus depends on Newtonsoft JSON.NET only, and it supports .NET 4.5 and .NET Standard 2.0 as platform targets. This means that there is a pretty good chance that Rebus is supported on your platform, regardless of whether you are using the full .NET framework or are using .NET Core.
 
 Integration with other stuff can be achieved with various integration DLLs, which of course might impact supported platforms (e.g. `Rebus.Msmq` does not support .NET Core because there is no MSMQ driver for .NET Core). 
 
