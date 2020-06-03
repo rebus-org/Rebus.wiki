@@ -67,7 +67,7 @@ If you chose to transfer the ID as a `string`, you can simply use the static `Op
 
 When you create an attachment, you can add some custom metadata to it if you like. If I wanted to add the username of the current user account to a new attachment, I could do it like this:
 
-    var metadata = new Dictionary<string, string {
+    var metadata = new Dictionary<string, string> {
         { "username", Thread.CurrentPrincipal.Identity.Name }
     };
 
