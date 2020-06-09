@@ -8,12 +8,14 @@ Rebus supports automatic encryption of message bodies, which means that the cont
 
 You can enable encryption by going:
 
-    Configure.With(...)
-        .(...)
-        .Options(o => {
-            o.EnableEncryption("base 64 encoded encryption key");
-        })
-        .(...)
+```csharp
+Configure.With(...)
+    .(...)
+    .Options(o => {
+        o.EnableEncryption("base 64 encoded encryption key");
+    })
+    .(...)
+```
 
 In case you forget to provide a valid key, Rebus is nice enough to generate one for you that you may copy into your configuration file and start using :) Rebus will used the built-in functionality in .NET to generate the key.
 
@@ -23,21 +25,25 @@ Since many serialization formats are pretty verbose, and JSON in that regard is 
 
 In order to enable compression, you can do this:
 
-    Configure.With(...)
-        .(...)
-        .Options(o => {
-            o.EnableCompression(512);
-        })
-        .(...)
+```csharp
+Configure.With(...)
+    .(...)
+    .Options(o => {
+        o.EnableCompression(512);
+    })
+    .(...)
+```
 
 in order to compress messages whose raw `byte[]` payload exceeds 512 bytes in length, or
 
-    Configure.With(...)
-        .(...)
-        .Options(o => {
-            o.EnableCompression();
-        })
-        .(...)
+```csharp
+Configure.With(...)
+    .(...)
+    .Options(o => {
+        o.EnableCompression();
+    })
+    .(...)
+```
 
 in order to use the default threshold of 1024 bytes.
 
@@ -45,13 +51,15 @@ in order to use the default threshold of 1024 bytes.
 
 You can, of course, combine both encryption and compression, by going
 
-    Configure.With(...)
-        .(...)
-        .Options(o => {
-            o.EnableEncryption(key);
-            o.EnableCompression();
-        })
-        .(...)
+```csharp
+Configure.With(...)
+    .(...)
+    .Options(o => {
+        o.EnableEncryption(key);
+        o.EnableCompression();
+    })
+    .(...)
+```
 
 Since encryption scrambles messages badly, Rebus will of course compress messages before they're encrypted when sending, and in reverse upon receiving them, no matter how you configure it.
 
