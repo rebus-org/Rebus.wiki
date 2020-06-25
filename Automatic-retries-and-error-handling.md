@@ -68,7 +68,7 @@ public class SomeHandler : IHandleMessages<DoStuff>, IHandleMessages<IFailed<DoS
 {
     readonly IBus _bus;
 
-    public SomeHandle(IBus bus)
+    public SomeHandler(IBus bus)
     {
         _bus = bus;
     }
