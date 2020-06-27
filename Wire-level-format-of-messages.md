@@ -29,4 +29,4 @@ Rebus' default serializer, the built-in JSON serializer, is nice enough to do th
 
 This message is a simple class called `Work` containing a single integer value `MessageId` - it's been sent from a one-way client (i.e. there's no `rbs2-return-address` header for replies), and the message body is UTF8-encoded JSON.
 
-![](https://dl.dropboxusercontent.com/u/8614955/Rebus%20wiki/simple%20Rebus%20transport%20message.png)
+![image](https://user-images.githubusercontent.com/32968/85919163-32b4ad80-b869-11ea-9e6f-16834f1a979c.png)
