@@ -1,5 +1,7 @@
 If the purpose of your Rebus endpoint is to function as a router, i.e. an endpoint whose only purpose in life is to receive messages to immediately forward them to another queue, then Rebus provides a nice API that enables this.
 
+It's also a good way to create a _generic message handler_ for messages whose corresponding C# types might not be known upfront, e.g. by looking at the headers of the incoming transport message, deserializing it into a `JObject` (assuming that it's JSON), etc.
+
 You configure it by using the `AddTransportMessageForwarder` in the `.Routing(..)` configurer, e.g. going
 ```csharp
 Configure.With(...)
