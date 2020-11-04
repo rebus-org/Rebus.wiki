@@ -4,9 +4,11 @@ This is especially the case if you change Rebus' behavior by configuring things 
 
 You can log the pipelines by doing this:
 
-    Configure.With(...)
-        .(...)
-        .Options(o => o.LogPipeline(verbose: true))
-        .(...)
+```csharp
+Configure.With(...)
+    .(...)
+    .Options(o => o.LogPipeline(verbose: true))
+    .(...)
+```
 
 where `verbose: true` means that each pipeline step's detailed documentation will be included in the output, and `verbose: false` will restrict the output to show just the type names of the steps.
