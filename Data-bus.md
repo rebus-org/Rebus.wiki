@@ -12,13 +12,15 @@ This way, whoever gets the claim check will be able to retrieve the full payload
 
 Simply use the `.EnableDataBus()` extension on the options configurer and build further on it to select a way to store data, like so:
 
-	Configure.With(...)
-		.(...)
-		.Options(o => {
-			o.EnableDataBus()
-				.StoreInFileSystem(@"\\SOMEMACHINE\DATA");
-		})
-		.Start();
+```csharp
+Configure.With(...)
+    .(...)
+    .Options(o => {
+        o.EnableDataBus()
+            .StoreInFileSystem(@"\\SOMEMACHINE\DATA");
+    })
+    .Start();
+```
 
 where `StoreInFileSystem` in this case configures Rebus to store data as files on a network share somewhere.
 
@@ -28,12 +30,14 @@ Rebus comes with built-in data bus data storage options for SQL Server, an in-me
 
 When you want to create an attachment, you reach for Rebus' advanced API and use the `DataBus` property to create the attachment, like so:
 
-	using (var source = File.OpenRead(@"raw-audio.wav"))
-	{
-	    var attachment = await bus.Advanced.DataBus.CreateAttachment(source);
+```csharp
+using (var source = File.OpenRead(@"raw-audio.wav"))
+{
+    var attachment = await bus.Advanced.DataBus.CreateAttachment(source);
 
-	    await bus.Send(new ProcessRecording(attachment));
-	}
+    await bus.Send(new ProcessRecording(attachment));
+}
+```
 
 As you can see, the `CreateAttachment` will asynchronously pipe the `source` stream into its configured data store, returning an attachment to the caller. This attachment is the claim check - it holds nothing more than a generated ID for the attachment.
 
@@ -41,42 +45,50 @@ The ID is inside the returned `DataBusAttachment`, which can be included in mess
 
 In the receiving end, the attachment can be retrieved in a message handler by calling the `OpenRead` method on `DataBusAttachment`, like so:
 
-    public async Task Handle(ProcessRecording message)
+```csharp
+public async Task Handle(ProcessRecording message)
+{
+    var attachment = message.Attachment;
+    var destinationFilePath = Path.GetTempFile();
+
+    using (var destination = File.OpenWrite(destinationFilePath))
+    using (var stream = await attachment.OpenRead())
     {
-        var attachment = message.Attachment;
-        var destinationFilePath = Path.GetTempFile();
+        await stream.CopyToAsync(destination);
+    }
 
-        using (var destination = File.OpenWrite(destinationFilePath))
-        using (var stream = await attachment.OpenRead())
-        {
-            await stream.CopyToAsync(destination);
-        }
-
-        // ... process the file here
-        await ProcessWaveFile(destinationFilePath);
-    });
+    // ... process the file here
+    await ProcessWaveFile(destinationFilePath);
+});
+```
 
 If you chose to transfer the ID as a `string`, you can simply use the static `OpenRead` method on `DataBusAttachment`, like so:
 
-    using(var stream = await DataBusAttachment.OpenRead(attachmentId))
-    {
-        // ...
-    }
+```csharp
+using(var stream = await DataBusAttachment.OpenRead(attachmentId))
+{
+    // ...
+}
+```
 
 ## Metadata
 
 When you create an attachment, you can add some custom metadata to it if you like. If I wanted to add the username of the current user account to a new attachment, I could do it like this:
 
-    var metadata = new Dictionary<string, string> {
-        { "username", Thread.CurrentPrincipal.Identity.Name }
-    };
+```csharp
+var metadata = new Dictionary<string, string> {
+    { "username", Thread.CurrentPrincipal.Identity.Name }
+};
 
-    var attachment = await bus.Advanced.DataBus.CreateAttachment(source, metadata);
+var attachment = await bus.Advanced.DataBus.CreateAttachment(source, metadata);
+```
 
 and then at the receiving end, I could retrieve the metadata (without retrieving the entire payload!) like this:
 
-    var attachment = message.Attachment;
-    var metadata = await attachment.GetMetadata();
+```csharp
+var attachment = message.Attachment;
+var metadata = await attachment.GetMetadata();
+```
 
 which can be pretty neat to include e.g. original file names and other things along with an attachment.
 
