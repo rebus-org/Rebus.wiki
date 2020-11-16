@@ -36,7 +36,7 @@ You can configure Rebus to use it by going
 
 ```csharp
 Configure.With(...)
-    .Transport(t => t.UseAzureServiceBus(connectionString, "my_input_queue")
+    .Transport(t => t.UseAzureServiceBus(connectionString, "my_input_queue"))
     .(...)
     // etc
 ```
