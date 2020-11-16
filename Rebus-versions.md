@@ -13,13 +13,15 @@ Here's a table that gives an overview of the version history so far.
 | 0.84.0                | Last Rebus 1  | 2015-05-15   |
 | 0.90.0                | First Rebus 2 | 2015-07-29   |
 |       ...             |               |              |
-| 2.0.1                 | First stable  | 2016-09-20   |
+| 2.0.1                 |               | 2016-09-20   |
 |       ...             |               |              |
 | 3.0.0                 |               | 2017-01-04   |
 |       ...             |               |              |
-| 4.0.0                 | First stable  | 2017-08-15   |
+| 4.0.0                 |               | 2017-08-15   |
 |       ...             |               |              |
-| 5.0.0                 | First stable  | 2018-10-08   |
+| 5.0.0                 |               | 2018-10-08   |
+|       ...             |               |              |
+| 6.0.0                 |               | 2020-01-31   |
 |       ...             |               |              |
 
 Check out [Rebus on NuGet.org](https://www.nuget.org/packages/Rebus) for information about the most recently released versions.
