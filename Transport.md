@@ -63,6 +63,7 @@ The encryption relies on the same key being configured in all Rebus apps that sh
 Here's the full list of supported transports (with links to their corresponding NuGet packages):
 
 * In-memory transport (comes with the Rebus core library)
+* File system transport (comes with the Rebus core library)
 * [Azure Service Bus](https://www.nuget.org/packages/Rebus.AzureServiceBus)
 * [Azure Storage Queues](https://www.nuget.org/packages/Rebus.AzureQueues/)
 * [RabbitMQ](https://www.nuget.org/packages/Rebus.RabbitMq/)
