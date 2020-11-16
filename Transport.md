@@ -6,9 +6,11 @@ Choosing a transport, i.e. which mechanism will actually transfer your messages,
 
 Using the [[Configuration API]], you may configure your Rebus to use the MSMQ transport like so:
 
-    Configure.With(...)
-        .Transport(t => t.UseMsmq("inputQueueName"))
-        // etc
+```csharp
+Configure.With(...)
+    .Transport(t => t.UseMsmq("inputQueueName"))
+    // etc
+```
 
 which will make Rebus send and receive messages using MSMQ, using the queue "inputQueueName" as its input queue (i.e. this particular endpoint will start receiving messages from the queue named "inputQueueName", which will automatically be created).
 
@@ -18,9 +20,11 @@ No matter how you specify the queue names, the queues will automatically be crea
 
 A transport implementation for RabbitMQ is also available, so if you include the `Rebus.RabbitMQ` package, you can go
 
-    Configure.With(...)
-        .Transport(t => t.UseRabbitMq("amqp://localhost", "inputQueueName"))
-        // etc
+```csharp
+Configure.With(...)
+    .Transport(t => t.UseRabbitMq("amqp://localhost", "inputQueueName"))
+    // etc
+```
 
 as well. As RabbitMQ is a totally different beast compared to MSMQ, there's some other really interesting options available for the RabbitMQ transport as well. Please check out the [[RabbitMQ transport]] for more information.
 
@@ -30,10 +34,12 @@ A transport implementation has been made that uses Azure Service Bus to move mes
 
 You can configure Rebus to use it by going
 
-    Configure.With(...)
-        .Transport(t => t.UseAzureServiceBus(connectionString, "my_input_queue")
-        .(...)
-        // etc
+```csharp
+Configure.With(...)
+    .Transport(t => t.UseAzureServiceBus(connectionString, "my_input_queue")
+    .(...)
+    // etc
+```
 
 including several other `UseAzureServiceBus...` variants. If you're curious, read [[more about the Azure Service Bus transport]].
 
@@ -41,10 +47,12 @@ including several other `UseAzureServiceBus...` variants. If you're curious, rea
 
 If you're worried that someone might eavesdrop and read the messages that your applications are sending and receiving, you can enable encryption as a decorator on whichever transport you've chosen. It can be done like this:
 
-    Configure.With(...)
-        .Transport(t => (...))
-        .Options(t => t.EnableEncryption("someKey"))
-        // etc
+```csharp
+Configure.With(...)
+    .Transport(t => (...))
+    .Options(t => t.EnableEncryption("someKey"))
+    // etc
+```
 
 The key can be generated with the `RijndaelManaged` class, or you can leave the generation to Rebus by trying to start the bus without a valid key (i.e. use `null` or some other gibberish).
 
