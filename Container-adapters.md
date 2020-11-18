@@ -72,19 +72,19 @@ using(var activator = new BuiltinHandlerActivator())
 ```
 If you want to handle messages with `BuiltinHandlerActivator`, you have a couple of options - first, you can register a handler factory:
 ```csharp
-adapter.Register(() => new SomeHandler(pass, dependencies, into, ctor));
+activator.Register(() => new SomeHandler(pass, dependencies, into, ctor));
 ```
 The `Register` method will reflect on the inferred handler type and figure out which messages it can handler.
 
 Lastly, there's the inline handler:
 ```csharp
-adapter.Handle<SomeMessage>(async msg => Console.WriteLine("Got message: {0}", msg.Text));
+activator.Handle<SomeMessage>(async msg => Console.WriteLine("Got message: {0}", msg.Text));
 ```
 which can be neat to use in simple scenarios. If you need the bus and/or the message context with the inline handler, there' two overloads for that:
 ```csharp
-adapter.Handle<SomeRequest>(async (bus, msg) => await bus.Reply(new SomeReply()));
+activator.Handle<SomeRequest>(async (bus, msg) => await bus.Reply(new SomeReply()));
 
-adapter.Handle<SomeRequest>(async (bus, context, msg) => {
+activator.Handle<SomeRequest>(async (bus, context, msg) => {
     var headers = context.TransportMessage.Headers;
     var returnAddress = headers[Headers.ReturnAddress];
     await bus.Reply(new SomeReply(string.Format("hello {0}", returnAddress)));
