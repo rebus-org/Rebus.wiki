@@ -2,13 +2,17 @@ Polymorphic message dispatch consists of doing multiple handler lookups for each
 
 For example this event:
 
-    public class SomeCompositeEvent : ISomethingHappened, ISomethingElseHappened { ... }
+```csharp
+public class SomeCompositeEvent : ISomethingHappened, ISomethingElseHappened { ... }
+```
 
 that clearly consists of the composition of two discrete events, `ISomethingHappened` and `ISomethingElseHappened`. Dispatching `SomeCompositeEvent` will thus result in dispatching to handlers that implement the following interfaces:
 
-    IHandleMessages<SomeCompositeEvent>
-    IHandleMessages<ISomeHappened>
-    IHandleMessages<ISomethingElseHappened>
-    IHandleMessages<object>
+```csharp
+IHandleMessages<SomeCompositeEvent>
+IHandleMessages<ISomeHappened>
+IHandleMessages<ISomethingElseHappened>
+IHandleMessages<object>
+```
 
 Yea, that's right: If a handler implements `IHandleMessages<object>`, it will get all messages :)
