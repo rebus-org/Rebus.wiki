@@ -6,7 +6,7 @@ In my experience, over time, requirements will accumulate on the form "when X ha
 
 As I see it, there's three problems with this:
 
-* it makes your application suck, because it just takes longer and longer to process requests, the users will percieve the application to be slow and irresponsive
+* it makes your application suck, because it just takes longer and longer to process requests, the users will percieve the application to be slow and unresponsive
 * you might get to a point where a server crash in the middle of a request will leave some side effects, even though any db transactions etc. weren't committed, e.g. if you're calling out to web services or generating files as part of handling the request
 * it's a problem that your unit tests will grow and grow and constantly need to have new stuff mocked in order to pass - on some level, it's hard coupling
 * there's an aesthetic problem as well: you'll most likely end up mixing all different kinds of bounded contexts together that would otherwise work independently if you were being true to the domain
