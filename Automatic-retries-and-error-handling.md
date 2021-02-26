@@ -91,11 +91,9 @@ public class SomeHandler : IHandleMessages<DoStuff>, IHandleMessages<IFailed<DoS
 }
 ```
 
-to retry delivery after 30 seconds when the normal delivery attempts have failed. The code sample above also gives up after 5 deferrals and will send the message to the dead letter queue with a message about it having failed too many times, along with passing in the original error description.
+to retry delivery after 30 seconds when the normal delivery attempts have failed. You can then use the optional headers dictionary argument when calling the `Defer` method to pass along some information on how many second-level delivery attempts Rebus has made, allowing you to forward the message to the error queue if you at some point decide that something is so wrong that no further attempts should be made.
 
-You can then use the optional headers dictionary argument when calling the `Defer` method to pass along some information on how many second-level delivery attempts Rebus has made, allowing you to forward the message to the error queue if you at some point decide that something is so wrong that no further attempts should be made.
-
-Since this is a fairly common thing to do, Rebus will automatically maintain a special header, `rbs2-defer-count` (available under the `Headers.DeferCount` key), which is set to 1, 2, 3, ... as the transport messages gets deferred.
+Since this is a fairly common thing to do, Rebus will automatically maintain a special header, `rbs2-defer-count` (available under the `Headers.DeferCount` key), which is set to 1, 2, 3, ... as the transport messages gets deferred. The code sample above also gives up after 5 deferrals and will send the message to the dead letter queue with a message about it having failed too many times, along with passing in the original error description.
 
 _Please note that the transport message API (available via `bus.Advanced.TransportMessage` is used to defer the transport message in its entirety, preserving all of its original headers (including its message ID)_.
 
