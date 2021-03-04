@@ -16,33 +16,41 @@ A saga is an instance of a state machine whose transitions are triggered by mess
 
 First, I'd make sure that my service was subscribed to events from the CRM system where new customers are registered:
 
-    await bus.Subscribe<Crm.Messages.Events.CustomerCreated>();
+```csharp
+await bus.Subscribe<Crm.Messages.Events.CustomerCreated>();
+```
 
 which would be accompanied by an endpoint mapping that ties all of CRM's messages to CRM:
 
-    .Routing(r => r.TypeBased()
-        .MapAssemblyOf<Crm.Messages.Events.CustomerCreated>("crm.input"))
+```csharp
+.Routing(r => r.TypeBased()
+    .MapAssemblyOf<Crm.Messages.Events.CustomerCreated>("crm.input"))
+```
 
 assuming that the CRM system publishes this bad boy when a new customer is created:
 
-    public class CustomerCreated
-    {
-        public string CustomerId { get; set; }
-    }
+```csharp
+public class CustomerCreated
+{
+    public string CustomerId { get; set; }
+}
+```
 
 Then, I'd make a simple model that would comprise the state of the saga:
 
-    public class CollectLegalInfoSagaData : ISagaData
-    {
-        // these two are required by Rebus
-        public Guid Id { get; set; }
-        public int Revision { get; set; }
+```csharp
+public class CollectLegalInfoSagaData : ISagaData
+{
+    // these two are required by Rebus
+    public Guid Id { get; set; }
+    public int Revision { get; set; }
 
-        // add your own fields and objects down here:
-        public string CrmCustomerId { get; set; }
-        public bool GotLegalInfoFromFirstSystem { get; set; }
-        public bool GotLegalInfoFromSecondSystem { get; set; }
-    }
+    // add your own fields and objects down here:
+    public string CrmCustomerId { get; set; }
+    public bool GotLegalInfoFromFirstSystem { get; set; }
+    public bool GotLegalInfoFromSecondSystem { get; set; }
+}
+```
 
 As you can see, our state consists on three pieces of information (in addition to the mandatory `Id` and `Revision` properties):
 
@@ -52,24 +60,26 @@ As you can see, our state consists on three pieces of information (in addition t
 
 Now, the mapping of messages to sagas would be implemented like this:
 
-    public class CollectLegalInfoSaga : Saga<CollectLegalInfoSagaData>,
-          IAmInitiatedBy<CustomerCreated>,
-          IHandleMessages<LegalInfoAcquiredInFirstSystem>,
-          IHandleMessages<LegalInfoAcquiredInSecondSystem>
+```csharp
+public class CollectLegalInfoSaga : Saga<CollectLegalInfoSagaData>,
+      IAmInitiatedBy<CustomerCreated>,
+      IHandleMessages<LegalInfoAcquiredInFirstSystem>,
+      IHandleMessages<LegalInfoAcquiredInSecondSystem>
+{
+    protected override void CorrelateMessages(ICorrelationConfig<CollectLegalInfoSagaData> config)
     {
-        protected override void CorrelateMessages(ICorrelationConfig<CollectLegalInfoSagaData> config)
-        {
-            // ensure idempotency by setting up correlation for this one in addition to
-            // allowing CustomerCreated to initiate a new saga instance
-            config.Correlate<CustomerCreated>(m => m.CustomerId, d => d.CrmCustomerId);
+        // ensure idempotency by setting up correlation for this one in addition to
+        // allowing CustomerCreated to initiate a new saga instance
+        config.Correlate<CustomerCreated>(m => m.CustomerId, d => d.CrmCustomerId);
 
-            // ensure proper correlation for the other messages
-            config.Correlate<LegalInfoAcquiredInFirstSystem>(m => m.CorrId, d => d.CrmCustomerId);
-            config.Correlate<LegalInfoAcquiredInSecondSystem>(m => m.CorrId, d => d.CrmCustomerId);
-        }
-
-        (...)
+        // ensure proper correlation for the other messages
+        config.Correlate<LegalInfoAcquiredInFirstSystem>(m => m.CorrId, d => d.CrmCustomerId);
+        config.Correlate<LegalInfoAcquiredInSecondSystem>(m => m.CorrId, d => d.CrmCustomerId);
     }
+
+    (...)
+}
+```
 
 As you can see, `CustomerCreated` is allowed to initiate a new saga if an existing instance cannot be found, although we also set up a correlation between `CustomerId` of the event and `CrmCustomerId`, which ensures that we don't get multiple saga instances if, for some reason, a `CustomerCreated` event was received twice for the same customer.
 
@@ -77,54 +87,60 @@ And then, when legal information has been acquired in the two external systems, 
 
 That was the declarative part of setting up the saga - only thing left, is to write some code that will actually end up being executed - you see, `(...)` above can't do the job, we need real code. So the saga should be equipped with the following handler methods:
 
-    public async Task Handle(CustomerCreated customerCreated)
-    {
-         // if saga is not new, we swallow the event - this is how you make the saga idempotent
-         if (!IsNew) return;
+```csharp
+public async Task Handle(CustomerCreated customerCreated)
+{
+     // if saga is not new, we swallow the event - this is how you make the saga idempotent
+     if (!IsNew) return;
 
-         // store the CRM customer ID in the saga
-         Data.CrmCustomerId = customerCreated.CustomerId;
+     // store the CRM customer ID in the saga
+     Data.CrmCustomerId = customerCreated.CustomerId;
 
-         // command that legal information be acquired for the customer
-         await bus.Send(new AcquireLegalInformationFromFirstSystem { 
-             CrmCustomerId = Data.CrmCustomerId,
-             CorrId = Data.CrmCustomerId
-         });
-         await bus.Send(new AcquireLegalInformationFromSecondSystem {
-             CrmCustomerId = Data.CrmCustomerId,
-             CorrId = Data.CrmCustomerId
-         });
-    }
+     // command that legal information be acquired for the customer
+     await bus.Send(new AcquireLegalInformationFromFirstSystem { 
+         CrmCustomerId = Data.CrmCustomerId,
+         CorrId = Data.CrmCustomerId
+     });
+     await bus.Send(new AcquireLegalInformationFromSecondSystem {
+         CrmCustomerId = Data.CrmCustomerId,
+         CorrId = Data.CrmCustomerId
+     });
+}
+```
 
 This handler method ensures, by checking `IsNew`, that we're guaranteed to have only one single instance of the saga for each customer ID running. Then, it saves the ID of the newly created customer and goes on to send requests to the two legal systems, providing the ID of the customer to check, and then, because our use of the request/reply pattern obligate a correlation ID, it supplies the customer ID to be used to correlate replies with the saga.
 
 And then, the saga should be able to handle the two responses:
 
-    public async Task Handle(LegalInfoAcquiredInFirstSystem first)
-    {
-        Data.GotLegalInfoFromFirstSystem = true;
+```csharp
+public async Task Handle(LegalInfoAcquiredInFirstSystem first)
+{
+    Data.GotLegalInfoFromFirstSystem = true;
 
-        await PossiblyPerformCompleteAction();
-    }
+    await PossiblyPerformCompleteAction();
+}
 
-    public async Task Handle(LegalInfoAcquiredInSecondSystem first)
-    {
-        Data.GotLegalInfoFromSecondSystem = true;
+public async Task Handle(LegalInfoAcquiredInSecondSystem first)
+{
+    Data.GotLegalInfoFromSecondSystem = true;
 
-        await PossiblyPerformCompleteAction();
-    }
+    await PossiblyPerformCompleteAction();
+}
+```
 
 and, since we don't know the order in which the responses will arrive, this code must perform a complete saga completion check:
 
-    async Task PossiblyPerformCompleteAction()
+```csharp
+async Task PossiblyPerformCompleteAction()
+{
+    if (Data.GotLegalInfoFromFirstSystem && Data.GotLegalInfoFromSecondSystem)
     {
-        if (Data.GotLegalInfoFromFirstSystem && Data.GotLegalInfoFromSecondSystem)
-        {
-            await bus.Publish(new CustomerIsLegallyOk { CrmCustomerId = Data.CrmCustomerId });
+        await bus.Publish(new CustomerIsLegallyOk { CrmCustomerId = Data.CrmCustomerId });
 
-            MarkAsComplete();
-        }
+        MarkAsComplete();
     }
+}
+```
 
 Note how `MarkAsComplete()` is called when the saga is complete - this will allow the underlying saga persister to delete the saga, if it so desires.
 
