@@ -10,21 +10,18 @@ This way, whoever gets the claim check will be able to retrieve the full payload
 
 ## How to configure it
 
-Simply use the `.EnableDataBus()` extension on the options configurer and build further on it to select a way to store data, like so:
+Simply use the `.DataBus()` method on the configurer and build further on it to select a way to store data, like so:
 
 ```csharp
 Configure.With(...)
     .(...)
-    .Options(o => {
-        o.EnableDataBus()
-            .StoreInFileSystem(@"\\SOMEMACHINE\DATA");
-    })
+    .DataBus(d => d.StoreInFileSystem(@"\\SOMEMACHINE\DATA"))
     .Start();
 ```
 
 where `StoreInFileSystem` in this case configures Rebus to store data as files on a network share somewhere.
 
-Rebus comes with built-in data bus data storage options for SQL Server, an in-memory storage (useful for testing), and a storage implementation that uses Azure blobs.
+Rebus comes with built-in data bus data storage options for FileSystem, SQL Server, an in-memory storage (useful for testing), and a storage implementation that uses Azure blobs.
 
 ## How is it used?
 
