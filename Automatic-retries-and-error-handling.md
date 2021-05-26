@@ -14,7 +14,7 @@ Configure.With(...)
     .(...)
 ```
 
-some time during the configuration spell. This requires the [Rebus TransactionScope](https://www.nuget.org/packages/Rebus.TransactionScope/) package (and at least .NET 4.5.1, because that's required in order for the ambient transaction to flow properly to continuations when you `await` something.
+some time during the configuration spell. This requires the [Rebus TransactionScopes](https://www.nuget.org/packages/Rebus.TransactionScopes/) package (and at least .NET 4.5.1, because that's required in order for the ambient transaction to flow properly to continuations when you `await` something.
 
 ## How to diagnose what went wrong?
 
