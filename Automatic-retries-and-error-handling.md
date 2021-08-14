@@ -61,7 +61,7 @@ Configure.With(...)
     .Options(b => b.SimpleRetryStrategy(secondLevelRetriesEnabled: true))
     .(...)
 ```
-which causes a failed message to be dispatched as a `IFailed<TMessage>` () when it has failed too many times. This way, message handlers can customize error handling like this:
+which causes a failed message to be dispatched as a `IFailed<TMessage>` when it has failed too many times. This way, message handlers can customize error handling like this:
 
 ```csharp
 public class SomeHandler : IHandleMessages<DoStuff>, IHandleMessages<IFailed<DoStuff>>
