@@ -149,3 +149,23 @@ Note how `MarkAsComplete()` is called when the saga is complete - this will allo
 The term is stolen from a paper on long-lived transactions in a database context, and it is not entirely accurate according to the original definition because the Rebus/NServiceBus implementations don't require you to implement any kind of rollback/compensating actions in the case where there's deviance from the sunshine scenario. 
 
 It's probably just called "Saga" because it sounds cool, way better than "Workflow", "Process Manager", etc. It does, however, correspond pretty accurately to the [process manager as defined by Gregory Hohpe](http://eaipatterns.com/ProcessManager.html).
+
+## More stuff
+
+### Correlation by other things
+
+In the example shown above, we're using properties of incoming messages to correlated with our saga data, i.e. like this:
+```csharp
+config.Correlate<CustomerCreated>(m => m.CustomerId, d => d.CrmCustomerId);
+```
+Since the first function (`m => m.CustomerId`) is just an ordinary `Func<TMessage, object>`, you can do anything C# will allow in there, e.g. like
+```csharp
+config.Correlate<CustomerCreated>(m => $"{m.SomeProperty}/{m.AnotherProperty}", d => d.CorrelationId);
+```
+to concatenate properties `SomeProperty` and `AnotherProperty` of incoming messages and using that as the correlation ID.
+
+### Initiating with multiple message types
+
+While a saga handler must have at least one `IAmInitiatedBy<TMessage>` on it to be able to have new instances created, it's totally possible (and often very desirable) to have the saga handler implement multiple `IAmInitiatedBy<TMessage>`s, thus making it possible to relax the assumption that one specific message type is received first.
+
+In some cases, saga handler will even implement `IAmInitiatedBy<TMessage>` for all message types it can handle, because then it can be made tolerant towards receiving messages in any order.
