@@ -31,7 +31,7 @@ There might be a problem, however, if the external web service is a command proc
 
 So, in case your external web service does not provide a mechanism to implement idempotency, then the external party has a problem. And that's a fact, so you might as well just tell them that either:
 
-* they go a implement idempotency, or
+* they go and implement idempotency, or
 * they take reponsibility if they receive the same order twice
 
 It's their call.
