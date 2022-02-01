@@ -12,11 +12,40 @@ Rebus sets the peek lock timeout to 5 minutes, which is currently the maximum su
 
 If you need longer time to finish your work, you can enable Rebus' automatic peek lock renewal like this:
 ```csharp
-    Configure.With(...)
-        .Transport(t => t.UseAzureServiceBus(connectionString, "queue")
-                         .AutomaticallyRenewPeekLock())
-        .(...)
+Configure.With(...)
+    .Transport(t => t.UseAzureServiceBus(connectionString, "queue")
+                     .AutomaticallyRenewPeekLock())
+    .(...)
 ```
 which will cause Rebus to create an async timer along with every received message, allowing the peek lock to be periodically renewed while you work on the message.
 
 **Caution**: Long-running message handlers should generally be avoided because it will be hard to determine from the outside whether something is wrong or if everything is chugging along nicely. Therefore, if you can, prefer to break down your work into several smaller bits which can complete/fail/be retried individually.
+
+## How Rebus uses Azure Service Bus topics and queues
+
+Rebus has a pretty rigid way of using Azure Service Bus' entities (i.e. topics, queues, and subscription), so if you want to do some very custom stuff (i.e. like filtering messages at the subcription level, receiving messages directly from topics or subscription, or some other weird stuff like that), then Rebus' official Azure Service Bus integration might not be your cup of tea.
+
+Here's how it works: Each Rebus instance capable of consuming messages does so by receiving them from its input queue. When it subscribes to something, it does so by ensuring that the relevant topic exists, and then it creates a subscription beneath that topic configured to forward recevied messages to the subscriber's input queue.
+
+Consider a case where two Rebus instances with queues "subscriber1", and "subscriber2" both subscribe to the "something_happened" topic. The following entities will be created:
+
+```
+    subscriber1                          subscriber1
+ x─────────────────┐x      Forward To  ┌──────────────┐
+│                  │ │ ◄───────────────┤              │
+│                  │ │                 │              │◄────────────┐something_happened
+ x─────────────────┘x                  └──────────────┘             │  ┌──────┐
+                                                                    │  │      │
+                                                                    │  │      │
+    subscriber2                          subscriber2                │  │      │
+x──────────────────┐x      Forward To  ┌──────────────┐             │  └──────┘
+│                  │ │ ◄───────────────┤              │◄────────────┘
+│                  │ │                 │              │                    ▲
+x──────────────────┘x                  └──────────────┘                    │
+                                                                           │
+        ▲                                      ▲                          topic
+        │                                      │
+        │                                      │
+     queues                              subscriptions
+```
+
