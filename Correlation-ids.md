@@ -31,7 +31,9 @@ public class SomeMessageHandler : IHandleMessages<SomeMessage>
 
 	public async Task Handle(SomeMessage message)
 	{
-		using var _ = LogContext.PushProperty("CorrelationId", messageContext.Headers.GetValue(Headers.CorrelationId));
+		var correlationId = messageContext.Headers.GetValue(Headers.CorrelationId);
+		
+		using var _ = LogContext.PushProperty("CorrelationId", correlationId);
 
 		// do your thing here
 	}
