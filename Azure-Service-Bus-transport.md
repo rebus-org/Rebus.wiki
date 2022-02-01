@@ -23,9 +23,13 @@ which will cause Rebus to create an async timer along with every received messag
 
 ## How Rebus uses Azure Service Bus topics and queues
 
-Rebus has a pretty rigid way of using Azure Service Bus' entities (i.e. topics, queues, and subscription), so if you want to do some very custom stuff (i.e. like filtering messages at the subcription level, receiving messages directly from topics or subscription, or some other weird stuff like that), then Rebus' official Azure Service Bus integration might not be your cup of tea.
+Rebus has a pretty rigid way of using Azure Service Bus' entities (i.e. topics, queues, and subscription), so if you want to do some very custom stuff (i.e. like filtering messages at the subcription level, receiving messages directly from topics or subscriptions, or some other weird stuff like that), then Rebus' official Azure Service Bus integration might not be your cup of tea.
 
-Here's how it works: Each Rebus instance capable of consuming messages does so by receiving them from its input queue. When it subscribes to something, it does so by ensuring that the relevant topic exists, and then it creates a subscription beneath that topic configured to forward recevied messages to the subscriber's input queue.
+If you're into a sensible, simple, and consistent approach, then I think you'll find Rebus' implementation pretty neat.
+
+Here's how it works: Each Rebus instance capable of consuming messages does so by receiving them from its input queue. This is just how it works: Rebus will never receive anything from more than 1 queue.
+
+However, when it subscribes to something, it does so by ensuring that the relevant topic exists, and then it creates a subscription beneath that topic, **configured to forward recevied messages to the subscriber's input queue**, effectively binding the topic to the queue.
 
 Consider a case where two Rebus instances with queues "subscriber1", and "subscriber2" both subscribe to the "something_happened" topic. The following entities will be created:
 
@@ -33,10 +37,10 @@ Consider a case where two Rebus instances with queues "subscriber1", and "subscr
     subscriber1                          subscriber1
  x─────────────────┐x      Forward To  ┌──────────────┐
 │                  │ │ ◄───────────────┤              │
-│                  │ │                 │              │◄────────────┐something_happened
+│                  │ │                 │              │◄────────────┐    something_happened
  x─────────────────┘x                  └──────────────┘             │  ┌──────┐
                                                                     │  │      │
-                                                                    │  │      │
+                                                                    │──│      │
     subscriber2                          subscriber2                │  │      │
 x──────────────────┐x      Forward To  ┌──────────────┐             │  └──────┘
 │                  │ │ ◄───────────────┤              │◄────────────┘
@@ -49,3 +53,6 @@ x──────────────────┘x                  └
      queues                              subscriptions
 ```
 
+When a publisher then publishes a messages to the "something_happened" topic, the subscriptions "subscribe1" and "subscriber2" will get to process it, and they will both be configured to forward the message to each their respective queue.
+
+This is also very analoguous to how RabbitMQ topic exchanges work.
