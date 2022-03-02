@@ -8,21 +8,20 @@ So, basically you can start a full bus running on in-mem persistence all the way
 [Test]
 public void MyTest()
 {
-    using (var activator = new BuiltinHandlerActivator())
-    {
-        var bus = Configure.With(activator)
-            .Transport(t => t.UseInMemoryTransport(new InMemNetwork(), "queue-name"))
-            .Subscriptions(s => s.StoreInMemory())
-            .Sagas(s => s.StoreInMemory())
-            .Timeouts(t => t.StoreInMemory())
-            .Start();
+    using var activator = new BuiltinHandlerActivator();
 
-        // exercise bus here
-    }
+    var bus = Configure.With(activator)
+        .Transport(t => t.UseInMemoryTransport(new InMemNetwork(), "queue-name"))
+        .Subscriptions(s => s.StoreInMemory())
+        .Sagas(s => s.StoreInMemory())
+        .Timeouts(t => t.StoreInMemory())
+        .Start();
+
+    // exercise bus here
 }
 ```
 
-If you let two bus instances share the `InMemNetwork` passed to `UseInMemoryTransport`, they can communicate, so that's how you can run realistic integration tests on your build server without any message broker available, and without the concurrency problems that that would incur. 
+If you let two bus instances share the `InMemNetwork` passed to `UseInMemoryTransport`, they can communicate, so that's how you can run realistic integration tests on your build server without any message broker available, and without the concurrency and state management problems that that would incur. 
 
 Similarly, if you pass an `InMemorySubscriberStore` instance to `StoreInMemory` under the `Subscriptions` configurer, you can integration test a simple `System.String` pub/sub scenario like this:
 
