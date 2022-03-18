@@ -58,6 +58,25 @@ public async Task SubscriberGetsPublishedStrings()
 
 in this case using a `ManualResetEvent` to block and wait for the subscriber to receive the published string, failing with an `AssertionException` if it's not received within a 5 s timeout.
 
+Another great option is to use the [Hypothesist](https://github.com/riezebosch/hypothesist) asynchronous assertion framework with a provided [adapter for Rebus](https://github.com/riezebosch/hypothesist/tree/main/Rebus):
+
+```csharp
+[Test]
+public async Task SubscriberGetsPublishedStrings()
+{
+    // Arrange
+    var hypothesis = Hypothesis.For<string>()
+        .Any(x => x == "HEJ MED DIG MIN VEN"); // hypothesist for async assertions
+
+    using var activator = new BuiltinHandlerActivator()
+        .Register(hypothesis.AsHandler);       // adapater to register the hypothesis as handler
+
+    // remaining setup equals previous example, except for the manual reset event.
+
+    await hypothesis.Validate(TimeSpan.FromSeconds(5));
+}
+```
+
 While this might seem fairly straightforward, here's a little word of warning: Writing integration tests like this can quickly become complicated, so my advice is to exercise the same amount of care and discipline as you would with your production code. But that actually holds for all of your testing code – the same patterns and anti-patterns apply there too, because why wouldn't they? 😉
 
 One of the important distinctions to make early on in my experience, is between code that would want to share between your system and your tests, and code you want to be able to swap out with test code, like the example above.
