@@ -9,8 +9,7 @@ So, basically you can start a full bus running on in-mem persistence all the way
 public void MyTest()
 {
     using var activator = new BuiltinHandlerActivator();
-
-    var bus = Configure.With(activator)
+    using var bus = Configure.With(activator)
         .Transport(t => t.UseInMemoryTransport(new InMemNetwork(), "queue-name"))
         .Subscriptions(s => s.StoreInMemory())
         .Sagas(s => s.StoreInMemory())
@@ -32,29 +31,28 @@ public async Task SubscriberGetsPublishedStrings()
     var network = new InMemNetwork();
     var subscriberStore = new InMemorySubscriberStore();
 
-    using (var publisherActivator = new BuiltinHandlerActivator())
-    using (var subscriberActivator = new BuiltinHandlerActivator())
-    using (var eventWasReceived = new ManualResetEvent(initialState: false))
-    {
-        var publisher = Configure.With(publisherActivator)
-            .Transport(t => t.UseInMemoryTransport(network, "publisher"))
-            .Subscriptions(s => s.StoreInMemory(subscriberStore))
-            .Start();
+    using var publisherActivator = new BuiltinHandlerActivator();
+    using var subscriberActivator = new BuiltinHandlerActivator();
+    using var eventWasReceived = new ManualResetEvent(initialState: false);
 
-        subscriberActivator.Handle<string>(async message => eventWasReceived.Set());
+    using var publisher = Configure.With(publisherActivator)
+        .Transport(t => t.UseInMemoryTransport(network, "publisher"))
+        .Subscriptions(s => s.StoreInMemory(subscriberStore))
+        .Start();
 
-        var subscriber = Configure.With(subscriberActivator)
-            .Transport(t => t.UseInMemoryTransport(network, "subscriber"))
-            .Subscriptions(s => s.StoreInMemory(subscriberStore))
-            .Start();
+    subscriberActivator.Handle<string>(async message => eventWasReceived.Set());
 
-        await subscriber.Subscribe<string>();
+    var subscriber = Configure.With(subscriberActivator)
+        .Transport(t => t.UseInMemoryTransport(network, "subscriber"))
+        .Subscriptions(s => s.StoreInMemory(subscriberStore))
+        .Start();
 
-        await publisher.Publish("HEJ MED DIG MIN VEN");
+    await subscriber.Subscribe<string>();
 
-        Assert.That(eventWasReceived.WaitOne(TimeSpan.FromSeconds(5)), Is.True, 
-            "Did not receive the published event within 5 s timeout");
-    }
+    await publisher.Publish("HEJ MED DIG MIN VEN");
+
+    Assert.That(eventWasReceived.WaitOne(TimeSpan.FromSeconds(5)), Is.True, 
+        "Did not receive the published event within 5 s timeout");
 }
 ```
 
