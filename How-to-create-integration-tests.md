@@ -35,7 +35,7 @@ public async Task SubscriberGetsPublishedStrings()
     using var subscriberActivator = new BuiltinHandlerActivator();
     using var eventWasReceived = new ManualResetEvent(initialState: false);
 
-    using var publisher = Configure.With(publisherActivator)
+    using var publisher = Configure.With(publisherActivator) // rebus v7+: Configure.OneWayClient()
         .Transport(t => t.UseInMemoryTransport(network, "publisher"))
         .Subscriptions(s => s.StoreInMemory(subscriberStore))
         .Start();
