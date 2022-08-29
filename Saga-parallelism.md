@@ -17,4 +17,4 @@ Configure.With(...)
 
 This will enable an incoming message middleware that grabs locks on each (saga type, correlation property name, correlation property value) tuple relevant for the incoming message – possibly waiting for the locks to become available – before creating/loading the saga data.
 
-This way, exclusive access is guaranteed bus this particular bus instance.
+This way, exclusive access is guaranteed for this particular bus instance.
