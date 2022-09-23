@@ -88,6 +88,7 @@ Here's a couple of things that you might want to read:
 * [[Message compression and encryption]]
 * [[Transactions]]
 * [[Message auditing]]
+* [[Saga auditing]]
 * [[How does Rebus compare to other .NET service buses?]]
 
 # Scenarios
