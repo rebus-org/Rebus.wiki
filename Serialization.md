@@ -16,18 +16,22 @@ This might be a reason why you will not be satisfied with the builtin JSON seria
 
 If you want to select another serializer, bring in one of the several serialization packages - e.g. [`Rebus.NewtonsoftJson`](https://www.nuget.org/packages/Rebus.NewtonsoftJson/):
 
-    // use your own awesome settings here
-    var settings = new JsonSerializerSettings { ... }
-    
-    Configure.With(...)
-        .Serialization(s => s.UseNewtonsoftJson(settings))
-        //...
+```csharp
+// use your own awesome settings here
+var settings = new JsonSerializerSettings { ... }
+
+Configure.With(...)
+    .Serialization(s => s.UseNewtonsoftJson(settings))
+    //...
+```
 
 or [`Rebus.Protobuf`](https://www.nuget.org/packages/Rebus.Protobuf/)
 
-    Configure.With(...)
-        .Serialization(s => s.UseProtobuf())
-        //...
+```csharp
+Configure.With(...)
+    .Serialization(s => s.UseProtobuf())
+    //...
+```
 
 or whichever serializer you choose.
 
