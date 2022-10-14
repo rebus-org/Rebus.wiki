@@ -12,17 +12,23 @@ Generally, the best way to deal with message redeliveries is to make the process
 
 Natural idempotence arises when the processing of a message consists of calling an idempotent method on a domain object, like 
 
-    obj.MarkAsDeleted();
+```csharp
+obj.MarkAsDeleted();
+```
 
 or
 
-    obj.UpdatePeriod(message.NewPeriod);
+```csharp
+obj.UpdatePeriod(message.NewPeriod);
+```
 
 or something like that, or if the processing of the message is of the upsert type, e.g. like
 
-    var itemRows = message.Items.Select(i => new ItemRow(i.Id, i.Name));
+```csharp
+var itemRows = message.Items.Select(i => new ItemRow(i.Id, i.Name));
 
-    await debaser.Upsert(itemRows);
+await debaser.Upsert(itemRows);
+```
 
 (in this case using the nifty [Debaser](https://github.com/rebus-org/Debaser) library to do that, but some manually written SQL with appropriate unique constraints can do the trick too...)
 
@@ -34,32 +40,34 @@ Another way of making message processing idempotent, is to simply track IDs of p
 
 Assuming that you are keeping track of message IDs by using an `IMessageTracker` that uses the same transactional data store as the rest of your work, your code might look somewhat like this:
 
-    readonly IMessageContext _messageContext;
-    readonly IMessageTracker _messageTracker;
+```csharp
+readonly IMessageContext _messageContext;
+readonly IMessageTracker _messageTracker;
 
-    public SomeMessageHandler(IMessageContext messageContext, IMessageTracker messageTracker)
+public SomeMessageHandler(IMessageContext messageContext, IMessageTracker messageTracker)
+{
+    _messageContext = messageContext;
+    _messageTracker = messageTracker;
+}
+
+public async Task Handle(SomeMessage message) 
+{
+    var messageId = _messageContext.Headers[Headers.MessageId];
+
+    if (await _messageTracker.HasProcessed(messageId))
     {
-        _messageContext = messageContext;
-        _messageTracker = messageTracker;
+        // REMEMBER TO SEND/PUBLISH ANY OUTGOING MESSAGES AGAIN
+        // IN HERE!
+        return;
     }
 
-    public async Task Handle(SomeMessage message) 
-    {
-        var messageId = _messageContext.Headers[Headers.MessageId];
+    // do the work here
+    // ...
 
-        if (await _messageTracker.HasProcessed(messageId))
-        {
-            // REMEMBER TO SEND/PUBLISH ANY OUTGOING MESSAGES AGAIN
-            // IN HERE!
-            return;
-        }
-
-        // do the work here
-        // ...
-
-        // remember that this message has been processed
-        await _messageTracker.MarkAsProcessed(messageId);
-    }
+    // remember that this message has been processed
+    await _messageTracker.MarkAsProcessed(messageId);
+}
+```
 
 It is of course crucial that the `IMessageTracker`'s underlying data store supports unique constraints on the message IDs passed to it, and it must use the same transaction as the rest of your work.
 
@@ -71,24 +79,32 @@ An idempotent sagas simply stores IDs of all handled messages, and it contains a
 
 You create an idempotent saga by first enabling the feature:
 
-    .Options(o =>
-    {
-        o.EnableIdempotentSagas();
-    })
+```csharp
+.Options(o =>
+{
+    o.EnableIdempotentSagas();
+})
+```
 
 and then your saga handler must be derived from `IdempotentSaga<>` like this:
 
-    public class MySaga : IdempotentSaga<MySagaData>, ...
-    {
-        ...
-    }
+```csharp
+public class MySaga : IdempotentSaga<MySagaData>, ...
+{
+    ...
+}
+```
 
 and your saga data must be derived from `IdempotentSagaData` like this:
 
-    public class MySagaData : IdempotentSagaData
-    {
-        //.. add your own stuff here
-    }
+```csharp
+public class MySagaData : IdempotentSagaData
+{
+    //.. add your own stuff here
+}
+```
+
+When using idempotent sagas, it's important that they have a limited lifetime (or, more specifically: Send a limited number of outgoing messages!), because they will store all of them as part of the saga data.
 
 ## Do not forget this!
 
