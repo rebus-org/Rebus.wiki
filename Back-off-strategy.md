@@ -21,7 +21,7 @@ Configure.With(...)
     .Start();
 ```
 
-and you can even replace the back-off strategy completely by registering your own `ISyncBackoffStrategy` like so:
+and you can even replace the back-off strategy completely by registering your own `IBackoffStrateg` like so:
 
 ```csharp
 Configure.With(...)
