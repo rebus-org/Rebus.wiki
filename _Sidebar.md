@@ -49,6 +49,7 @@ Areas
 * [[Saga parallelism]]
 * [[Transport message forwarding]]
 * [[Testing]]
+* [[Outbox]]
 
 Transports (not a full list)
 
