@@ -75,7 +75,25 @@ It is of course crucial that the `IMessageTracker`'s underlying data store suppo
 
 When you are using processing managers a.k.a. "sagas", you often want to make them idempotent. This can be done quite easily with Rebus, because it has the concept of "idempotent sagas".
 
-An idempotent sagas simply stores IDs of all handled messages, and it contains an outbox of all sent/published messages, meaning that the saga itself is capable of handling all the tricky bits associated with a redelivered message.
+An idempotent saga simply stores IDs of all handled messages, and it contains an outbox of all sent/published messages, meaning that the saga itself is capable of handling all the tricky bits associated with a redelivered message.
+
+⚠️ A word of warning though: Since the idempotent saga stores an outbox of outgoing messages, if you call `MarkAsComplete()` then that outbox will be DELETED ALONG WITH THE SAGA DATA. So you should NOT rely on the outbox when completing the saga! IOW you should never
+
+```csharp
+// ❗❗❗
+await bus.Send(aMessage);
+// and
+MarkAsComplete();
+// ❗❗❗
+```
+in the same handler, please mark the saga as complete with a separate message:
+
+```csharp
+await bus.Send(aMessage);
+await bus.SendLocal(new MarkSagaAsComplete(Data.Id));
+```
+
+(of course handling the `MarkSagaAsComplete` message simply by calling `MarkAsComplete()`).
 
 You create an idempotent saga by first enabling the feature:
 
