@@ -38,7 +38,7 @@ Configure.With(<1>)
 if you're not using the service provider, where 
 
 1. would be either Rebus' [`BuiltinHandlerActivator`](https://github.com/rebus-org/Rebus/blob/master/Rebus/Activation/BuiltinHandlerActivator.cs) or a "container adapter" (i.e. a bridge to your favorite IoC container)
-2. would depend on which transport you intended to use – e.g. if you `Install-Package Rebus.Msmq`, an extension method would be available so you could do this: `.Transport(t => t.UseMsmq("my-queue"))`
+2. would depend on which transport you intended to use – e.g. if you `Install-Package Rebus.AzureServiceBus`, an extension method would be available so you could do this: `.Transport(t => t.UseAzureServiceBus(connectionString, "my-queue"))`
 3. would be zero or more additional configuration extensions
 
 and then the bus would be started.
