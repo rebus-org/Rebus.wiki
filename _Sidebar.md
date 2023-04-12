@@ -50,6 +50,7 @@ Areas
 * [[Transport message forwarding]]
 * [[Testing]]
 * [[Outbox]]
+* [[Startup/shutdown]]
 
 Transports (not a full list)
 
