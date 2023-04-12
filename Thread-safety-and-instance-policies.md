@@ -14,7 +14,9 @@ If you have more than one input queue (i.e. you're hosting multiple endpoints) i
 
 # Disposal
 
-When you create a bus instance using the `Configure.With(...)` syntax, you will most likely be using an IoC container via one of the adapters provided by Rebus.
+When you create a bus instance using the `Configure.With(...)` syntax, you will most likely be using an IoC container via one of the adapters provided by Rebus. 
+
+If you're using Microsoft's hosting model, you'll most likely want to use the [Rebus.ServiceProvider](https://www.nuget.org/packages/Rebus.ServiceProvider) package and initiate the configuration by calling `services.AddRebus(...);`
 
 The configuration API will insert the bus instance (an instance of a class that implements `IBus`) into the container as a singleton, _and it will do so in a way that ensures that the bus is disposed when the container is disposed_. This means that you should be sure to dispose the container when your application exists.
 
