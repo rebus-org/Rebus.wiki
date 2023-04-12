@@ -27,6 +27,6 @@ Rebus' default serializer, the built-in JSON serializer, is nice enough to do th
 
 ### Example
 
-This message is a simple class called `Work` containing a single integer value `MessageId` - it's been sent from a one-way client (i.e. there's no `rbs2-return-address` header for replies), and the message body is UTF8-encoded JSON.
+This message is a simple class called `Work` containing an integer value `WorkId` and an array of strings named `SomeValues` - it's been sent from a one-way client (i.e. there's no `rbs2-return-address` header for replies), and the message body is UTF8-encoded JSON.
 
 ![image](https://user-images.githubusercontent.com/32968/85919163-32b4ad80-b869-11ea-9e6f-16834f1a979c.png)
