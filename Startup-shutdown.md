@@ -99,6 +99,8 @@ Some of these actions may/may not be surrounded by some kind of retry protocol, 
 
 With all of the official IoC container integration packages, Rebus will gracefully shut down when the container is disposed (this includes the scenario where you're integrating with Microsoft.Extensions.Hosting, using Rebus.ServiceProvider).
 
-How this is achieved varies a bit from container to container, because of differences in how they provide this ability – but you are guaranteed that the bus gets disposed properly when your container is disposed (or your Microsoft.Extensions.Hosting-based application shuts down).
+How this is achieved varies a bit from container to container, because of differences in how they provide this ability – but **you are guaranteed that the bus gets disposed properly when your container is disposed** (or your Microsoft.Extensions.Hosting-based application shuts down).
 
 When Rebus shuts down, it will stop receiving new messages, but messages already received will be processed and finished properly. By default, Rebus will allow for message handlers to keep running for up to 1 minute before killing them.
+
+Regardless of which transport you are using, any messages that might be prefetched (varies from transport to transport) will be attempted to be returned to the queue, so as to avoid having to wait for their lease to expire before they become visible again.
