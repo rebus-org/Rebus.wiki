@@ -104,3 +104,9 @@ How this is achieved varies a bit from container to container, because of differ
 When Rebus shuts down, it will stop receiving new messages, but messages already received will be processed and finished properly. By default, Rebus will allow for message handlers to keep running for up to 1 minute before killing them.
 
 Regardless of which transport you are using, any messages that might be prefetched (varies from transport to transport) will be attempted to be returned to the queue, so as to avoid having to wait for their lease to expire before they become visible again.
+
+
+
+## Errors during shutdown
+
+When asked to shut down, Rebus will in most cases only make "optimistic attempts" at the stuff that can fail. E.g. when making remote calls to abandon leases on messages, there's a risk that these calls may fail, and therefore these operations will not be retried (but the errors will be logged as either warnings or errors).
