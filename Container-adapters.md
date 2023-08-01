@@ -1,3 +1,30 @@
+## Microsoft's generic host
+
+Modern versions of .NET allow the use of Microsoft's generic hosting model, whereby most types of applications (console app, background service (Docker/Windows Service/whatever), web apps, etc) pretty much are initialized in the same way.
+
+Anywhere Microsoft's generic host ("Microsoft Extensions Hosting") is available, you can pull in [Rebus.ServiceProvider](https://www.nuget.org/packages/Rebus.ServiceProvider) (v8 or later) and have Rebus automatically integrate with the hosting environment by configuring it like this:
+
+```csharp
+services.AddRebus(
+    configure => configure
+        .Transport(t => t.Use(...))
+);
+```
+
+which should probably be considered "the contemporary way" of configuring Rebus. Initializing it this way ensures that Rebus is started/stopped at the right times and will resolve message handlers from the service provider.
+
+Btw. message handlers can be registered by going 
+
+```csharp
+services.AddRebusHandler<YourMessageHandler>();
+```
+
+
+Of course you might still want/need to initialize Rebus in other ways (e.g. in automated integration tests, one-off apps, or if you prefer other IoC containers), but for most scenarios, I recommend using [Rebus.ServiceProvider](https://www.nuget.org/packages/Rebus.ServiceProvider)
+
+
+## More about IoC containers
+
 Unless you're working with Rebus in one-way client mode (as described on [[Different bus modes]]), Rebus will be receiving messages and will at some point need to obtain a message handler instance to handle a message.
 
 Rebus will do that by asking the [[IHandlerActivator]] abstraction for handlers for the incoming message, and this is usually where you would use an implementation of that wraps an IoC container, a so-called "container adapter", to create the handler instances by delegating the instantiation to the IoC container.
