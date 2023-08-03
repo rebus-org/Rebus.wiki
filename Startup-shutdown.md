@@ -110,3 +110,30 @@ Regardless of which transport you are using, any messages that might be prefetch
 ## Errors during shutdown
 
 When asked to shut down, Rebus will in most cases only make "optimistic attempts" at the stuff that can fail. E.g. when making remote calls to abandon leases on messages, there's a risk that these calls may fail, and therefore these operations will not be retried (but the errors will be logged as either warnings or errors).
+
+
+
+## Doing stuff before shutting down
+
+If you have background tasks using Rebus, you might have a timing issue during shutdown.
+
+Let's say you have coded a background task that receives messages from some other kind of channel and then forwards them using Rebus, then it's totally possible that Rebus will be disposed BEFORE your background task gets disposed, which would cause it to get `ObjectDisposedException`s for a while until it itself gets shut down.
+
+When you have issues like that, you can solve it by hooking into Rebus' lifetime events and add a listener for the `BusDisposing` event, where you can then shut down your background job to prevent it from making use of Rebus after disposal. For example, you would configure Rebus like this:
+
+```csharp
+services.AddRebus(
+	(configure, provider) => configure
+		.(...)
+		.Options(o => {
+			o.Events(e => {
+				e.BusDisposing += () => {
+					var backgroundJob = provider.GetRequiredService<MyBackgroundJob>();
+
+					backgroundJob.Stop();
+				};
+			});
+		})
+);
+```
+
