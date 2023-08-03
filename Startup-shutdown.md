@@ -13,8 +13,8 @@ In that case, you'll most likely be using [Rebus.ServiceProvider](https://www.nu
 
 ```csharp
 services.AddRebus(
-	configure => configure
-		.Transport(...)
+    configure => configure
+        .Transport(...)
 );
 ```
 
@@ -22,16 +22,16 @@ In that case, you're encouraged to provide a value for the optional `onCreated` 
 
 ```csharp
 services.AddRebus(
-	configure => configure
-		.Transport(...),
+    configure => configure
+        .Transport(...),
 
-	onCreated: async bus => {
-		await Task.WhenAll(
-			bus.Subscribe<SomeEvent>(),
-			bus.Subscribe<AnotherEvent>(),
-			bus.Subscribe<LastEvent>()
-		);
-	}
+    onCreated: async bus => {
+        await Task.WhenAll(
+            bus.Subscribe<SomeEvent>(),
+            bus.Subscribe<AnotherEvent>(),
+            bus.Subscribe<LastEvent>()
+        );
+    }
 );
 ```
 
@@ -44,16 +44,16 @@ When working with some IoC containers, you'll configure Rebus by going
 
 ```csharp
 Configure.With(new SomeKindOfContainerAdapter(container))
-	.(...)
-	.Start();
+    .(...)
+    .Start();
 ```
 
 some place in your application during startup. Instead of calling `Start()` at the end, you can call `Create()` instead, which will return an `IBusStarter`:
 
 ```csharp
 var starter = Configure.With(new SomeKindOfContainerAdapter(container))
-	.(...)
-	.Create();
+    .(...)
+    .Create();
 ```
 
 which you may then use to do stuff before actually starting the bus. For example, you could do this:
@@ -62,9 +62,9 @@ which you may then use to do stuff before actually starting the bus. For example
 var bus = starter.Bus; //< this is a fully functional bus that has not yet been started
 
 Task.WaitAll(
-	bus.Subscribe<SomeEvent>(),
-	bus.Subscribe<AnotherEvent>(),
-	bus.Subscribe<LastEvent>()
+    bus.Subscribe<SomeEvent>(),
+    bus.Subscribe<AnotherEvent>(),
+    bus.Subscribe<LastEvent>()
 );
 
 // now start the bus
@@ -75,8 +75,8 @@ Another situation where you might want to delay starting the bus, is when you're
 
 ```csharp
 var starter = Configure.With(new SomeKindOfContainerAdapter(container))
-	.(...)
-	.Create();
+    .(...)
+    .Create();
 
 // fictional registration extensions
 container.RegisterRebusHandler<SomeHandler>();
@@ -123,17 +123,17 @@ When you have issues like that, you can solve it by hooking into Rebus' lifetime
 
 ```csharp
 services.AddRebus(
-	(configure, provider) => configure
-		.(...)
-		.Options(o => {
-			o.Events(e => {
-				e.BusDisposing += () => {
-					var backgroundJob = provider.GetRequiredService<MyBackgroundJob>();
+    (configure, provider) => configure
+        .(...)
+        .Options(o => {
+            o.Events(e => {
+                e.BusDisposing += () => {
+                    var backgroundJob = provider.GetRequiredService<MyBackgroundJob>();
 
-					backgroundJob.Stop();
-				};
-			});
-		})
+                    backgroundJob.Stop();
+                };
+            });
+        })
 );
 ```
 
