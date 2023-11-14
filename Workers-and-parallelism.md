@@ -5,13 +5,14 @@ Therefore – to avoid doing too much work – the "max parallelism" concept is 
 You can configure those options by going
 
 ```csharp
-Configure.With(...)
-    .(...)
-    .Options(o => {
-        o.SetNumberOfWorkers(1);
-        o.SetMaxParallelism(10);
-    })
-    .(...)
+services.AddRebus(
+    configure => configure
+        .(...)
+        .Options(o => {
+            o.SetNumberOfWorkers(1);
+            o.SetMaxParallelism(10);
+        })
+);
 ```
 Which values to use for the settings depends on the type of work you want to perform. The following are some reasonable settings that maybe can give you some food for thought:
 
@@ -22,12 +23,38 @@ Which values to use for the settings depends on the type of work you want to per
 
 Since the parallelism setting puts an absolute upper cap on how many messages can be handled in parallel, it does not make sense to set the parallelism lower than the number of threads. It does not create any problems on the other hand though, it is just a waste of resources.
 
+
 ## Defaults
 
 Rebus will default to **1 worker thread** and **a max parallelism of 5**.
+
 
 ## Worker threads
 
 Rebus will actually spawn the number of worker threads as dedicated threads. The threads will be used for polling the transport for messages.
 
 Depending on whether the transport is asynchronous or not, the continuation after having received a message will either execute on the worker thread or on the thread pool.
+
+Using dedicated worker threads is Rebus' default mode of operation. 
+
+
+## TPL-based workers
+
+Rebus also provides the options of using an alternative TPL-based worker factory, which will NOT spawn dedicated worker threads - instead, it will simply make a number of async calls to the transport.
+
+For this to work properly, the transport must support an API for proper, asynchronous receive (which most modern transports do - but, incidentally, which the MSMQ transport does NOT!).
+
+It can be enabled by going
+
+```csharp
+services.AddRebus(
+    configure => configure
+        .(...)
+        .Options(o => {
+            o.UseTplToReceiveMessages();
+        })
+);
+
+```
+
+When using the TPL-based worker factory, the parallelism setting becomes redundant - the "number of workers" will define how many parallel receive operations will be commenced, and thus how many messages can potentially end up being handled concurrently.
