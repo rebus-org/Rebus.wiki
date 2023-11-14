@@ -22,6 +22,8 @@ services.AddRebus(
 );
 ```
 
+The configuration extensions for all other Rebus serializer libraries follow the same pattern.
+
 
 ## Customizing JSON serialization
 
