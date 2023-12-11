@@ -32,7 +32,7 @@ You can configure the number of retries though - just do something like this:
 using Rebus.Retry.Simple;
 
 Configure.With(...)
-    .Options(b => b.SimpleRetryStrategy(maxDeliveryAttempts: 10))
+    .Options(b => b.RetryStrategy(maxDeliveryAttempts: 10))
     .(...)
 ```
 
@@ -46,7 +46,7 @@ By default, a queue named "error" will be used and will be automatically created
 using Rebus.Retry.Simple;
 
 Configure.With(...)
-    .Options(b => b.SimpleRetryStrategy(errorQueueAddress: "somewhere_else"))
+    .Options(b => b.RetryStrategy(errorQueueAddress: "somewhere_else"))
     .(...)
 ```
 
