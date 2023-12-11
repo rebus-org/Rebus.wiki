@@ -58,7 +58,7 @@ If you want to handle errors with your own logic when a message delivery has fai
 using Rebus.Retry.Simple;
 
 Configure.With(...)
-    .Options(b => b.SimpleRetryStrategy(secondLevelRetriesEnabled: true))
+    .Options(b => b.RetryStrategy(secondLevelRetriesEnabled: true))
     .(...)
 ```
 which causes a failed message to be dispatched as a `IFailed<TMessage>` when it has failed too many times. This way, message handlers can customize error handling like this:
