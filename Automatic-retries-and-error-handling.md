@@ -97,7 +97,35 @@ Since this is a fairly common thing to do, Rebus will automatically maintain a s
 
 _Please note that the transport message API (available via `bus.Advanced.TransportMessage` is used to defer the transport message in its entirety, preserving all of its original headers (including its message ID)_.
 
+### Exception Information
 
+The second-level retry class `IFailed<TMessage>` contains information about the exception(s) causing the initial error in one or more `ExceptionInfo` objects.  By default, these objects are easily serializable for the purpose of distributed error tracking.  If you need more detailed metadata about the error(s) and/or access to the original exception, you may need to implement your own `IExceptionInfoFactory`.  This factory controls how `ExceptionInfo` objects are created from `Exception`s.
+
+The easiest option is to make use of the included `InMemExceptionInfoFactory`, which creates `InMemExceptionInfo` objects that provide access to the raw exception.  Configure this class with the following directive at bus creation:
+
+```cs
+Configure.With(activator)
+         .Errors(e => e.UseInMemExceptionInfos())
+```
+
+Then, when handling an `IFailed<TMessage>`, access the original exceptions like this:
+
+```cs
+public async Task Handle(IFailed<DoStuff> failure)
+{
+    var exceptions = failure.Exceptions.Select(ei => ei.ConvertTo<InMemExceptionInfo>());
+}
+```
+
+For more customized exception handling, implement your own `IExceptionInfoFactory` and then register it like this at bus creation time:
+
+```cs
+Configure.With(activator)
+         .Errors(e => e.OtherService<IExceptionInfoFactory>()
+                       .Register(ctx => new FancyExceptionInfoFactory()))
+```
+
+Then in your handlers, use `ConvertTo<TExceptionInfo>()` as shown above.
 
 ## A word of warning
 
