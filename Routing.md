@@ -30,10 +30,12 @@ On top of this mechanism, Rebus enables you to route your messages _based on the
 In order to configure the type-based routing, you use the `Routing` part of the configurer, like so:
 
 ```csharp
-Configure.With(...)
-    .(...)
-    .Routing(r => r.TypeBased())
-    .(...);
+services.AddRebus(
+    configure => configure
+        .(...)
+        .Routing(r => r.TypeBased())
+        .(...)
+);
 ```
 
 The `TypeBased()` configuration extension above can then be fluently built upon with more extension methods, e.g. like so:
