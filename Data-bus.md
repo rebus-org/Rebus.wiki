@@ -13,15 +13,16 @@ This way, whoever gets the claim check will be able to retrieve the full payload
 Simply use the `.DataBus()` method on the configurer and build further on it to select a way to store data, like so:
 
 ```csharp
-Configure.With(...)
-    .(...)
-    .DataBus(d => d.StoreInFileSystem(@"\\SOMEMACHINE\DATA"))
-    .Start();
+services.AddRebus(
+    configure => configure
+        .(...)
+        .DataBus(d => d.StoreInFileSystem(@"\\SOMEMACHINE\DATA"))
+    );
 ```
 
 where `StoreInFileSystem` in this case configures Rebus to store data as files on a network share somewhere.
 
-Rebus comes with built-in data bus data storage options for FileSystem, SQL Server, an in-memory storage (useful for testing), and a storage implementation that uses Azure blobs.
+Rebus comes with built-in data bus data storage options for FileSystem, SQL Server, an in-memory storage (useful for testing), and a storage implementation that uses Azure blobs (some of which require including additional NuGet packages, e.g. like [Rebus.SqlServer](https://www.nuget.org/packages/Rebus.SqlServer) or [Rebus.AzureBlobs](https://www.nuget.org/packages/Rebus.AzureBlobs))
 
 ## How is it used?
 
@@ -96,3 +97,24 @@ By default, the data bus will provide the following metadata fields:
 * `Rbs2DataBusLength`: Length (in bytes) of the stored data
 * `Rbs2DataBusSaveTime`: ISO8601-encoded time of when the data was saved
 * `Rbs2DataBusReadTime`: ISO8601-encoded time of when the data was last read (updated on every commenced read operation of the payload, absent when the data has not been read yet)
+
+
+## Transparent mode
+
+If your messages are just fairly big (too big to put in a transport message, but not too big to serialize using your chosen serializer) then you may want to use "transparent mode" where Rebus simply transfers the whole message payload as an attachment if it's bigger than a configured threshold.
+
+You enable this by doing something like this:
+
+```csharp
+services.AddRebus(
+    configure => configure
+        .(...)
+        .DataBus(d => {
+            d.StoreInFileSystem(@"\\SOMEMACHINE\DATA");
+            d.SendBigMessagesAsAttachments(bodySizeThresholdBytes: 200 * 1024);
+        })
+    );
+```
+
+which in this case will send all messages whose serialized bodies exceed 200 kB as an attachment.
+
