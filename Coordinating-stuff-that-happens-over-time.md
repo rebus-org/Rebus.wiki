@@ -168,6 +168,6 @@ While a saga handler must have at least one `IAmInitiatedBy<TMessage>` on it to 
 
 In some cases, saga handler will even implement `IAmInitiatedBy<TMessage>` for all message types it can handle, because then it can be made tolerant towards receiving messages in any order.
 
-### Note
+## Note
 
 Please mind that correlation ID used in Saga is a separate concept and is NOT related to correlation ID of a message described here: [[Correlation ids]]
