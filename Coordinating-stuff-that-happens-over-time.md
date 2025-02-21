@@ -73,8 +73,8 @@ public class CollectLegalInfoSaga : Saga<CollectLegalInfoSagaData>,
         config.Correlate<CustomerCreated>(m => m.CustomerId, d => d.CrmCustomerId);
 
         // ensure proper correlation for the other messages
-        config.Correlate<LegalInfoAcquiredInFirstSystem>(m => m.CorrId, d => d.CrmCustomerId);
-        config.Correlate<LegalInfoAcquiredInSecondSystem>(m => m.CorrId, d => d.CrmCustomerId);
+        config.Correlate<LegalInfoAcquiredInFirstSystem>(m => m.CrmCustomerId, d => d.CrmCustomerId);
+        config.Correlate<LegalInfoAcquiredInSecondSystem>(m => m.CrmCustomerId, d => d.CrmCustomerId);
     }
 
     (...)
@@ -98,17 +98,15 @@ public async Task Handle(CustomerCreated customerCreated)
 
      // command that legal information be acquired for the customer
      await bus.Send(new AcquireLegalInformationFromFirstSystem { 
-         CrmCustomerId = Data.CrmCustomerId,
-         CorrId = Data.CrmCustomerId
+         CrmCustomerId = Data.CrmCustomerId
      });
      await bus.Send(new AcquireLegalInformationFromSecondSystem {
-         CrmCustomerId = Data.CrmCustomerId,
-         CorrId = Data.CrmCustomerId
+         CrmCustomerId = Data.CrmCustomerId
      });
 }
 ```
 
-This handler method ensures, by checking `IsNew`, that we're guaranteed to have only one single instance of the saga for each customer ID running. Then, it saves the ID of the newly created customer and goes on to send requests to the two legal systems, providing the ID of the customer to check, and then, because our use of the request/reply pattern obligate a correlation ID, it supplies the customer ID to be used to correlate replies with the saga.
+This handler method ensures, by checking `IsNew`, that we're guaranteed to have only one single instance of the saga for each customer ID running. Then, it saves the ID of the newly created customer and goes on to send requests to the two legal systems, providing the ID of the customer to check, and then, because our use of the request/reply pattern obligate a correlation ID, it supplies the customer ID to be used to correlate replies with the saga. [[Note]](#Note)
 
 And then, the saga should be able to handle the two responses:
 
@@ -162,10 +160,14 @@ Since the first function (`m => m.CustomerId`) is just an ordinary `Func<TMessag
 ```csharp
 config.Correlate<CustomerCreated>(m => $"{m.SomeProperty}/{m.AnotherProperty}", d => d.CorrelationId);
 ```
-to concatenate properties `SomeProperty` and `AnotherProperty` of incoming messages and using that as the correlation ID.
+to concatenate properties `SomeProperty` and `AnotherProperty` of incoming messages and using that as the correlation ID [[Note]](#Note)
 
 ### Initiating with multiple message types
 
 While a saga handler must have at least one `IAmInitiatedBy<TMessage>` on it to be able to have new instances created, it's totally possible (and often very desirable) to have the saga handler implement multiple `IAmInitiatedBy<TMessage>`s, thus making it possible to relax the assumption that one specific message type is received first.
 
 In some cases, saga handler will even implement `IAmInitiatedBy<TMessage>` for all message types it can handle, because then it can be made tolerant towards receiving messages in any order.
+
+### Note
+
+Please mind that correlation ID used in Saga is a separate concept and is NOT related to correlation ID of a message described here: https://github.com/rebus-org/Rebus/wiki/Correlation-ids
