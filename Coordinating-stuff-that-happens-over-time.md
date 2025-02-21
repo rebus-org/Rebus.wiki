@@ -170,4 +170,4 @@ In some cases, saga handler will even implement `IAmInitiatedBy<TMessage>` for a
 
 ### Note
 
-Please mind that correlation ID used in Saga is a separate concept and is NOT related to correlation ID of a message described here: https://github.com/rebus-org/Rebus/wiki/Correlation-ids
+Please mind that correlation ID used in Saga is a separate concept and is NOT related to correlation ID of a message described here: [[Correlation ids]]
