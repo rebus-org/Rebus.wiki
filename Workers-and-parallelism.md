@@ -38,6 +38,28 @@ Depending on whether the transport is asynchronous or not, the continuation afte
 Using dedicated worker threads is Rebus' default mode of operation. 
 
 
+## Changing number of workers
+
+At runtime, you can change the number of workers by obtaining Rebus' advanced workers API via `bus.Advanced.Workers` and calling `SetNumberOfWorkers` on it, e.g. like
+
+```csharp
+bus.Advanced.Workers.SetNumberOfWorkers(1);
+```
+
+to set it to 1, or even
+
+```csharp
+bus.Advanced.Workers.SetNumberOfWorkers(0);
+```
+
+to stop message processing.
+
+The number of workers can never exceed the allowed parallelism, because that would not make any sense. It can also not go below 0 for obvious reasons, but as you can see,
+0 is perfectly valid, as it just means that your Rebus instance will not do anything.
+
+Calls to `SetNumberOfWorkers` are blocking and will not return until after having made the necessary adjustment to Rebus' inner worker thread pool.
+
+
 ## TPL-based workers
 
 Rebus also provides the options of using an alternative TPL-based worker factory, which will NOT spawn dedicated worker threads - instead, it will simply make a number of async calls to the transport.
