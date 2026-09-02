@@ -1,6 +1,8 @@
 Rebus' message context is available when you're inside a message handler. It's accessed via the `MessageContext` class, e.g. like so
 
-    var currentContext = MessageContext.Current;
+```csharp
+var currentContext = MessageContext.Current;
+```
 
 which is perfectly safe to do anywhere you want, it will just return `null` when called outside of a message handler.
 
